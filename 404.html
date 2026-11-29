@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · CCC Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* Branche Indigo (entreprise), kit de marque v1.4.2 : Indigo minuit + blanc, lavande en accent. Aucun gris. */
+:root{--minuit:#04001B;--encre:#221B55;--lavande:#F9F7FF;--blanc:#FFFFFF}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--minuit);color:var(--blanc);line-height:1.6;display:flex;flex-direction:column;min-height:100vh}
+.top{border-bottom:1px solid var(--encre)}
+.top .wrap{max-width:1080px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center}
+.brand{display:flex;align-items:center}
+.brand img{width:155px;height:22px;display:block}
+main{flex:1;max-width:720px;width:100%;margin:0 auto;padding:56px 20px 40px;display:grid;gap:38px;align-content:start}
+.code{font:400 13px/1 "Tenor Sans",Inter,sans-serif;letter-spacing:.3em;color:var(--lavande)}
+h1{font-family:Lora,Georgia,serif;font-weight:500;font-size:clamp(30px,6vw,42px);line-height:1.15;margin:10px 0 10px;text-wrap:balance}
+p{max-width:56ch}
+.liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.liens a{color:var(--blanc);text-decoration:none;border:1px solid var(--lavande);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+.liens a.principal{background:var(--lavande);color:var(--minuit)}
+.liens a:hover{background:var(--encre)}
+.liens a.principal:hover{background:var(--blanc)}
+a:focus-visible{outline:2px solid var(--lavande);outline-offset:3px}
+.autre{border-top:1px solid var(--encre);padding-top:26px;display:grid;gap:22px}
+.autre h2{font:500 20px/1.25 Lora,Georgia,serif}
+.autre p{font-size:15px}
+.autre a{color:var(--blanc);text-underline-offset:3px}
+footer{max-width:1080px;width:100%;margin:0 auto;padding:22px 20px 32px;font-size:13.5px;border-top:1px solid var(--encre)}
+footer a{color:var(--blanc);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="CCC Studios, accueil"><img src="/logo-ccc.svg" alt="CCC Studios" width="155" height="22"></a>
+</div></header>
+<main>
+  <section lang="fr">
+    <div class="code">ERREUR 404</div>
+    <h1>Cette page n'existe pas, ou plus.</h1>
+    <p>L'adresse a peut-être changé. Voici les pages les plus visitées.</p>
+    <div class="liens">
+      <a class="principal" href="/">Accueil</a>
+      <a href="/services/">Services</a>
+      <a href="/jennshems/">Jennifer</a>
+      <a href="/fashion/">Mode</a>
+      <a href="/jennshems/authentifier/">Authentifier une vidéo</a>
+    </div>
+  </section>
+  <div class="autre">
+    <section lang="en">
+      <h2>This page doesn't exist anymore.</h2>
+      <p>The address may have changed. <a href="/en/">Go to the home page</a> or <a href="/en/services/">see our services</a>.</p>
+    </section>
+    <section lang="es">
+      <h2>Esta página ya no existe.</h2>
+      <p>Es posible que la dirección haya cambiado. <a href="/es/">Ir a la página de inicio</a> o <a href="/es/services/">ver nuestros servicios</a>.</p>
+    </section>
+  </div>
+</main>
+<footer>CCC Studios · bonjour@ccc-studios.com · <a href="/confidentialite/">Confidentialité / Privacy / Privacidad</a></footer>
+</body>
+</html>
