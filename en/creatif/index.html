@@ -208,7 +208,8 @@ footer .signature { font: 400 12px var(--police-marque); letter-spacing: 0.2em; 
 <link rel="alternate" hreflang="en-CA" href="https://ccc-studios.com/en/creatif/">
 <link rel="alternate" hreflang="es" href="https://ccc-studios.com/es/creatif/">
 <link rel="alternate" hreflang="x-default" href="https://ccc-studios.com/creatif/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ccc-studios.com/en/"},{"@type":"ListItem","position":2,"name":"Creative branch","item":"https://ccc-studios.com/en/creatif/"}]},{"@type":"WebPage","@id":"https://ccc-studios.com/en/creatif/","url":"https://ccc-studios.com/en/creatif/","name":"CCC Studios Creative · Fantasy universe, series and games","description":"CCC Studios, creative branch: explorers of AI-generated content. A fantasy universe written 100% by humans.","inLanguage":"en-CA","isPartOf":{"@id":"https://ccc-studios.com/#site"},"about":{"@id":"https://ccc-studios.com/#org"}}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ccc-studios.com/en/"},{"@type":"ListItem","position":2,"name":"Creative branch","item":"https://ccc-studios.com/en/creatif/"}]},{"@type":"WebPage","@id":"https://ccc-studios.com/en/creatif/","url":"https://ccc-studios.com/en/creatif/","name":"CCC Studios Creative · Fantasy universe, series and games","description":"CCC Studios, creative branch: explorers of AI-generated content. A fantasy universe written 100% by humans.","inLanguage":"en-CA","isPartOf":{"@id":"https://ccc-studios.com/#site"},"about":{"@id":"https://ccc-studios.com/#org"}}]}</script><style>@media (max-width:1060px){.mnu-btn{display:inline-flex!important}.droite .nav-at{display:none!important}}</style>
+</head>
 <body>
 
 <section class="ecran-video" aria-labelledby="titre-video">
@@ -229,6 +230,9 @@ footer .signature { font: 400 12px var(--police-marque); letter-spacing: 0.2em; 
       <span><span data-en="">Creative branch</span></span>
     </a>
     <div class="droite">
+      <a class="nav-at" href="/fashion/"><span data-en="">Fashion</span></a>
+      <a class="nav-at" href="/en/creatif/portfolio/"><span data-en="">Portfolio</span></a>
+      <a class="nav-at" href="/en/creatif/contenu-numerique/"><span data-en="">Digital content</span></a>
       <a class="nav-at" href="/en/creatif/ateliers/"><span data-en="">Workshops</span></a>
       <div class="langue" role="group" aria-label="Langue / Language / Idioma">
         <button type="button" id="btn-fr" aria-pressed="false">FR</button>
@@ -435,7 +439,7 @@ footer .signature { font: 400 12px var(--police-marque); letter-spacing: 0.2em; 
 </footer>
 
 <script>/* Langue par adresse : chaque langue a sa page (/, /en/, /es/). */
-(function(){var L="en",P="/creatif/",T=["/","/a-propos/","/services/","/metiers/plombiers/","/jennshems/","/confidentialite/","/creatif/","/creatif/ateliers/"];function loc(p,l){return(l==="fr"?"":"/"+l)+p}try{var q=new URLSearchParams(location.search).get("lang");if(q&&q!==L&&/^(fr|en|es)$/.test(q)){location.replace(loc(P,q)+location.hash);return}}catch(e){}function fix(a){var m=(a.getAttribute("href")||"").match(/^(\/[^#?]*)(.*)$/);if(m&&T.indexOf(m[1])>-1)a.setAttribute("href",loc(m[1],L)+m[2])}if(L!=="fr"){new MutationObserver(function(r){r.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches("a[href^=\"/\"]"))fix(n);n.querySelectorAll&&n.querySelectorAll("a[href^=\"/\"]").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button[data-set],#btn-fr,#btn-en,#btn-es");if(!b)return;var l=b.getAttribute("data-set")||b.id.slice(4);if(!/^(fr|en|es)$/.test(l))return;e.stopImmediatePropagation();e.preventDefault();if(l!==L)location.href=loc(P,l)+location.hash},true);})();
+(function(){var L="en",P="/creatif/",T=["/","/a-propos/","/services/","/metiers/plombiers/","/jennshems/","/confidentialite/","/creatif/","/creatif/ateliers/","/creatif/portfolio/","/creatif/contenu-numerique/"];function loc(p,l){return(l==="fr"?"":"/"+l)+p}try{var q=new URLSearchParams(location.search).get("lang");if(q&&q!==L&&/^(fr|en|es)$/.test(q)){location.replace(loc(P,q)+location.hash);return}}catch(e){}function fix(a){var m=(a.getAttribute("href")||"").match(/^(\/[^#?]*)(.*)$/);if(m&&T.indexOf(m[1])>-1)a.setAttribute("href",loc(m[1],L)+m[2])}if(L!=="fr"){new MutationObserver(function(r){r.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches("a[href^=\"/\"]"))fix(n);n.querySelectorAll&&n.querySelectorAll("a[href^=\"/\"]").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button[data-set],#btn-fr,#btn-en,#btn-es");if(!b)return;var l=b.getAttribute("data-set")||b.id.slice(4);if(!/^(fr|en|es)$/.test(l))return;e.stopImmediatePropagation();e.preventDefault();if(l!==L)location.href=loc(P,l)+location.hash},true);})();
 </script>
 <script>
 (function () {
@@ -596,13 +600,16 @@ body.mnu-fige{overflow:hidden}
     creative:{fr:"Branche créative",en:"Creative branch",es:"Rama creativa"},
     creations:{fr:"Univers, séries et jeux",en:"Worlds, series and games",es:"Universos, series y juegos"},
     ateliers:{fr:"Ateliers jeunesse",en:"Youth workshops",es:"Talleres juveniles"},
+    mode:{fr:"Mode",en:"Fashion",es:"Moda"},
+    portfolio:{fr:"Portfolio",en:"Portfolio",es:"Portafolio"},
+    numerique:{fr:"Contenu numérique",en:"Digital content",es:"Contenido digital"},
     studio:{fr:"Le studio",en:"The studio",es:"El estudio"},
     apropos:{fr:"À propos",en:"About",es:"Acerca de"},
     conf:{fr:"Confidentialité",en:"Privacy",es:"Privacidad"}
   };
   var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],
              ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],
-             ["g","creative"],["/creatif/","creations"],["/creatif/ateliers/","ateliers"],
+             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
              ["g",""],["/confidentialite/","conf"]];
   function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
   var hb=getComputedStyle(document.querySelector("header.top, .top-ccc, header.tete")).backgroundColor;

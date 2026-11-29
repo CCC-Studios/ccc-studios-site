@@ -475,13 +475,16 @@ body.mnu-fige{overflow:hidden}
     creative:{fr:"Branche créative",en:"Creative branch",es:"Rama creativa"},
     creations:{fr:"Univers, séries et jeux",en:"Worlds, series and games",es:"Universos, series y juegos"},
     ateliers:{fr:"Ateliers jeunesse",en:"Youth workshops",es:"Talleres juveniles"},
+    mode:{fr:"Mode",en:"Fashion",es:"Moda"},
+    portfolio:{fr:"Portfolio",en:"Portfolio",es:"Portafolio"},
+    numerique:{fr:"Contenu numérique",en:"Digital content",es:"Contenido digital"},
     studio:{fr:"Le studio",en:"The studio",es:"El estudio"},
     apropos:{fr:"À propos",en:"About",es:"Acerca de"},
     conf:{fr:"Confidentialité",en:"Privacy",es:"Privacidad"}
   };
   var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],
              ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],
-             ["g","creative"],["/creatif/","creations"],["/creatif/ateliers/","ateliers"],
+             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
              ["g",""],["/confidentialite/","conf"]];
   function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
   var hb=getComputedStyle(document.querySelector("header.top, .top-ccc, header.tete")).backgroundColor;

@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCC Studios Mode</title>
+<meta name="description" content="La vitrine mode de CCC Studios : un showroom en 3D autour du mannequin, les looks du moment et la garde-robe de Jennifer, actrice IA.">
+<link rel="canonical" href="https://ccc-studios.com/fashion/">
+<meta property="og:title" content="CCC Studios Mode">
+<meta property="og:description" content="La vitrine mode de CCC Studios : un showroom en 3D autour du mannequin, les looks du moment et la garde-robe de Jennifer, actrice IA.">
+<meta property="og:image" content="https://ccc-studios.com/fashion/og-fashion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ccc-studios.com/fashion/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<style>
+/* Vitrine plein écran : la salle 3D occupe tout, la marque en haut, le pupitre 3D/2D en bas, les looks dans une colonne rose pâle à droite.
+   La mode est CRÉATIVE (Dan, 29 nov. : « its creatif, not for other businesses ») : branche Cramoisi de CCC Studios v1.4.2
+   (Cramoisi minuit, Bordeaux, Cramoisi en repères seulement, Rose pâle, + blanc et noir ; aucun gris). */
+:root{
+  --nuit:#1E0007;            /* Cramoisi minuit : fond */
+  --verre:rgba(30,0,7,.62);  /* barres flottantes sur la scène */
+  --creme:#FEDADA;           /* Rose pâle : colonne des looks, bouton choisi */
+  --encre:#590016;           /* Bordeaux : texte sur rose pâle */
+  --doux:#590016;
+  --pale:#FEDADA;            /* texte secondaire sur la nuit */
+  --bronze:#590016;          /* surtitres sur rose pâle */
+  --or:#FEDADA;              /* accent sur la nuit (focus, « Mode ») */
+  --cramoisi:#C30001;        /* principale : puces et filets seulement */
+  --trait:rgba(89,0,22,.18);
+  --affiche:"Tenor Sans","Optima","Gill Sans",sans-serif;
+  --titre:"Lora",Georgia,"Times New Roman",serif;
+  --texte:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--nuit);color:var(--creme)}
+body{margin:0;overflow:hidden;font-family:var(--texte);font-size:14px;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#c:focus-visible{outline:2px solid var(--or);outline-offset:-6px}
+#c.tient{cursor:grabbing}
+#vue2d{position:fixed;inset:0;margin:0;display:grid;place-items:center;background:var(--nuit);
+  padding:calc(64px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#vue2d{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#vue2d img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+
+/* barre du haut */
+.barre{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to bottom,rgba(30,0,7,.8),rgba(30,0,7,0));pointer-events:none}
+.barre>*{pointer-events:auto}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.marque svg{width:54px;height:21px;flex:none;fill:var(--creme)}
+.marque b{font:400 17px/1 var(--affiche);letter-spacing:.16em;white-space:nowrap}
+.marque i{font:italic 500 15px/1 var(--titre);color:var(--or);letter-spacing:.02em;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:8px}
+.lien{font-size:13px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--verre);
+  border:1px solid rgba(254,218,218,.14);white-space:nowrap}
+.lien:hover{border-color:rgba(254,218,218,.4)}
+.langue{border:1px solid rgba(254,218,218,.14);background:var(--verre);border-radius:999px;padding:8px 11px;font-size:12px;
+  font-weight:600;letter-spacing:.08em;cursor:pointer}
+
+/* pupitre du bas */
+.pupitre{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pupitre>*{pointer-events:auto}
+.aide{font-size:12px;letter-spacing:.04em;color:var(--pale);text-align:center;transition:opacity .8s ease;pointer-events:none;
+  text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.aide.off{opacity:0}
+.commandes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--verre);border:1px solid rgba(254,218,218,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.06em;cursor:pointer;color:var(--pale)}
+.seg button[aria-pressed="true"]{background:var(--creme);color:var(--encre)}
+.rond{border:1px solid rgba(254,218,218,.14);background:var(--verre);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:999px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.credit{font-size:12px;color:var(--pale);opacity:.8;letter-spacing:.03em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+
+/* onglet et colonne des looks */
+.onglet{position:fixed;right:0;top:50%;z-index:6;transform:translateY(-50%);border:0;cursor:pointer;
+  background:var(--creme);color:var(--encre);border-radius:10px 0 0 10px;padding:16px 10px calc(16px) 10px;
+  margin-right:env(safe-area-inset-right,0px);display:flex;flex-direction:column;align-items:center;gap:10px;
+  box-shadow:-10px 0 40px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.onglet span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 13px/1 var(--affiche);letter-spacing:.24em}
+.onglet em{font-style:normal;font-size:12px;font-weight:600;background:var(--encre);color:var(--creme);border-radius:999px;width:20px;height:20px;display:grid;place-items:center}
+body.ouvert .onglet{transform:translate(110%,-50%)}
+.colonne{position:fixed;top:0;right:0;bottom:0;z-index:7;width:min(390px,100%);background:var(--creme);color:var(--encre);
+  transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;
+  box-shadow:-24px 0 60px rgba(0,0,0,.45);-webkit-user-select:text;user-select:text}
+body.ouvert .colonne{transform:none}
+.colonne header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:calc(22px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 14px 22px;border-bottom:1px solid var(--trait)}
+.sur{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+.colonne h2{font:500 26px/1.15 var(--titre);margin:6px 0 0;text-wrap:balance}
+.fermer{border:1px solid var(--trait);background:#fff;border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex:none;font-size:18px;line-height:1}
+.defile{overflow:auto;flex:1;padding:18px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 22px;display:flex;flex-direction:column;gap:22px}
+.look{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+.look button.vignette{border:0;padding:0;background:rgba(89,0,22,.08);border-radius:6px;overflow:hidden;cursor:zoom-in;aspect-ratio:9/16;width:118px;max-width:100%}
+.look img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.look button.vignette:hover img{transform:scale(1.04)}
+.look .num{font:400 12px/1 var(--affiche);letter-spacing:.2em;color:var(--bronze)}
+.look h3{font:500 19px/1.2 var(--titre);margin:6px 0 8px}
+.look ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--doux);opacity:.86}
+.look ul li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cramoisi);margin:0 8px 2px 0}
+.voir{margin-top:10px;border:1px solid var(--encre);background:transparent;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer}
+.voir:hover{background:var(--encre);color:var(--creme)}
+.vers-garde{display:block;text-decoration:none;border-top:1px solid var(--trait);padding-top:18px}
+.vers-garde b{font:500 18px/1.2 var(--titre);display:block;margin-top:4px}
+.vers-garde small{color:var(--doux);font-size:13px}
+.note-ia{font-size:12px;color:var(--doux);margin-top:auto}
+
+/* grand format d'un look */
+.grand{position:fixed;inset:0;z-index:9;background:rgba(20,0,5,.94);display:grid;place-items:center;
+  padding:calc(64px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(44px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.grand{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.grand img{width:100%;height:100%;object-fit:contain}
+.grand .fermer{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));color:var(--encre)}
+.grand figcaption{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;color:var(--pale)}
+
+.chargement{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;transition:opacity .9s ease}
+.chargement.fini{opacity:0}
+.chargement div{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--pale);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.chargement svg{width:120px;height:46px;fill:var(--creme);opacity:.9}
+.barreprog{width:140px;height:2px;background:rgba(254,218,218,.15);border-radius:2px;overflow:hidden}
+.barreprog i{display:block;height:100%;width:0;background:var(--cramoisi);transition:width .3s ease}
+
+@media (max-width:560px){
+  .aide{font-size:12px;max-width:30ch}
+  .marque i{display:none}
+  .marque b{font-size:14px;letter-spacing:.12em}
+  .lien .long{display:none}
+  .onglet{padding:12px 8px}
+}
+@media (prefers-reduced-motion:reduce){.colonne,.onglet,.aide,.chargement{transition:none}}
+</style>
+
+<canvas id="c" tabindex="0" aria-label="Showroom CCC Studios en 3D : glissez pour tourner autour du mannequin"></canvas>
+<figure id="vue2d" hidden><img id="img2d" src="img/mannequin-2d.jpg" alt="Mannequin ivoire sans tête sur un socle de verre, devant le logo rétroéclairé de CCC Studios"></figure>
+
+<div class="chargement" id="chargement"><div>
+  <svg viewBox="-2 -2 268 104" aria-hidden="true"><g fill-rule="evenodd" id="symb-charge"></g></svg>
+  <span data-t="charge">Ouverture de la vitrine</span>
+  <span class="barreprog"><i id="prog"></i></span>
+</div></div>
+
+<header class="barre">
+  <a class="marque" href="/creatif/" aria-label="CCC Studios, branche créative">
+    <svg viewBox="-2 -2 268 104" aria-hidden="true"><g fill-rule="evenodd" id="symb-barre"></g></svg>
+    <b>CCC STUDIOS</b><i data-t="mode">Mode</i>
+  </a>
+  <nav class="nav">
+    <a class="lien" href="/fashion/jennshems/"><span class="long" data-t="garde-long">Garde-robe de </span>Jennifer</a>
+    <button class="langue" id="langue" type="button" aria-label="English">EN</button>
+  </nav>
+</header>
+
+<div class="pupitre">
+  <p class="aide" id="aide" data-t="aide">Glissez pour tourner autour du mannequin · pincez pour approcher</p>
+  <div class="commandes">
+    <div class="seg" role="group" aria-label="Vue">
+      <button type="button" id="b3d" aria-pressed="true">3D</button>
+      <button type="button" id="b2d" aria-pressed="false">2D</button>
+    </div>
+    <button class="rond" type="button" id="recentrer" data-t="recentrer">Recentrer</button>
+  </div>
+  <p class="credit"><span data-t="credit">Scène 3D et images créées par IA · CCC Studios</span> · <a href="/confidentialite/" data-t="conf">Confidentialité</a> · <a href="/conditions/" data-t="cond">Conditions</a></p>
+</div>
+
+<button class="onglet" id="onglet" type="button" aria-controls="looks" aria-expanded="false"><em>2</em><span data-t="looks">Looks</span></button>
+<aside class="colonne" id="looks" aria-label="Looks de la vitrine">
+  <header>
+    <div><div class="sur" data-t="sur">Vitrine · hiver 2026</div><h2 data-t="titre">Les looks du moment</h2></div>
+    <button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button>
+  </header>
+  <div class="defile">
+    <article class="look">
+      <button class="vignette" type="button" data-grand="img/look-01.jpg" data-look="1" aria-label="Voir le look 01 en grand"><img src="img/look-01-vignette.jpg" alt="Look 01 : cardigan avoine, foulard bordeaux, legging anthracite" loading="lazy"></button>
+      <div>
+        <div class="num">LOOK 01</div>
+        <h3 data-t="l1">Maille et bordeaux</h3>
+        <ul data-t-liste="l1p"><li>Long cardigan torsadé avoine</li><li>Blouse blanche fluide</li><li>Foulard bordeaux à franges</li><li>Legging anthracite</li><li>Bottines noires à talon bloc</li><li>Sac en cuir cognac</li><li>Lunettes de soleil noires</li></ul>
+        <button class="voir" type="button" data-grand="img/look-01.jpg" data-look="1" data-t="voir">Voir en grand</button>
+      </div>
+    </article>
+    <article class="look">
+      <button class="vignette" type="button" data-grand="img/look-02.jpg" data-look="2" aria-label="Voir le look 02 en grand"><img src="img/look-02-vignette.jpg" alt="Look 02 : blouson verni clouté, jean noir déchiré, bottes plateforme" loading="lazy"></button>
+      <div>
+        <div class="num">LOOK 02</div>
+        <h3 data-t="l2">Cuir verni, denim noir</h3>
+        <ul data-t-liste="l2p"><li>Blouson motard verni et clouté</li><li>T-shirt noir ajusté</li><li>Jean noir taille haute, déchiré</li><li>Bottes plateforme lacées</li><li>Sac matelassé à chaîne</li></ul>
+        <button class="voir" type="button" data-grand="img/look-02.jpg" data-look="2" data-t="voir">Voir en grand</button>
+      </div>
+    </article>
+    <a class="vers-garde" href="/fashion/jennshems/">
+      <span class="sur" data-t="garde-sur">Jennifer · actrice IA</span>
+      <b data-t="garde">Toute sa garde-robe →</b>
+      <small data-t="garde-desc">Chaque pièce, portée et étalée.</small>
+    </a>
+    <p class="note-ia" data-t="note">Les looks sont des images créées par IA. Le mannequin 3D est présenté sans vêtements.</p>
+  </div>
+</aside>
+
+<figure class="grand" id="grand" hidden>
+  <img id="grand-img" src="img/look-01.jpg" alt="">
+  <button class="fermer" type="button" id="grand-fermer" aria-label="Fermer">×</button>
+  <figcaption data-t="image-ia">Image créée par IA</figcaption>
+</figure>
+
+<script>
+/* ---------- symbole officiel (SVG du kit : le centre est un C presque fermé, jamais un O) ---------- */
+const SYMBOLE = ["M181.97,48.16 L181.83,45.86 L181.57,43.42 L181.21,41.15 L180.65,38.45 L180.02,36.07 L179.33,33.88 L178.48,31.58 L177.52,29.32 L176.38,26.97 L175.20,24.82 L174.00,22.86 L172.52,20.71 L170.94,18.64 L169.46,16.88 L167.79,15.08 L166.03,13.37 L164.19,11.74 L162.28,10.21 L160.29,8.77 L158.23,7.43 L156.11,6.20 L153.93,5.07 L151.70,4.04 L149.42,3.13 L147.25,2.38 L144.89,1.69 L142.36,1.08 L139.94,0.64 L137.36,0.29 L135.07,0.09 L132.92,0.01 L130.31,0.03 L127.86,0.17 L125.42,0.43 L123.15,0.79 L120.60,1.32 L118.07,1.98 L115.88,2.67 L113.58,3.52 L111.32,4.48 L108.97,5.62 L106.82,6.80 L104.86,8.01 L102.71,9.48 L100.64,11.06 L98.88,12.54 L97.08,14.21 L95.37,15.97 L93.74,17.81 L92.21,19.72 L90.77,21.71 L89.43,23.77 L88.20,25.89 L87.07,28.07 L86.04,30.30 L85.13,32.58 L84.38,34.75 L83.69,37.11 L83.08,39.64 L82.64,42.06 L82.29,44.64 L82.09,46.93 L82.01,49.08 L82.03,51.69 L82.17,54.14 L82.43,56.58 L82.79,58.85 L83.32,61.40 L83.98,63.93 L84.67,66.12 L85.52,68.42 L86.48,70.68 L87.62,73.03 L88.80,75.18 L90.00,77.14 L91.48,79.29 L93.06,81.36 L94.54,83.12 L96.21,84.92 L97.97,86.63 L99.81,88.26 L101.72,89.79 L103.71,91.23 L105.77,92.57 L107.89,93.80 L110.07,94.93 L112.30,95.96 L114.58,96.87 L116.75,97.62 L119.11,98.31 L121.64,98.92 L124.06,99.36 L126.64,99.71 L128.93,99.91 L131.08,99.99 L133.69,99.97 L136.14,99.83 L138.27,99.61 L140.55,99.26 L142.96,98.78 L145.04,98.27 L147.39,97.57 L149.56,96.81 L151.70,95.96 L153.79,95.00 L155.84,93.95 L157.97,92.73 L159.91,91.49 L161.66,90.25 L163.72,88.65 L165.58,87.05 L167.25,85.46 L168.84,83.81 L170.36,82.07 L171.88,80.15 L173.32,78.16 L174.65,76.10 L175.80,74.11 L176.93,71.93 L177.83,69.98 L178.71,67.85 L179.57,65.39 L180.75,61.10 L181.21,58.85 L181.57,56.58 L181.83,54.14 L181.97,51.80 L180.86,51.80 L180.64,54.76 L180.27,57.47 L179.70,60.27 L178.99,62.90 L178.12,65.49 L177.09,68.01 L175.84,70.59 L174.51,72.97 L173.10,75.15 L171.66,77.13 L170.02,79.14 L168.26,81.04 L166.40,82.84 L164.44,84.53 L162.38,86.11 L160.23,87.55 L158.12,88.81 L155.58,90.12 L153.08,91.22 L150.52,92.16 L148.04,92.91 L145.52,93.51 L143.11,93.95 L140.53,94.26 L137.95,94.42 L135.36,94.44 L132.77,94.30 L129.79,93.95 L127.11,93.46 L124.59,92.84 L122.38,92.16 L119.69,91.17 L117.08,90.01 L114.78,88.81 L112.55,87.48 L110.41,86.03 L108.36,84.45 L106.30,82.66 L104.35,80.75 L102.53,78.72 L100.75,76.48 L99.27,74.35 L97.84,72.03 L96.62,69.74 L95.54,67.39 L94.51,64.72 L93.72,62.25 L93.05,59.61 L92.56,57.06 L92.21,54.36 L92.03,51.77 L92.01,48.91 L92.15,46.32 L92.46,43.61 L92.91,41.06 L93.57,38.28 L94.29,35.93 L95.28,33.24 L96.44,30.63 L97.64,28.33 L98.97,26.10 L100.50,23.85 L102.18,21.70 L103.98,19.65 L106.30,17.34 L108.89,15.13 L111.30,13.35 L114.07,11.60 L117.08,9.99 L120.07,8.68 L123.29,7.54 L126.18,6.75 L129.39,6.11 L132.77,5.70 L135.91,5.55 L139.04,5.62 L142.30,5.94 L145.39,6.46 L148.70,7.27 L151.68,8.24 L154.59,9.42 L157.52,10.86 L160.35,12.52 L162.93,14.30 L165.17,16.08 L167.59,18.28 L169.93,20.76 L171.82,23.09 L173.56,25.53 L175.06,27.97 L176.46,30.63 L177.67,33.37 L178.95,36.97 L179.91,40.66 L180.55,44.42 L180.86,48.20 L181.97,48.16 Z", "M31.25,14.31 A36.0,36.0 0 1 1 31.25,85.69 A36.0,36.0 0 0 0 31.25,14.31 Z", "M232.75,14.31 A36.0,36.0 0 1 0 232.75,85.69 A36.0,36.0 0 0 1 232.75,14.31 Z"];
+for (const id of ["symb-barre", "symb-charge"]) document.getElementById(id).innerHTML = SYMBOLE.map(d => `<path d="${d}"/>`).join("");
+
+/* ---------- langue ---------- */
+const T = {
+  en: {
+    mode: "Fashion", "garde-long": "Wardrobe of ", charge: "Opening the showroom",
+    aide: "Drag to walk around the mannequin · pinch to get closer", recentrer: "Recenter",
+    credit: "3D scene and images created with AI · CCC Studios", looks: "Looks", sur: "Showroom · winter 2026",
+    titre: "Current looks", l1: "Knit and burgundy", l2: "Patent leather, black denim", voir: "View large",
+    "garde-sur": "Jennifer · AI actress", garde: "Her whole wardrobe →", "garde-desc": "Every piece, worn and laid flat.",
+    note: "The looks are AI-generated images. The 3D mannequin is shown without clothes.", "image-ia": "AI-generated image", conf: "Privacy", cond: "Terms",
+    l1p: ["Long oatmeal cable-knit cardigan", "Flowing white blouse", "Burgundy fringed scarf", "Charcoal leggings", "Black block-heel ankle boots", "Cognac leather bag", "Black sunglasses"],
+    l2p: ["Studded patent biker jacket", "Fitted black T-shirt", "High-rise ripped black jeans", "Lace-up platform boots", "Quilted chain bag"]
+  }
+};
+const FR = {};
+document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.textContent);
+document.querySelectorAll("[data-t-liste]").forEach(e => FR[e.dataset.tListe] = [...e.children].map(li => li.textContent));
+let langue = "fr";
+try { if (localStorage.getItem("ccc-langue") === "en") langue = "en"; } catch (e) {}
+function appliquerLangue() {
+  const D = langue === "en" ? T.en : FR;
+  document.documentElement.lang = langue;
+  document.querySelectorAll("[data-t]").forEach(e => { if (D[e.dataset.t] != null) e.textContent = D[e.dataset.t]; });
+  document.querySelectorAll("[data-t-liste]").forEach(e => { const l = D[e.dataset.tListe]; if (l) e.innerHTML = l.map(x => `<li>${x}</li>`).join(""); });
+  const b = document.getElementById("langue"); b.textContent = langue === "en" ? "FR" : "EN"; b.setAttribute("aria-label", langue === "en" ? "Français" : "English");
+}
+document.getElementById("langue").addEventListener("click", () => {
+  langue = langue === "en" ? "fr" : "en"; try { localStorage.setItem("ccc-langue", langue); } catch (e) {}
+  appliquerLangue();
+});
+appliquerLangue();
+
+/* ---------- colonne des looks et grand format ---------- */
+const onglet = document.getElementById("onglet"), colonne = document.getElementById("looks");
+function ouvrir(v) { document.body.classList.toggle("ouvert", v); onglet.setAttribute("aria-expanded", v); if (v) document.getElementById("fermer").focus(); }
+onglet.addEventListener("click", () => ouvrir(true));
+document.getElementById("fermer").addEventListener("click", () => { ouvrir(false); onglet.focus(); });
+const grand = document.getElementById("grand"), grandImg = document.getElementById("grand-img");
+colonne.addEventListener("click", e => {
+  const b = e.target.closest("[data-grand]"); if (!b) return;
+  grandImg.src = b.dataset.grand; grandImg.alt = b.closest(".look").querySelector("img").alt; grand.hidden = false;
+  document.getElementById("grand-fermer").focus();
+});
+const fermerGrand = () => { grand.hidden = true; };
+document.getElementById("grand-fermer").addEventListener("click", fermerGrand);
+grand.addEventListener("click", e => { if (e.target === grand) fermerGrand(); });
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!grand.hidden) fermerGrand(); else if (document.body.classList.contains("ouvert")) { ouvrir(false); onglet.focus(); }
+});
+if (matchMedia("(min-width: 1100px)").matches) setTimeout(() => ouvrir(true), 2600);   // grand écran : la colonne s'ouvre seule
+</script>
+
+<script type="importmap">
+{"imports":{"three":"/fashion/lib/three/build/three.module.js","three/addons/":"/fashion/lib/three/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let graine = 7; const alea = () => (graine = (graine * 16807) % 2147483647) / 2147483647;   // bois identique à chaque visite
+const ra = (a, b) => a + alea() * (b - a);
+const SYMBOLE = ["M181.97,48.16 L181.83,45.86 L181.57,43.42 L181.21,41.15 L180.65,38.45 L180.02,36.07 L179.33,33.88 L178.48,31.58 L177.52,29.32 L176.38,26.97 L175.20,24.82 L174.00,22.86 L172.52,20.71 L170.94,18.64 L169.46,16.88 L167.79,15.08 L166.03,13.37 L164.19,11.74 L162.28,10.21 L160.29,8.77 L158.23,7.43 L156.11,6.20 L153.93,5.07 L151.70,4.04 L149.42,3.13 L147.25,2.38 L144.89,1.69 L142.36,1.08 L139.94,0.64 L137.36,0.29 L135.07,0.09 L132.92,0.01 L130.31,0.03 L127.86,0.17 L125.42,0.43 L123.15,0.79 L120.60,1.32 L118.07,1.98 L115.88,2.67 L113.58,3.52 L111.32,4.48 L108.97,5.62 L106.82,6.80 L104.86,8.01 L102.71,9.48 L100.64,11.06 L98.88,12.54 L97.08,14.21 L95.37,15.97 L93.74,17.81 L92.21,19.72 L90.77,21.71 L89.43,23.77 L88.20,25.89 L87.07,28.07 L86.04,30.30 L85.13,32.58 L84.38,34.75 L83.69,37.11 L83.08,39.64 L82.64,42.06 L82.29,44.64 L82.09,46.93 L82.01,49.08 L82.03,51.69 L82.17,54.14 L82.43,56.58 L82.79,58.85 L83.32,61.40 L83.98,63.93 L84.67,66.12 L85.52,68.42 L86.48,70.68 L87.62,73.03 L88.80,75.18 L90.00,77.14 L91.48,79.29 L93.06,81.36 L94.54,83.12 L96.21,84.92 L97.97,86.63 L99.81,88.26 L101.72,89.79 L103.71,91.23 L105.77,92.57 L107.89,93.80 L110.07,94.93 L112.30,95.96 L114.58,96.87 L116.75,97.62 L119.11,98.31 L121.64,98.92 L124.06,99.36 L126.64,99.71 L128.93,99.91 L131.08,99.99 L133.69,99.97 L136.14,99.83 L138.27,99.61 L140.55,99.26 L142.96,98.78 L145.04,98.27 L147.39,97.57 L149.56,96.81 L151.70,95.96 L153.79,95.00 L155.84,93.95 L157.97,92.73 L159.91,91.49 L161.66,90.25 L163.72,88.65 L165.58,87.05 L167.25,85.46 L168.84,83.81 L170.36,82.07 L171.88,80.15 L173.32,78.16 L174.65,76.10 L175.80,74.11 L176.93,71.93 L177.83,69.98 L178.71,67.85 L179.57,65.39 L180.75,61.10 L181.21,58.85 L181.57,56.58 L181.83,54.14 L181.97,51.80 L180.86,51.80 L180.64,54.76 L180.27,57.47 L179.70,60.27 L178.99,62.90 L178.12,65.49 L177.09,68.01 L175.84,70.59 L174.51,72.97 L173.10,75.15 L171.66,77.13 L170.02,79.14 L168.26,81.04 L166.40,82.84 L164.44,84.53 L162.38,86.11 L160.23,87.55 L158.12,88.81 L155.58,90.12 L153.08,91.22 L150.52,92.16 L148.04,92.91 L145.52,93.51 L143.11,93.95 L140.53,94.26 L137.95,94.42 L135.36,94.44 L132.77,94.30 L129.79,93.95 L127.11,93.46 L124.59,92.84 L122.38,92.16 L119.69,91.17 L117.08,90.01 L114.78,88.81 L112.55,87.48 L110.41,86.03 L108.36,84.45 L106.30,82.66 L104.35,80.75 L102.53,78.72 L100.75,76.48 L99.27,74.35 L97.84,72.03 L96.62,69.74 L95.54,67.39 L94.51,64.72 L93.72,62.25 L93.05,59.61 L92.56,57.06 L92.21,54.36 L92.03,51.77 L92.01,48.91 L92.15,46.32 L92.46,43.61 L92.91,41.06 L93.57,38.28 L94.29,35.93 L95.28,33.24 L96.44,30.63 L97.64,28.33 L98.97,26.10 L100.50,23.85 L102.18,21.70 L103.98,19.65 L106.30,17.34 L108.89,15.13 L111.30,13.35 L114.07,11.60 L117.08,9.99 L120.07,8.68 L123.29,7.54 L126.18,6.75 L129.39,6.11 L132.77,5.70 L135.91,5.55 L139.04,5.62 L142.30,5.94 L145.39,6.46 L148.70,7.27 L151.68,8.24 L154.59,9.42 L157.52,10.86 L160.35,12.52 L162.93,14.30 L165.17,16.08 L167.59,18.28 L169.93,20.76 L171.82,23.09 L173.56,25.53 L175.06,27.97 L176.46,30.63 L177.67,33.37 L178.95,36.97 L179.91,40.66 L180.55,44.42 L180.86,48.20 L181.97,48.16 Z", "M31.25,14.31 A36.0,36.0 0 1 1 31.25,85.69 A36.0,36.0 0 0 0 31.25,14.31 Z", "M232.75,14.31 A36.0,36.0 0 1 0 232.75,85.69 A36.0,36.0 0 0 1 232.75,14.31 Z"];
+const $ = id => document.getElementById(id);
+
+/* ---------- moteur ---------- */
+const canvas = $("c");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+} catch (e) { passer2D(true); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x140d07);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 40);
+
+/* ---------- textures dessinées (bois, tapis, plaque, halo) ---------- */
+function toile(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; }
+
+// Planches de bois : longueurs variées, teinte par planche, veinage en arches, nœuds, joints.
+function planches({ w = 2048, h = 2048, rangs = 20, teinte = [20, 28], sat = [48, 62], lum = [24, 36], noeuds = 0.3, joint = "rgba(30,14,4,.85)" }) {
+  const [c, x] = toile(w, h);
+  const rh = h / rangs;
+  for (let r = 0; r < rangs; r++) {
+    let px = -ra(0, w * 0.5);
+    while (px < w) {
+      const len = ra(w * 0.28, w * 0.62), y0 = r * rh;
+      const H = ra(...teinte), S = ra(...sat), L = ra(...lum);
+      x.save(); x.beginPath(); x.rect(px, y0, len, rh); x.clip();
+      x.fillStyle = `hsl(${H} ${S}% ${L}%)`; x.fillRect(px, y0, len, rh);
+      // veinage : des arches qui s'ouvrent le long de la planche
+      const cx = px + ra(0.2, 0.8) * len, n = 70;
+      for (let i = 0; i < n; i++) {
+        const t = i / n, a = ra(.10, .30), sombre = alea() < .6;
+        x.strokeStyle = sombre ? `hsla(${H - 4} ${S}% ${L * 0.55}% / ${a})` : `hsla(${H + 4} ${S}% ${Math.min(L * 1.35, 70)}% / ${a * 0.8})`;
+        x.lineWidth = ra(0.5, 1.8);
+        x.beginPath();
+        const yy = y0 + t * rh, ouverture = (t - 0.5) * rh * ra(0.6, 1.6), ph = ra(0, 6.28), fr = ra(1.5, 4) / len;
+        for (let s = 0; s <= 60; s++) {
+          const xx = px + (s / 60) * len, d = (xx - cx) / len;
+          const yv = yy + Math.sin(ph + xx * fr * 6.28) * rh * 0.05 + ouverture * Math.exp(-d * d * 18) * 0.5;
+          s ? x.lineTo(xx, yv) : x.moveTo(xx, yv);
+        }
+        x.stroke();
+      }
+      // nœuds
+      if (alea() < noeuds) {
+        const kx = px + ra(.15, .85) * len, ky = y0 + ra(.3, .7) * rh, kr = ra(rh * .03, rh * .07);
+        for (let k = 5; k >= 0; k--) {
+          x.fillStyle = `hsla(${H - 6} ${S}% ${L * (0.55 + k * 0.07)}% / ${k ? .22 : .7})`;
+          x.beginPath(); x.ellipse(kx, ky, kr * (1 + k * 0.55) * 1.6, kr * (1 + k * 0.4), 0, 0, 6.28); x.fill();
+        }
+      }
+      // lumière douce sur la planche
+      const g = x.createLinearGradient(0, y0, 0, y0 + rh); g.addColorStop(0, "rgba(255,230,190,.06)"); g.addColorStop(1, "rgba(0,0,0,.08)");
+      x.fillStyle = g; x.fillRect(px, y0, len, rh);
+      x.restore();
+      x.fillStyle = joint; x.fillRect(px + len - 1.5, y0, 3, rh);
+      px += len;
+    }
+    x.fillStyle = joint; x.fillRect(0, r * rh - 1.5, w, 3);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+function tapis() {
+  const [c, x] = toile(512, 512);
+  x.fillStyle = "#7d0d12"; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 26000; i++) { x.fillStyle = `rgba(${alea() < .5 ? "255,80,80" : "40,0,0"},${ra(.04, .14)})`; x.fillRect(ra(0, 512), ra(0, 512), ra(1, 2.5), ra(1, 2.5)); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 9);
+  return t;
+}
+function dessinerSymbole(x, cx, cy, largeur, couleur) {   // le symbole SVG (boîte x 31,25–232,75 · y 0–100) centré en (cx, cy)
+  const k = largeur / 201.5; x.save(); x.translate(cx - 132 * k, cy - 50 * k); x.scale(k, k); x.fillStyle = couleur;
+  for (const d of SYMBOLE) x.fill(new Path2D(d), "evenodd"); x.restore();
+}
+function plaque() {
+  const W = 1400, H = 1150, [c, x] = toile(W, H);
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#cfc8bf"); g.addColorStop(.5, "#e4dfd8"); g.addColorStop(1, "#bdb6ad");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2400; i++) { x.fillStyle = `rgba(${alea() < .5 ? "255,255,255" : "60,55,50"},${ra(.02, .07)})`; x.fillRect(0, ra(0, H), W, ra(.5, 1.6)); }
+  dessinerSymbole(x, W / 2, 330, 460, "#24201d");
+  x.fillStyle = "#24201d"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.font = `112px "Tenor Sans", Optima, sans-serif`;
+  if (x.letterSpacing !== undefined) x.letterSpacing = "8px";
+  x.fillText("CCC STUDIOS", W / 2, 690);
+  x.font = `500 72px Inter, system-ui, sans-serif`; if (x.letterSpacing !== undefined) x.letterSpacing = "0px";
+  x.fillText("ccc-studios.com/fashion", W / 2, 860);
+  for (const [sx, sy] of [[70, 70], [W - 70, 70], [70, H - 70], [W - 70, H - 70]]) {
+    const r = x.createRadialGradient(sx - 8, sy - 8, 2, sx, sy, 26); r.addColorStop(0, "#fff"); r.addColorStop(.5, "#a9a39b"); r.addColorStop(1, "#5d5852");
+    x.fillStyle = r; x.beginPath(); x.arc(sx, sy, 24, 0, 6.28); x.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// Halo du rétroéclairage : les mêmes formes que les lettres, floues, posées sur le mur derrière elles.
+function halo(boiteMot, boiteSym) {
+  const ppm = 700, marge = 0.32;
+  const x0 = Math.min(boiteMot.min.x, boiteSym.min.x) - marge, x1 = Math.max(boiteMot.max.x, boiteSym.max.x) + marge;
+  const y0 = Math.min(boiteMot.min.y, boiteSym.min.y) - marge, y1 = Math.max(boiteMot.max.y, boiteSym.max.y) + marge;
+  const W = Math.round((x1 - x0) * ppm), H = Math.round((y1 - y0) * ppm);
+  const [f, fx] = toile(W, H);
+  const X = v => (v - x0) * ppm, Y = v => (y1 - v) * ppm;
+  // symbole : la boîte des trois maillages
+  dessinerSymbole(fx, X((boiteSym.min.x + boiteSym.max.x) / 2), Y((boiteSym.min.y + boiteSym.max.y) / 2), (boiteSym.max.x - boiteSym.min.x) * ppm, "#fff");
+  // mot : on étire le texte du navigateur sur la boîte du maillage
+  fx.font = `200px "Tenor Sans", Optima, sans-serif`; fx.textBaseline = "alphabetic";
+  const m = fx.measureText("CCC STUDIOS"), hw = m.actualBoundingBoxAscent;
+  fx.save(); fx.translate(X(boiteMot.min.x), Y(boiteMot.min.y));
+  fx.scale((boiteMot.max.x - boiteMot.min.x) * ppm / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft), (boiteMot.max.y - boiteMot.min.y) * ppm / hw);
+  fx.fillStyle = "#fff"; fx.fillText("CCC STUDIOS", m.actualBoundingBoxLeft, 0); fx.restore();
+  const [c, x] = toile(W, H);
+  for (const [r, a] of [[ppm * 0.012, .95], [ppm * 0.035, .7], [ppm * 0.09, .45]]) { x.filter = `blur(${r}px)`; x.globalAlpha = a; x.drawImage(f, 0, 0); }
+  x.filter = "none"; x.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.0, 0.55, 0.22).multiplyScalar(1.25), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), mat);
+  p.position.set((x0 + x1) / 2, (y0 + y1) / 2, -0.597);
+  return p;
+}
+// Lumière de fenêtre : un cadre et ses lames, projeté par un spot (bandes obliques sur le mur).
+function fenetreCarte(lames) {
+  const [c, x] = toile(512, 512);
+  x.fillStyle = "#000"; x.fillRect(0, 0, 512, 512);
+  x.fillStyle = "#fff"; x.fillRect(150, 40, 212, 432);
+  if (lames) { x.fillStyle = "#000"; for (let i = 0; i < 16; i++) x.fillRect(150, 40 + i * 27, 212, 11); }
+  x.fillRect(250, 40, 10, 432);
+  x.filter = "blur(4px)"; x.drawImage(c, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+/* ---------- la salle (6 m de large, mur du logo en z = −0,6) ---------- */
+const SALLE = { x: 3, zAvant: 5.4, zMur: -0.6, h: 4 };
+const bois = planches({});
+const murMat = new THREE.MeshStandardMaterial({ map: bois, roughness: 0.62, metalness: 0 });
+bois.repeat.set(2, 1.35);
+const mur = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), murMat);
+mur.position.set(0, 2, SALLE.zMur); mur.receiveShadow = true; scene.add(mur);
+const boisCote = bois.clone(); boisCote.needsUpdate = true; boisCote.repeat.set(2, 1.35);
+const coteMat = new THREE.MeshStandardMaterial({ map: boisCote, roughness: 0.66 });
+// mur de droite (plein)
+const droite = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), coteMat);
+droite.rotation.y = -Math.PI / 2; droite.position.set(SALLE.x, 2, 2.4); droite.receiveShadow = true; scene.add(droite);
+// mur de gauche avec deux fenêtres à lames
+const FEN = [[0.55, 1.45], [2.55, 3.45]], FY = [0.55, 3.35];
+const gauche = new THREE.Group(); scene.add(gauche);
+function panneau(z0, z1, y0, y1) {
+  const g = new THREE.PlaneGeometry(z1 - z0, y1 - y0); const m = new THREE.Mesh(g, coteMat);
+  m.rotation.y = Math.PI / 2; m.position.set(-SALLE.x, (y0 + y1) / 2, (z0 + z1) / 2); m.receiveShadow = true; gauche.add(m);
+}
+panneau(SALLE.zMur, FEN[0][0], 0, 4); panneau(FEN[0][1], FEN[1][0], 0, 4); panneau(FEN[1][1], SALLE.zAvant, 0, 4);
+for (const [z0, z1] of FEN) { panneau(z0, z1, 0, FY[0]); panneau(z0, z1, FY[1], 4); }
+const ciel = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.86, 0.66).multiplyScalar(2.2) });
+const lameMat = new THREE.MeshStandardMaterial({ color: 0xe9dfcf, roughness: 0.5 });
+const cadreMat = new THREE.MeshStandardMaterial({ color: 0x2a211a, roughness: 0.5, metalness: 0.3 });
+for (const [z0, z1] of FEN) {
+  const vitre = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, FY[1] - FY[0]), ciel);
+  vitre.rotation.y = Math.PI / 2; vitre.position.set(-SALLE.x - 0.06, (FY[0] + FY[1]) / 2, (z0 + z1) / 2); scene.add(vitre);
+  const lames = new THREE.InstancedMesh(new THREE.BoxGeometry(0.012, 0.07, z1 - z0 - 0.02), lameMat, 28);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.75));
+  for (let i = 0; i < 28; i++) { m.compose(new THREE.Vector3(-SALLE.x - 0.02, FY[0] + 0.06 + i * 0.1, (z0 + z1) / 2), q, new THREE.Vector3(1, 1, 1)); lames.setMatrixAt(i, m); }
+  scene.add(lames);
+  for (const [w, h, y, z] of [[0.05, FY[1] - FY[0] + 0.1, (FY[0] + FY[1]) / 2, z0], [0.05, FY[1] - FY[0] + 0.1, (FY[0] + FY[1]) / 2, z1], [z1 - z0, 0.05, FY[0], (z0 + z1) / 2], [z1 - z0, 0.05, FY[1], (z0 + z1) / 2]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, w), cadreMat); b.position.set(-SALLE.x + 0.01, y, z); scene.add(b);
+  }
+}
+// mur avant et plafond
+const avant = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), coteMat); avant.rotation.y = Math.PI; avant.position.set(0, 2, SALLE.zAvant); scene.add(avant);
+const plafond = new THREE.Mesh(new THREE.PlaneGeometry(6, 6.2), new THREE.MeshStandardMaterial({ color: 0x1b140f, roughness: 0.9 }));
+plafond.rotation.x = Math.PI / 2; plafond.position.set(0, SALLE.h, 2.4); scene.add(plafond);
+const spotMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.85, 0.65).multiplyScalar(3) });
+for (const [sx, sz] of [[-1.6, 0.9], [0, 0.9], [1.6, 0.9], [-1, 3], [1, 3]]) {
+  const d = new THREE.Mesh(new THREE.CircleGeometry(0.06, 24), spotMat); d.rotation.x = Math.PI / 2; d.position.set(sx, SALLE.h - 0.005, sz); scene.add(d);
+}
+// sol : parquet ciré qui reflète (miroir sous un parquet un peu transparent)
+const parquet = planches({ teinte: [26, 34], sat: [55, 68], lum: [40, 54], rangs: 22, noeuds: 0.35, joint: "rgba(60,30,10,.7)" });
+parquet.rotation = Math.PI / 2; parquet.repeat.set(2.2, 2);
+const miroir = new Reflector(new THREE.PlaneGeometry(6, 6), { textureWidth: 1024, textureHeight: 1024, color: 0x777777, clipBias: 0.003 });
+miroir.rotation.x = -Math.PI / 2; miroir.position.set(0, -0.002, 2.4); scene.add(miroir);
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshPhysicalMaterial({ map: parquet, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.12, transparent: true, opacity: 0.8 }));
+sol.rotation.x = -Math.PI / 2; sol.position.set(0, 0, 2.4); sol.receiveShadow = true; scene.add(sol);
+const tapisM = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.012, 5.3), new THREE.MeshStandardMaterial({ map: tapis(), roughness: 1 }));
+tapisM.position.set(0, 0.006, 2.35); tapisM.receiveShadow = true; scene.add(tapisM);
+
+/* ---------- lumières ---------- */
+scene.add(new THREE.HemisphereLight(0xffe2c0, 0x2a160a, 0.35));
+function spot(couleur, force, pos, cible, angle, penombre, ombre, carte) {
+  const s = new THREE.SpotLight(couleur, force, 0, angle, penombre, 2);
+  s.position.set(...pos); s.target.position.set(...cible); scene.add(s, s.target);
+  if (ombre || carte) { s.castShadow = true; s.shadow.mapSize.set(1024, 1024); s.shadow.bias = -0.0004; s.shadow.normalBias = 0.02; }
+  if (carte) s.map = carte;
+  return s;
+}
+spot(0xffe3c4, 16, [0.9, 3.9, 3.4], [0, 1.0, 0], 0.42, 0.7, true);                 // clé sur le mannequin
+spot(0xffd7a8, 16, [-1.4, 2.2, 2.6], [0, 1.1, 0], 0.5, 0.9, false);               // débouché
+for (const sx of [-1.8, 0, 1.8]) spot(0xffc58a, 12, [sx, 3.95, 0.1], [sx, 0.6, -0.6], 0.7, 1, false);   // lavage du mur
+spot(0xfff0dc, 10, [0, 1.6, 1.2], [0, 2.1, -0.6], 0.38, 0.8, false);               // devant du logo
+spot(0xffd9a0, 120, [-2.95, 3.0, 1.0], [-1.1, 1.4, -0.6], 0.5, 0.25, true, fenetreCarte(true));   // soleil et lames (gauche)
+spot(0xffcf90, 70, [-2.95, 2.4, 3.0], [1.9, 1.5, -0.6], 0.32, 0.35, true, fenetreCarte(false));   // bande de soleil (droite)
+
+/* ---------- objets du modèle (mannequin, logo, poteaux) ---------- */
+const MAT = {
+  mannequin: new THREE.MeshPhysicalMaterial({ color: 0xefe1cf, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 0.2, sheenColor: 0xfff0e0 }),
+  logo: new THREE.MeshStandardMaterial({ color: 0x2e2a27, metalness: 0.85, roughness: 0.32 }),
+  chrome: new THREE.MeshStandardMaterial({ color: 0xe8e6e2, metalness: 1, roughness: 0.07 }),
+  velours: new THREE.MeshPhysicalMaterial({ color: 0x8a0c16, roughness: 0.75, sheen: 1, sheenRoughness: 0.4, sheenColor: 0xff6a6a }),
+  verre: new THREE.MeshPhysicalMaterial({ color: 0xd9efe9, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.32, clearcoat: 1 }),
+  plaque: null
+};
+const env = { pmrem: new THREE.PMREMGenerator(renderer) };
+const pivot = new THREE.Vector3(0, 1.72, 0);   // la tête du mannequin (au-dessus du cou coupé à 1,67 m)
+
+const chargement = $("chargement"), prog = $("prog");
+new GLTFLoader().load("showroom.gltf.json", g => {
+  const boites = { mot: new THREE.Box3(), sym: new THREE.Box3() };
+  const a_retirer = [];
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const n = o.name;
+    if (n.endsWith("_halo")) { a_retirer.push(o); return; }
+    if (n.startsWith("HERO_mannequin")) { o.material = MAT.mannequin; o.castShadow = true; o.receiveShadow = true; }
+    else if (n.startsWith("LOGO_")) { o.material = MAT.logo; o.castShadow = false; o.updateWorldMatrix(true, false); boites[n.startsWith("LOGO_wordmark") ? "mot" : "sym"].expandByObject(o); }
+    else if (n.startsWith("PRP_rope")) { o.material = MAT.velours; o.castShadow = true; }
+    else if (n.startsWith("PRP_stanchion")) { o.material = MAT.chrome; o.castShadow = true; }
+    else if (n.startsWith("PRP_glass")) { o.material = MAT.verre; o.renderOrder = 3; }
+    else if (n.startsWith("PRP_plaque")) { a_retirer.push(o); }
+  });
+  for (const o of a_retirer) o.parent.remove(o);
+  scene.add(g.scene);
+  g.scene.updateMatrixWorld(true);
+  const b1 = new THREE.Box3(); g.scene.traverse(o => { if (o.isMesh && o.name.startsWith("HERO")) b1.expandByObject(o); });
+  pivot.y = b1.max.y + 0.07;
+  document.fonts.load('200px "Tenor Sans"').catch(() => {}).then(() => {
+    scene.add(halo(boites.mot, boites.sym));
+    // plaque d'acier brossé (texture dessinée : symbole, nom, adresse, vis)
+    const tp = plaque();
+    const pm = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.46, 0.008), [MAT.chrome, MAT.chrome, MAT.chrome, MAT.chrome, new THREE.MeshStandardMaterial({ map: tp, metalness: 0.55, roughness: 0.38 }), MAT.chrome]);
+    pm.position.set(1.32, 1.55, SALLE.zMur + 0.03); pm.castShadow = true; scene.add(pm);
+    preparerReflets();
+    pret = true; besoin = 2.5;
+    chargement.classList.add("fini");
+    window.__vitrine = { pret: true };
+  });
+}, e => { if (e.total) prog.style.width = `${Math.round(100 * e.loaded / e.total)}%`; },
+err => { chargement.querySelector("span").textContent = langue() === "en" ? "The 3D view could not load. Here is the 2D view." : "La vue 3D n'a pas pu se charger. Voici la vue 2D."; passer2D(true); });
+const langue = () => document.documentElement.lang;
+
+// Reflets : une photo à 360° de la salle, prise à la place du mannequin, pour le chrome, la laque et le verre.
+function preparerReflets() {
+  const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+  const cube = new THREE.CubeCamera(0.05, 20, rt);
+  cube.position.set(0, 1.3, 0.8);
+  const cache = []; scene.traverse(o => { if (o.isMesh && (o.material === MAT.mannequin || o.material === MAT.verre)) { cache.push(o); o.visible = false; } });
+  miroir.visible = false;
+  cube.update(renderer, scene);
+  for (const o of cache) o.visible = true; miroir.visible = true;
+  const e = env.pmrem.fromCubemap(rt.texture).texture;
+  for (const m of [MAT.mannequin, MAT.chrome, MAT.logo, MAT.verre, MAT.velours]) { m.envMap = e; m.needsUpdate = true; }
+  MAT.mannequin.envMapIntensity = 1.1; MAT.chrome.envMapIntensity = 1.4;
+}
+
+/* ---------- rendu avec lueur (bloom) ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.35, 0.5, 0.95);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- caméra : orbite autour de la tête, gardée dans la salle ---------- */
+const DEPART = { th: 0, ph: -0.1, r: 4.1 };
+const C = { th: -0.55, ph: 0.02, r: 4.3, w: 0, wp: 0, rCible: DEPART.r, intro: reduit ? 0 : 1 };
+if (reduit) Object.assign(C, { th: DEPART.th, ph: DEPART.ph, r: DEPART.r });
+const LIM = { th: 1.25, phBas: -0.42, phHaut: 0.62, rMin: 0.9, rMax: 4.4 };
+function poserCamera() {
+  let r = C.r;
+  const dir = new THREE.Vector3(Math.sin(C.th) * Math.cos(C.ph), Math.sin(C.ph), Math.cos(C.th) * Math.cos(C.ph));
+  // rester dans la salle : on raccourcit le bras si la caméra sortirait
+  for (let i = 0; i < 30; i++) {
+    const p = pivot.clone().addScaledVector(dir, r);
+    if (Math.abs(p.x) < SALLE.x - 0.25 && p.z < SALLE.zAvant - 0.25 && p.y > 0.12 && p.y < SALLE.h - 0.15) break;
+    r *= 0.95;
+  }
+  camera.position.copy(pivot).addScaledVector(dir, r);
+  camera.lookAt(pivot);
+}
+function cadrer() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.fov = w / h < 0.8 ? 52 : 40;
+  // décalage optique : la tête (pivot) monte au tiers haut, le corps entier reste dans le cadre
+  camera.setViewOffset(w, h, 0, h * (w / h < 0.8 ? 0.06 : 0.11), w, h);
+  camera.updateProjectionMatrix(); besoin = 1;
+}
+addEventListener("resize", cadrer);
+
+const aide = $("aide");
+let pret = false, besoin = 1, utilise = false;
+const marquer = () => { if (!utilise) { utilise = true; setTimeout(() => aide.classList.add("off"), 2200); } };
+const P = { bas: false, lx: 0, ly: 0, lt: 0, w: 0, wp: 0, doigts: new Map(), d0: 0, r0: 0 };
+const maintenant = () => performance.now() / 1000;
+canvas.addEventListener("pointerdown", e => {
+  canvas.setPointerCapture(e.pointerId); P.doigts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (P.doigts.size === 2) { const [a, b] = [...P.doigts.values()]; P.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); P.r0 = C.rCible; }
+  Object.assign(P, { bas: true, lx: e.clientX, ly: e.clientY, lt: maintenant(), w: 0, wp: 0 });
+  C.w = 0; C.wp = 0; C.intro = 0; canvas.classList.add("tient");
+});
+canvas.addEventListener("pointermove", e => {
+  if (!P.doigts.has(e.pointerId)) return;
+  P.doigts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (P.doigts.size === 2) {   // pincer pour approcher
+    const [a, b] = [...P.doigts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    C.rCible = clamp(P.r0 * P.d0 / Math.max(d, 1), LIM.rMin, LIM.rMax); marquer(); besoin = 1; return;
+  }
+  const t = maintenant(), dt = Math.max(1 / 240, t - P.lt), k = 3.2 / Math.min(innerWidth, 1000);
+  const dth = -(e.clientX - P.lx) * k, dph = (e.clientY - P.ly) * k * 0.6;
+  C.th = clamp(C.th + dth, -LIM.th, LIM.th); C.ph = clamp(C.ph + dph, LIM.phBas, LIM.phHaut);
+  P.w = lerp(P.w, dth / dt, 0.45); P.wp = lerp(P.wp, dph / dt, 0.45);
+  P.lx = e.clientX; P.ly = e.clientY; P.lt = t; besoin = 1;
+  if (Math.abs(dth) + Math.abs(dph) > 0.002) marquer();
+});
+const fin = e => {
+  P.doigts.delete(e.pointerId); canvas.classList.remove("tient");
+  if (P.doigts.size) return;
+  if (maintenant() - P.lt < 0.09) { C.w = clamp(P.w, -4, 4); C.wp = clamp(P.wp, -2, 2); }   // élan
+};
+canvas.addEventListener("pointerup", fin); canvas.addEventListener("pointercancel", fin);
+canvas.addEventListener("wheel", e => { e.preventDefault(); C.rCible = clamp(C.rCible * Math.exp(e.deltaY * 0.0012), LIM.rMin, LIM.rMax); C.intro = 0; marquer(); besoin = 1; }, { passive: false });
+canvas.addEventListener("dblclick", () => recentrer());
+canvas.addEventListener("keydown", e => {
+  const pas = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
+  if (pas) { e.preventDefault(); C.w += pas[0] * 6; C.wp += pas[1] * 6; C.intro = 0; besoin = 1; }
+  if (e.key === "+" || e.key === "=") C.rCible = clamp(C.rCible * 0.88, LIM.rMin, LIM.rMax);
+  if (e.key === "-") C.rCible = clamp(C.rCible * 1.12, LIM.rMin, LIM.rMax);
+  besoin = 1;
+});
+let retour = null;
+function recentrer() { retour = { t: 0, de: { th: C.th, ph: C.ph, r: C.r } }; C.w = C.wp = 0; C.intro = 0; C.rCible = DEPART.r; besoin = 1; }
+$("recentrer").addEventListener("click", recentrer);
+
+function pas(dt) {
+  if (C.intro > 0 && pret) {   // arrivée : on s'approche en tournant doucement
+    C.intro = Math.max(0, C.intro - dt / 3.2); const e = 1 - Math.pow(C.intro, 3);
+    C.th = lerp(-0.55, DEPART.th, e); C.ph = lerp(0.02, DEPART.ph, e); C.r = lerp(4.3, DEPART.r, e); C.rCible = C.r; besoin = 1;
+  } else if (retour) {
+    retour.t = Math.min(1, retour.t + dt / (reduit ? 0.01 : 0.9)); const e = 1 - Math.pow(1 - retour.t, 3);
+    C.th = lerp(retour.de.th, DEPART.th, e); C.ph = lerp(retour.de.ph, DEPART.ph, e); C.r = lerp(retour.de.r, DEPART.r, e); C.rCible = C.r;
+    if (retour.t >= 1) retour = null; besoin = 1;
+  } else {
+    if (!P.bas || !P.doigts.size) {
+      const amort = Math.exp(-(reduit ? 12 : 2.6) * dt);
+      C.w *= amort; C.wp *= amort;
+      if (Math.abs(C.w) > 1e-4 || Math.abs(C.wp) > 1e-4) {
+        C.th += C.w * dt; C.ph += C.wp * dt;
+        if (C.th < -LIM.th || C.th > LIM.th) { C.th = clamp(C.th, -LIM.th, LIM.th); C.w *= -0.25; }   // petit rebond aux bords
+        if (C.ph < LIM.phBas || C.ph > LIM.phHaut) { C.ph = clamp(C.ph, LIM.phBas, LIM.phHaut); C.wp *= -0.25; }
+        besoin = 1;
+      }
+    }
+    const dr = C.rCible - C.r; if (Math.abs(dr) > 1e-4) { C.r += dr * (1 - Math.exp(-7 * dt)); besoin = 1; }
+  }
+  poserCamera();
+}
+
+/* ---------- 2D / 3D ---------- */
+let mode3d = true;
+function passer2D(v) {
+  mode3d = !v; $("vue2d").hidden = !v; canvas.style.visibility = v ? "hidden" : "visible";
+  $("b2d").setAttribute("aria-pressed", v); $("b3d").setAttribute("aria-pressed", !v);
+  $("recentrer").hidden = v; aide.hidden = v; besoin = 1;
+}
+$("b2d").addEventListener("click", () => passer2D(true));
+$("b3d").addEventListener("click", () => passer2D(false));
+
+/* ---------- boucle : on ne dessine que si quelque chose bouge ---------- */
+let t0 = maintenant();
+function boucle() {
+  const t = maintenant(), dt = Math.min(0.05, t - t0); t0 = t;
+  if (mode3d) { pas(dt); if (besoin > 0) { composer.render(dt); besoin -= dt; } }
+  requestAnimationFrame(boucle);
+}
+cadrer(); poserCamera(); requestAnimationFrame(boucle);
+window.__sim = { C, pas: n => { for (let i = 0; i < n; i++) pas(1 / 60); composer.render(); }, recentrer, passer2D };
+</script>
+
+</body>
+</html>
