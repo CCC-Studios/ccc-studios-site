@@ -300,6 +300,8 @@ footer { font-size: 13px; color: var(--doux); }
       lignes: ["Ce contenu n'est peut-être pas authentique."], petit: "Le registre est mis à jour à chaque livraison.", signaler: true };
     if (x.type === "demo") return { cls: "t-ok", etiquette: "Authentique", titre: "Authentique · Démo, entreprise fictive.",
       lignes: ["Une démo de CCC Studios : l'entreprise montrée n'existe pas."] };
+    if (x.type === "jenn" && x.persona) return { cls: "t-ok", etiquette: "Authentique", titre: "Authentique · " + x.persona + ", personnage IA de CCC Studios.",
+      lignes: [x.persona + " n'est pas Jennifer : c'est une autre personnalité IA créée par CCC Studios.", "Image créée par IA."] };
     if (x.type === "jenn") return { cls: "t-ok", etiquette: "Authentique", titre: "Authentique · Contenu de Jennifer (ses comptes).", lignes: [] };
     if (x.type === "prive") return { cls: "t-alerte", etiquette: "Non publié", titre: "Ce contenu n'a jamais été publié par CCC Studios.",
       lignes: ["S'il circule, signalez-le."], signaler: true };
