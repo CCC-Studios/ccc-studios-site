@@ -4,13 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Portfolio · CCC Studios Créatif</title>
-<meta name="description" content="« The Woman in Flux », série publiée dans CREOOZA Magazine (numéro 09, novembre 2026) : histoires écrites par des humains, images créées par IA, avec Jennifer Shems-Mylie, actrice IA.">
+<meta name="description" content="« The Woman in Flux », série publiée dans CREOOZA Magazine (numéro 09, novembre 2026) : histoires écrites par des humains, images créées par IA, avec Jennifer Shems-Mylie, actrice IA.">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Portfolio · CCC Studios Créatif">
-<meta property="og:description" content="« The Woman in Flux », série publiée dans CREOOZA Magazine (numéro 09, novembre 2026) : histoires écrites par des humains, images créées par IA, avec Jennifer Shems-Mylie, actrice IA.">
+<meta property="og:description" content="« The Woman in Flux », série publiée dans CREOOZA Magazine (numéro 09, novembre 2026) : histoires écrites par des humains, images créées par IA, avec Jennifer Shems-Mylie, actrice IA.">
 <meta property="og:url" content="https://ccc-studios.com/creatif/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CCC Studios">
@@ -244,6 +244,35 @@ a.carte:hover{border-color:var(--rose)}
 @media (max-width:860px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pf figure{grid-column:span 1}.pf figure.s{grid-column:span 2}.pf figure.s .media{aspect-ratio:2576/1667;height:auto}.credits{grid-template-columns:1fr}}
 @media (max-width:480px){.pf figcaption{flex-direction:column}}
 </style>
+
+<style>
+/* Vitrine façon galerie (3 déc.) */
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filtres button{font:500 13.5px/1 var(--police-texte);color:var(--rose);background:transparent;border:1px solid var(--trait);border-radius:999px;padding:9px 14px;cursor:pointer}
+.filtres button[aria-pressed="true"]{color:var(--blanc);border-color:var(--cramoisi);background:rgba(195,0,1,.18)}
+.vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.vt-carte{display:grid;gap:10px;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--blanc);cursor:pointer;font:inherit}
+.vt-carte[hidden]{display:none}
+.vt-media{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;border:1px solid var(--trait);background:#1E0007}
+.vt-media img,.vt-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vt-carte:hover .vt-media img,.vt-carte:hover .vt-media video,.vt-carte:focus-visible .vt-media img{transform:scale(1.03)}
+.vt-carte:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:6px}
+.vt-ia{position:absolute;left:10px;top:10px;font:500 12px/1 var(--police-texte);letter-spacing:.04em;padding:6px 9px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff}
+.vt-bas{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vt-bas b{font:500 17px/1.25 var(--police-titre)}
+.vt-bas span{font:500 12px/1.4 var(--police-texte);letter-spacing:.06em;text-transform:uppercase;color:var(--rose);white-space:nowrap}
+.vt-ligne{color:var(--rose);font-size:14.5px;margin:-4px 0 0}
+dialog.vt-q{max-width:min(440px,calc(100vw - 32px));border:1px solid var(--trait);border-radius:10px;background:#1E0007;color:var(--blanc);padding:0}
+dialog.vt-q::backdrop{background:rgba(10,0,3,.72);backdrop-filter:blur(3px)}
+.vt-q img{display:block;width:100%;height:clamp(140px,26vh,230px)!important;object-fit:cover;object-position:50% 40%}
+.vt-q .in{padding:22px 22px 20px;display:grid;gap:14px}
+.vt-q h3{margin:0;font:500 clamp(20px,2.4vw,24px)/1.25 var(--police-titre)}
+.vt-q p{margin:0;color:var(--rose);font-size:14px}
+.vt-q .appels{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:980px){.vt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.vt{gap:18px 12px}.vt-bas{flex-direction:column;gap:4px}.vt-bas b{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){.vt-media video{display:none}}
+</style>
 </head>
 <body>
 <header class="bande tete">
@@ -270,17 +299,116 @@ a.carte:hover{border-color:var(--rose)}
   <section class="bande heros-simple" aria-labelledby="titre">
     <div class="cadre">
       <p class="surtitre">Portfolio</p>
-      <h1 id="titre">Nos images, <em>publiées</em>.</h1>
-      <p class="chapeau">Des séries faites au studio : des histoires écrites à la main, des images créées par IA, et Jennifer Shems-Mylie, notre actrice IA, dans les rôles.</p>
-      <div class="appels"><a class="bouton" href="#serie">Voir la série</a><a class="bouton vide" href="mailto:bonjour@ccc-studios.com">Nous écrire</a></div>
+      <h1 id="titre">Nos projets, <em>en images</em>.</h1>
+      <p class="chapeau">Sites, 3D, vidéos, images et outils faits au studio. Cliquez sur un projet pour nous en parler. Tout ce qui est créé par IA est dit.</p>
+      <div class="appels"><a class="bouton" href="#projets">Voir les projets</a><a class="bouton vide" href="mailto:bonjour@ccc-studios.com">Nous écrire</a></div>
     </div>
+  </section>
+  <section class="bande section" id="projets" aria-labelledby="titre-vitrine">
+    <div class="cadre">
+      <div class="entete-section">
+        <p class="surtitre">Ce qu’on fait</p>
+        <h2 id="titre-vitrine" class="grand">Choisissez, <em>on en parle</em>.</h2>
+      </div>
+      <div class="filtres" role="group" aria-label="Ce qu’on fait"><button type="button" data-f="" aria-pressed="true">Tout</button><button type="button" data-f="web" aria-pressed="false">Sites Web</button><button type="button" data-f="3d" aria-pressed="false">3D interactive</button><button type="button" data-f="art" aria-pressed="false">Art génératif</button><button type="button" data-f="video" aria-pressed="false">Vidéo</button><button type="button" data-f="social" aria-pressed="false">Réseaux sociaux</button><button type="button" data-f="image" aria-pressed="false">Image et éditorial</button><button type="button" data-f="produit" aria-pressed="false">Produits</button><button type="button" data-f="marque" aria-pressed="false">Identité</button></div>
+      <div class="vt">
+        <button type="button" class="vt-carte" data-cat="web" data-nom="site-liquide" data-titre="Site liquide en 3D" data-c="Sites Web">
+          <span class="vt-media"><img src="/creatif/vitrine/m/site-liquide.webp" srcset="/creatif/vitrine/m/site-liquide-petit.webp 450w, /creatif/vitrine/m/site-liquide.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><video src="/creatif/vitrine/m/site-liquide.mp4" poster="/creatif/vitrine/m/site-liquide.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="vt-bas"><b>Site liquide en 3D</b><span>Sites Web</span></span>
+          <span class="vt-ligne">Encre qui coule, objet chromé, glitch.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="web" data-nom="particules" data-titre="Site en particules" data-c="Sites Web">
+          <span class="vt-media"><img src="/creatif/vitrine/m/particules.webp" srcset="/creatif/vitrine/m/particules-petit.webp 450w, /creatif/vitrine/m/particules.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><video src="/creatif/vitrine/m/particules.mp4" poster="/creatif/vitrine/m/particules.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="vt-bas"><b>Site en particules</b><span>Sites Web</span></span>
+          <span class="vt-ligne">Un nuage qui change de forme au défilement.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="3d" data-nom="cocktail-3d" data-titre="Produit en 3D qu&#x27;on manipule" data-c="3D interactive">
+          <span class="vt-media"><img src="/creatif/vitrine/m/cocktail-3d.webp" srcset="/creatif/vitrine/m/cocktail-3d-petit.webp 450w, /creatif/vitrine/m/cocktail-3d.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><video src="/creatif/vitrine/m/cocktail-3d.mp4" poster="/creatif/vitrine/m/cocktail-3d.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="vt-bas"><b>Produit en 3D qu’on manipule</b><span>3D interactive</span></span>
+          <span class="vt-ligne">On le tourne, le liquide bouge.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="video" data-nom="pub-video" data-titre="Pub vidéo avec actrice IA" data-c="Vidéo">
+          <span class="vt-media"><img src="/creatif/vitrine/m/pub-video.webp" srcset="/creatif/vitrine/m/pub-video-petit.webp 450w, /creatif/vitrine/m/pub-video.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="vt-ia">Image IA</span></span>
+          <span class="vt-bas"><b>Pub vidéo avec actrice IA</b><span>Vidéo</span></span>
+          <span class="vt-ligne">Jennifer présente votre offre.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="art" data-nom="collerette" data-titre="Collerette" data-c="Art génératif">
+          <span class="vt-media"><img src="/creatif/vitrine/m/collerette.webp" srcset="/creatif/vitrine/m/collerette-petit.webp 450w, /creatif/vitrine/m/collerette.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+          <span class="vt-bas"><b>Collerette</b><span>Art génératif</span></span>
+          <span class="vt-ligne">Un iris qui pousse : une œuvre par graine.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="social" data-nom="carrousel" data-titre="Carrousel animé" data-c="Réseaux sociaux">
+          <span class="vt-media"><img src="/creatif/vitrine/m/carrousel.webp" srcset="/creatif/vitrine/m/carrousel-petit.webp 450w, /creatif/vitrine/m/carrousel.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><video src="/creatif/vitrine/m/carrousel.mp4" poster="/creatif/vitrine/m/carrousel.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="vt-bas"><b>Carrousel animé</b><span>Réseaux sociaux</span></span>
+          <span class="vt-ligne">Chaque diapo bouge.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="image" data-nom="creooza" data-titre="Série éditoriale" data-c="Image et éditorial">
+          <span class="vt-media"><img src="/creatif/vitrine/m/creooza.webp" srcset="/creatif/vitrine/m/creooza-petit.webp 450w, /creatif/vitrine/m/creooza.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="vt-ia">Image IA</span></span>
+          <span class="vt-bas"><b>Série éditoriale</b><span>Image et éditorial</span></span>
+          <span class="vt-ligne">Publiée dans CREOOZA Magazine.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="3d" data-nom="showroom" data-titre="Showroom mode en 3D" data-c="3D interactive">
+          <span class="vt-media"><img src="/creatif/vitrine/m/showroom.webp" srcset="/creatif/vitrine/m/showroom-petit.webp 450w, /creatif/vitrine/m/showroom.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+          <span class="vt-bas"><b>Showroom mode en 3D</b><span>3D interactive</span></span>
+          <span class="vt-ligne">Tournez autour du mannequin.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="produit" data-nom="real-eyes" data-titre="Real Eyes" data-c="Produits">
+          <span class="vt-media"><img src="/creatif/vitrine/m/real-eyes.webp" srcset="/creatif/vitrine/m/real-eyes-petit.webp 450w, /creatif/vitrine/m/real-eyes.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+          <span class="vt-bas"><b>Real Eyes</b><span>Produits</span></span>
+          <span class="vt-ligne">De vrais yeux pour vos personnages IA.</span>
+        </button>
+        <button type="button" class="vt-carte" data-cat="marque" data-nom="kit-marque" data-titre="Kit de marque" data-c="Identité">
+          <span class="vt-media"><img src="/creatif/vitrine/m/kit-marque.webp" srcset="/creatif/vitrine/m/kit-marque-petit.webp 450w, /creatif/vitrine/m/kit-marque.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+          <span class="vt-bas"><b>Kit de marque</b><span>Identité</span></span>
+          <span class="vt-ligne">Logo, couleurs, polices, règles.</span>
+        </button>
+      </div>
+    </div>
+    <dialog class="vt-q" id="vt-q" aria-labelledby="vt-q-t">
+      <img id="vt-q-i" src="/creatif/vitrine/m/site-liquide-petit.webp" alt="" width="900" height="506">
+      <div class="in">
+        <h3 id="vt-q-t"></h3>
+        <p>Votre application de courriel s’ouvre avec un message déjà écrit. Vous pouvez le modifier avant de l’envoyer.</p>
+        <div class="appels"><a class="bouton" id="vt-q-oui" href="mailto:bonjour@ccc-studios.com">Oui, écrire à CCC Studios</a><button type="button" class="bouton vide" id="vt-q-non">Non, merci</button></div>
+      </div>
+    </dialog>
+<script>
+(function(){
+  var Q={q:'Vous aimeriez en savoir plus sur',s:'Demande : {t}',b:"Bonjour CCC Studios,\n\nJ'aimerais en savoir plus sur : {t} ({c}).\n\nMon projet en quelques mots :\n\n\nMon nom :\nMon entreprise (s'il y a lieu) :\n\nMerci !"};
+  var d=document.getElementById("vt-q"),t=document.getElementById("vt-q-t"),im=document.getElementById("vt-q-i"),oui=document.getElementById("vt-q-oui");
+  var cartes=[].slice.call(document.querySelectorAll(".vt-carte"));
+  cartes.forEach(function(c){
+    c.addEventListener("click",function(){
+      var ti=c.getAttribute("data-titre"),ca=c.getAttribute("data-c");
+      t.textContent=Q.q+" « "+ti+" » ?";
+      if(document.documentElement.lang!=="fr")t.textContent=Q.q+" “"+ti+"”?";
+      im.src="/creatif/vitrine/m/"+c.getAttribute("data-nom")+"-petit.webp";
+      oui.href="mailto:bonjour@ccc-studios.com?subject="+encodeURIComponent(Q.s.replace("{t}",ti))+"&body="+encodeURIComponent(Q.b.replace("{t}",ti).replace("{c}",ca));
+      if(d.showModal)d.showModal();else location.href=oui.href;
+    });
+    var v=c.querySelector("video");
+    if(v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      if("IntersectionObserver" in window)new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.preload="auto";v.play().catch(function(){})}else v.pause()})},{rootMargin:"120px"}).observe(c);
+    }
+  });
+  document.getElementById("vt-q-non").addEventListener("click",function(){d.close()});
+  oui.addEventListener("click",function(){setTimeout(function(){d.close()},300)});
+  d.addEventListener("click",function(e){if(e.target===d)d.close()});
+  [].slice.call(document.querySelectorAll(".filtres button")).forEach(function(b,i,all){
+    b.addEventListener("click",function(){
+      all.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      var f=b.getAttribute("data-f");cartes.forEach(function(c){c.hidden=!!f&&c.getAttribute("data-cat")!==f});
+    });
+  });
+})();
+</script>
   </section>
   <section class="bande section univers" id="serie" aria-labelledby="titre-serie">
     <div class="cadre credits">
       <div class="entete-section">
         <p class="surtitre">Publiée dans CREOOZA Magazine · numéro 09 · novembre 2026</p>
         <h2 id="titre-serie" class="grand"><em>The Woman in Flux</em></h2>
-        <div class="texte"><p>Série 04, pages 26 à 33, section Surreal &amp; Conceptual Art.</p><p>Les femmes de la série sont des personnages des histoires de Daniel Ortega, écrites sans IA. Jennifer y joue les rôles : leurs cheveux foncés sont ceux des personnages, pas les siens.</p></div>
+        <div class="texte"><p>Série 04, pages 26 à 33, section Surreal &amp ; Conceptual Art.</p><p>Les femmes de la série sont des personnages des histoires de Daniel Ortega, écrites sans IA. Jennifer y joue les rôles : leurs cheveux foncés sont ceux des personnages, pas les siens.</p></div>
         <div class="appels"><a class="bouton" href="https://www.magcloud.com/browse/issue/3447967" rel="noopener">Le numéro sur MagCloud</a><a class="bouton vide" href="https://www.instagram.com/creoozamagazine/" rel="noopener">@creoozamagazine</a></div>
       </div>
       <ul class="registre"><li><span>Direction de la création</span><span class="qui">Daniel Ortega · CCC Studios</span></li><li><span>Actrice IA</span><span class="qui">Jennifer Shems-Mylie</span></li><li><span>Histoires</span><span class="qui">Écrites par des humains</span></li><li><span>Images</span><span class="qui">Créées par IA</span></li><li><span>Garde-robe, stylisme, maquillage</span><span class="qui">Générés par IA, conçus par Daniel Ortega</span></li></ul>
@@ -292,49 +420,49 @@ a.carte:hover{border-color:var(--rose)}
       <div class="pf">
         <figure class="p">
           <a class="media" href="/creatif/portfolio/m/creeoza-4-grand.webp" aria-label="Lune (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-4.webp" srcset="/creatif/portfolio/m/creeoza-4-petit.webp 500w, /creatif/portfolio/m/creeoza-4.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Lune" width="1000" height="1294" loading="lazy" decoding="async">
+            <img src="/creatif/portfolio/m/creeoza-4.webp" srcset="/creatif/portfolio/m/creeoza-4-petit.webp 500w, /creatif/portfolio/m/creeoza-4.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Lune" width="1000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Lune</b><a href="/jennshems/authentifier/?id=CCC-GGR5QE">Authentifier CCC-GGR5QE</a></figcaption>
         </figure>
         <figure class="p">
           <a class="media" href="/creatif/portfolio/m/creeoza-2-grand.webp" aria-label="Piscine (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-2.webp" srcset="/creatif/portfolio/m/creeoza-2-petit.webp 500w, /creatif/portfolio/m/creeoza-2.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Piscine" width="1000" height="1294" loading="lazy" decoding="async">
+            <img src="/creatif/portfolio/m/creeoza-2.webp" srcset="/creatif/portfolio/m/creeoza-2-petit.webp 500w, /creatif/portfolio/m/creeoza-2.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Piscine" width="1000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Piscine</b><a href="/jennshems/authentifier/?id=CCC-9D9BET">Authentifier CCC-9D9BET</a></figcaption>
         </figure>
         <figure class="p">
-          <a class="media" href="/creatif/portfolio/m/creeoza-5-grand.webp" aria-label="Anneau d'eau (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-5.webp" srcset="/creatif/portfolio/m/creeoza-5-petit.webp 500w, /creatif/portfolio/m/creeoza-5.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Anneau d'eau" width="1000" height="1294" loading="lazy" decoding="async">
+          <a class="media" href="/creatif/portfolio/m/creeoza-5-grand.webp" aria-label="Anneau d’eau (Image de la série The Woman in Flux)">
+            <img src="/creatif/portfolio/m/creeoza-5.webp" srcset="/creatif/portfolio/m/creeoza-5-petit.webp 500w, /creatif/portfolio/m/creeoza-5.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Anneau d’eau" width="1000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Anneau d’eau</b><a href="/jennshems/authentifier/?id=CCC-YPXQ9F">Authentifier CCC-YPXQ9F</a></figcaption>
         </figure>
         <figure class="p">
           <a class="media" href="/creatif/portfolio/m/creeoza-6-grand.webp" aria-label="Tourbillon (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-6.webp" srcset="/creatif/portfolio/m/creeoza-6-petit.webp 500w, /creatif/portfolio/m/creeoza-6.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Tourbillon" width="1000" height="1294" loading="lazy" decoding="async">
+            <img src="/creatif/portfolio/m/creeoza-6.webp" srcset="/creatif/portfolio/m/creeoza-6-petit.webp 500w, /creatif/portfolio/m/creeoza-6.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Tourbillon" width="1000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Tourbillon</b><a href="/jennshems/authentifier/?id=CCC-M8D7VV">Authentifier CCC-M8D7VV</a></figcaption>
         </figure>
         <figure class="s">
           <a class="media" href="/creatif/portfolio/m/creeoza-8-grand.webp" aria-label="Pluie, kimono (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-8.webp" srcset="/creatif/portfolio/m/creeoza-8-petit.webp 1000w, /creatif/portfolio/m/creeoza-8.webp 2000w" sizes="(max-width:860px) 100vw, 730px" alt="Image de la série The Woman in Flux : Pluie, kimono" width="2000" height="1294" loading="lazy" decoding="async">
+            <img src="/creatif/portfolio/m/creeoza-8.webp" srcset="/creatif/portfolio/m/creeoza-8-petit.webp 1000w, /creatif/portfolio/m/creeoza-8.webp 2000w" sizes="(max-width:860px) 100vw, 730px" alt="Image de la série The Woman in Flux : Pluie, kimono" width="2000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Pluie, kimono</b><a href="/jennshems/authentifier/?id=CCC-68JFBD">Authentifier CCC-68JFBD</a></figcaption>
         </figure>
         <figure class="s">
           <a class="media" href="/creatif/portfolio/m/creeoza-1-grand.webp" aria-label="Tourbillon aérien (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-1.webp" srcset="/creatif/portfolio/m/creeoza-1-petit.webp 1000w, /creatif/portfolio/m/creeoza-1.webp 2000w" sizes="(max-width:860px) 100vw, 730px" alt="Image de la série The Woman in Flux : Tourbillon aérien" width="2000" height="1294" loading="lazy" decoding="async">
+            <img src="/creatif/portfolio/m/creeoza-1.webp" srcset="/creatif/portfolio/m/creeoza-1-petit.webp 1000w, /creatif/portfolio/m/creeoza-1.webp 2000w" sizes="(max-width:860px) 100vw, 730px" alt="Image de la série The Woman in Flux : Tourbillon aérien" width="2000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Tourbillon aérien</b><a href="/jennshems/authentifier/?id=CCC-1ZX8AN">Authentifier CCC-1ZX8AN</a></figcaption>
         </figure>
         <figure class="p">
           <a class="media" href="/creatif/portfolio/m/creeoza-3-grand.webp" aria-label="Voilier sous les rayons (Image de la série The Woman in Flux)">
-            <img src="/creatif/portfolio/m/creeoza-3.webp" srcset="/creatif/portfolio/m/creeoza-3-petit.webp 500w, /creatif/portfolio/m/creeoza-3.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Voilier sous les rayons" width="1000" height="1294" loading="lazy" decoding="async">
+            <img src="/creatif/portfolio/m/creeoza-3.webp" srcset="/creatif/portfolio/m/creeoza-3-petit.webp 500w, /creatif/portfolio/m/creeoza-3.webp 1000w" sizes="(max-width:860px) 50vw, 360px" alt="Image de la série The Woman in Flux : Voilier sous les rayons" width="1000" height="1294" loading="lazy" decoding="async">
             <span class="provenance">Image IA · Jennifer, actrice IA</span>
           </a>
           <figcaption><b>Voilier sous les rayons</b><a href="/jennshems/authentifier/?id=CCC-96W60Q">Authentifier CCC-96W60Q</a></figcaption>
