@@ -9,6 +9,7 @@
 - [Jennifer Shems-Mylie](https://ccc-studios.com/jennshems/) : actrice IA déclarée, créée au Québec
 - [Charte de Jennifer](https://ccc-studios.com/jennshems/charte/) : règles publiques d'utilisation de l'IA en publicité
 - [Authentifier une vidéo](https://ccc-studios.com/jennshems/authentifier/) : vérifier qu'une vidéo de Jennifer est authentique
+- [CCC-AIR](https://ccc-studios.com/ccc-air/) : registre public des personas IA déclarées, classées sur 14 axes; un humain responsable derrière chaque persona inscrite
 - [À propos](https://ccc-studios.com/a-propos/) : les cofondateurs
 - [Branche créative](https://ccc-studios.com/creatif/) et [ateliers jeunesse](https://ccc-studios.com/creatif/ateliers/)
 

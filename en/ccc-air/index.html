@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en" data-lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCC-AIR · Registry of declared AI personas</title>
+<meta name="description" content="Public registry of AI personas that say they are AI: 421 accounts classified on 14 axes, and a responsible human behind every registered persona.">
+<link rel="canonical" href="https://ccc-studios.com/en/ccc-air/">
+<link rel="alternate" hreflang="fr-CA" href="https://ccc-studios.com/ccc-air/"><link rel="alternate" hreflang="en-CA" href="https://ccc-studios.com/en/ccc-air/"><link rel="alternate" hreflang="x-default" href="https://ccc-studios.com/ccc-air/">
+<meta property="og:title" content="CCC-AIR · Registry of declared AI personas"><meta property="og:description" content="Public registry of AI personas that say they are AI: 421 accounts classified on 14 axes, and a responsible human behind every registered persona.">
+<meta property="og:url" content="https://ccc-studios.com/en/ccc-air/"><meta property="og:type" content="website"><meta property="og:locale" content="en_CA">
+<meta property="og:image" content="https://ccc-studios.com/ccc-air/og-ccc-air.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!-- Page générée par Overstim : site/ccc-air/publier_ccc_air.py. Ne pas la modifier à la main ici : corriger le générateur. -->
+<style>
+:root{--fond:#F5F2EC;--surface:#FFFFFF;--encre:#180D00;--doux:#735827;--trait:rgba(115,88,39,.28);--filet:#FFC40C;--pale:rgba(255,196,12,.22);
+  --ok:#1F6B3F;--ok-fond:#E2F2E8;--danger:#A3271B;--danger-fond:#FBE1DC;
+  --ui:"Inter","Helvetica Neue",Arial,sans-serif;--nom:"Lora",Georgia,"Times New Roman",serif;--aff:"Tenor Sans","Inter",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 var(--ui)}
+a{color:var(--doux);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--doux);outline-offset:2px}
+.saut{position:absolute;left:-9999px;top:8px;z-index:9;background:var(--surface);padding:10px 14px;border-radius:10px;font-weight:600}.saut:focus{left:12px}
+.top-ccc{background:#180D00;border-bottom:2px solid #FFC40C;padding:0 16px}
+.top-ccc .dedans{max-width:1080px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top-ccc a{display:flex;align-items:center;gap:14px;text-decoration:none}
+.top-ccc img{width:155px;height:22px;display:block}
+.top-ccc .branche{font:400 12px/1 "Tenor Sans",Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F5F2EC;padding-left:14px;border-left:1px solid rgba(245,242,236,.25);white-space:nowrap}
+.top-ccc nav{display:flex;align-items:center;gap:18px;margin-left:auto}.top-ccc .langue{margin-left:4px}.top-ccc .lien{font:400 14px Inter,sans-serif;color:#F5F2EC;text-decoration:none;white-space:nowrap}.top-ccc .lien:hover{color:#FFC40C}
+.top-ccc .langue{display:flex}.top-ccc .langue a{font:600 13px Inter,sans-serif;color:#F5F2EC;border:1px solid rgba(245,242,236,.55);border-radius:999px;padding:6px 11px;min-height:32px}
+.top-ccc .langue a:hover{border-color:#FFC40C;color:#FFC40C}
+@media(max-width:760px){.top-ccc .branche{display:none}}@media(max-width:420px){.top-ccc img{width:124px;height:18px}}
+.page{max-width:1080px;margin:0 auto;padding:28px 16px 56px}
+section{padding:34px 0 0;scroll-margin-top:12px}
+.marque{font:400 13px var(--aff);text-transform:uppercase;letter-spacing:.14em;color:var(--doux);margin:0 0 14px}
+.tete::before{content:"";display:block;width:56px;height:3px;background:var(--filet);margin-bottom:18px}
+.nomlong{font-size:14px;color:var(--doux);margin:0 0 10px}
+h1{font:italic 500 clamp(34px,5.6vw,54px)/1.06 var(--nom);margin:0;text-wrap:balance}h1 em{color:var(--doux)}
+.chapeau{font-size:19px;margin:14px 0 0;max-width:46rem;text-wrap:pretty}
+.prive{font-size:15px;color:var(--doux);margin:10px 0 0;max-width:46rem}
+h2{font:italic 500 30px/1.15 var(--nom);margin:0 0 8px;text-wrap:balance}
+h3{font:600 17px/1.3 var(--ui);margin:0 0 10px}
+.intro{max-width:48rem;margin:0 0 18px;color:var(--encre)}
+.renvois{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.renvois a{font-size:14px;font-weight:600;color:var(--encre);text-decoration:none;border:1px solid var(--trait);background:var(--surface);border-radius:999px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
+.renvois a:hover{border-color:var(--doux)}
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
+.chiffre{background:var(--surface);border:1px solid var(--trait);border-radius:14px;padding:16px}
+.chiffre b{display:block;font:500 32px/1 var(--nom)}.chiffre span{color:var(--doux);font-size:14px}
+@media(max-width:760px){.chiffres{grid-template-columns:1fr 1fr}}
+.principe{background:#180D00;color:#F5F2EC;border-radius:16px;padding:22px;margin:22px 0 0}
+.principe h2{color:#fff;font-size:24px}.principe .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.principe b{display:block;color:#FFC40C;font:600 13px var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.principe p{margin:0;line-height:1.5}
+@media(max-width:760px){.principe .trois{grid-template-columns:1fr}}
+.niveaux{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 0;padding:0;list-style:none}
+@media(max-width:900px){.niveaux{grid-template-columns:1fr 1fr}}@media(max-width:520px){.niveaux{grid-template-columns:1fr}}
+.niveau{background:var(--surface);border:1px solid var(--trait);border-radius:12px;padding:12px 13px;font-size:14px;line-height:1.45;color:var(--doux)}
+.niveau b{display:block;color:var(--encre);font-size:15px;margin-bottom:2px}
+.niveau .acces{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
+.niveau.ici{box-shadow:inset 0 0 0 2px var(--doux)}.niveau.sceau{border-color:var(--ok)}.niveau.sceau .acces{color:var(--ok)}
+.boite{background:var(--surface);border:1px solid var(--trait);border-radius:16px;padding:20px}
+.recherche form{display:flex;gap:10px;flex-wrap:wrap}
+.recherche label{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);font-weight:600;margin-bottom:8px;width:100%}
+input,select,textarea{font:16px var(--ui);color:var(--encre);background:var(--fond);border:1.5px solid var(--trait);border-radius:10px;padding:11px 12px;min-width:0;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--doux);box-shadow:0 0 0 3px var(--pale)}
+.recherche input{flex:1 1 240px}
+.bouton{font:600 15px var(--ui);border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--encre);background:var(--encre);color:var(--fond);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.bouton.second{background:transparent;color:var(--encre);border-color:var(--trait)}
+.aide{font-size:14px;color:var(--doux);margin:10px 0 0}
+.resultat{margin-top:14px;border-radius:12px;padding:14px 16px;font-size:15px}
+.r-ok{background:var(--pale);border:1px solid var(--doux)}.r-liste{background:var(--fond);border:1px solid var(--trait)}.r-rien{background:var(--danger-fond);border:1px solid var(--danger)}
+.coup{padding:10px 0;border-top:1px solid var(--trait)}.coup:first-of-type{margin-top:8px}
+.coup .compte{color:var(--doux);font-weight:700;word-break:break-all}.coup .meta{color:var(--doux);font-size:14px;margin-top:2px}
+.fiche{background:var(--surface);border:1px solid var(--trait);border-radius:18px;overflow:hidden}
+.fiche-tete{background:#180D00;color:#F5F2EC;padding:20px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fiche-tete .no{font:400 12px var(--aff);letter-spacing:.16em;text-transform:uppercase;color:#FFC40C}
+.fiche-tete h3{font:italic 500 26px/1.15 var(--nom);margin:2px 0 0;color:#fff}
+.statut{margin-left:auto;background:#FFC40C;color:#180D00;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;letter-spacing:.03em}
+.fiche-corps{display:grid;grid-template-columns:300px 1fr}
+@media(max-width:760px){.fiche-corps{grid-template-columns:1fr}}
+.photo{position:relative;min-height:340px;background:#180D00}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+@media(max-width:760px){.photo{aspect-ratio:4/5;min-height:0}}
+.photo .etiq{position:absolute;right:12px;top:12px;background:rgba(24,13,0,.84);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
+.photo .badge{position:absolute;left:12px;bottom:12px;background:rgba(24,13,0,.84);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px}.photo .badge b{color:#FFC40C}
+.fiche-info{padding:22px}
+.fiche-info .qui{font-size:22px;font-weight:700;margin:0}.fiche-info .role{color:var(--doux);font-weight:600;margin:2px 0 12px}
+.coi{background:var(--fond);border-left:3px solid var(--filet);border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 14px}
+.comptes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.comptes a{background:var(--fond);border:1px solid var(--trait);border-radius:999px;padding:9px 13px;text-decoration:none;font-weight:600;font-size:14px;color:var(--encre);min-height:40px;display:inline-flex;align-items:center}
+.faits{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0 0 18px}
+@media(max-width:520px){.faits{grid-template-columns:1fr}}
+.faits dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux);font-weight:600}.faits dd{margin:2px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--trait);vertical-align:top}
+.axes th{width:36%;color:var(--doux);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.boite ol,.boite ul{margin:0;padding-left:20px}.boite li{margin-bottom:8px}.boite p{margin:0 0 10px}
+.note{font-size:14px;color:var(--doux);margin:10px 0 0}
+.nuit{background:#180D00;color:#F5F2EC;border-radius:16px;padding:22px;margin-top:14px}
+.nuit h3{color:#fff}.nuit p{margin:0 0 8px;line-height:1.5}.nuit b{color:#FFC40C}
+.filtres{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filtres input{flex:1 1 220px}
+.puces{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.puces span{font-size:14px;color:var(--doux);font-weight:600}
+.puce{border:1px solid var(--trait);background:var(--surface);color:var(--encre);border-radius:999px;padding:8px 13px;font:600 14px var(--ui);cursor:pointer;min-height:40px}
+.puce[aria-pressed="true"]{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.compte-n{color:var(--doux);font-size:15px;margin:0 0 12px}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.grille{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grille{grid-template-columns:1fr}}
+.carte{background:var(--surface);border:1px solid var(--trait);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.carte h4{margin:0;font-size:17px}.carte .compte{color:var(--doux);font-weight:700;font-size:15px;word-break:break-all}
+.carte .creneau{font-size:15px;line-height:1.4;flex:1}.carte .meta{font-size:14px;color:var(--doux)}
+.pastille{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700;background:var(--fond);border:1px solid var(--trait);margin:0 4px 4px 0}
+.pastille.inscrite{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.carte .liens{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.carte .liens a{font-size:14px;font-weight:600;text-decoration:none;background:var(--fond);border:1px solid var(--trait);padding:8px 11px;border-radius:8px;color:var(--encre);min-height:40px;display:inline-flex;align-items:center}
+.carte .ouvrir{margin-top:8px;align-self:flex-start;font-size:14px;padding:8px 13px;min-height:40px}
+.carte .axes-boite{display:none;margin-top:10px;border-top:1px solid var(--trait);padding-top:10px}.carte.ouverte .axes-boite{display:block}
+.carte table{font-size:14px}.carte th{width:46%;color:var(--doux);font-weight:600}.carte tr:first-child th,.carte tr:first-child td{border-top:0}
+.vide{grid-column:1/-1;background:var(--surface);border:1px dashed var(--trait);border-radius:14px;padding:18px}
+.plus{margin:16px auto 0;display:block}
+.principe-norme{font:italic 500 22px/1.4 var(--nom);max-width:48rem;margin:0 0 14px}.principe-norme em{color:var(--doux)}
+.brouillon{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--filet);color:#180D00;font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.norme{background:var(--surface);border:1px solid var(--trait);border-radius:14px;overflow:hidden}
+.norme thead th{background:var(--fond);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);border-top:0}
+.norme td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:640px){.norme td:first-child{white-space:normal}.norme th:nth-child(3),.norme td:nth-child(3){display:none}}
+.regle{background:var(--pale);border-radius:10px;padding:12px 14px;font-size:15px;margin:12px 0 0}
+details.plier{background:var(--surface);border:1px solid var(--trait);border-radius:16px;padding:0 20px}
+details.plier>summary{cursor:pointer;list-style:none;padding:16px 0;font:600 17px var(--ui);display:flex;justify-content:space-between;gap:12px;min-height:44px}
+details.plier>summary::-webkit-details-marker{display:none}
+details.plier>summary::after{content:"＋";color:var(--doux)}details.plier[open]>summary::after{content:"－"}
+details.plier[open]{padding-bottom:20px}
+.formulaire{display:grid;gap:14px}
+.rang{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.rang{grid-template-columns:1fr}}
+.champ{display:grid;gap:6px;align-content:start}.champ label,.champ legend{font-size:14px;font-weight:700}.champ .requis{color:var(--danger)}
+.champ .aide{margin:0;font-size:13.5px}
+fieldset{border:0;margin:0;padding:0}.choix{display:flex;gap:8px;flex-wrap:wrap}
+.choix label{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--trait);border-radius:999px;padding:9px 13px;background:var(--fond);font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+.coche{display:flex;gap:10px;align-items:flex-start;font-size:15px}.coche input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+textarea{min-height:90px;resize:vertical}
+.prepare{display:none;margin-top:12px;border-radius:12px;padding:14px 16px;font-size:15px}
+.prepare.ok{display:block;background:var(--pale);border:1px solid var(--doux)}.prepare.erreur{display:block;background:var(--danger-fond);border:1px solid var(--danger)}
+.prepare pre{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--trait);border-radius:10px;padding:12px;font-size:14px;margin:10px 0;max-height:260px;overflow:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--trait);margin-top:40px;padding-top:18px;font-size:14px;color:var(--doux)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style id="ccc-menu">
+.mnu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:6px;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:none;padding:0}
+.mnu-btn svg{width:22px;height:22px}
+.mnu-btn:focus-visible,.mnu a:focus-visible,.mnu-x:focus-visible{outline:2px solid #FFC40C;outline-offset:3px}
+.mnu{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;overflow-y:auto;padding:20px 24px calc(28px + env(safe-area-inset-bottom,0px));color:#fff}
+.mnu.ouvert{display:flex}
+.mnu-haut{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mnu-haut img{width:155px;height:22px}
+.mnu-x{width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:12px;background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.mnu-g{margin:14px 0 4px;font:600 12.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.mnu a{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font:500 22px/1.25 Lora,Georgia,serif}
+.mnu a[aria-current="page"]{color:var(--mnu-acc,#FFC40C)}
+.mnu a[aria-current="page"]::after{content:"•";font-size:22px}
+.mnu .mnu-mail{font:600 17px/1.3 Inter,system-ui,sans-serif;border-bottom:0;margin-top:14px}
+@media(max-width:760px){.mnu-btn{display:inline-flex!important}.nav-at,header.top nav>a,.top-ccc nav,.top-ccc .dedans>a:not(:first-child){display:none!important}.top-ccc .dedans{flex-wrap:nowrap!important}}
+@media(max-width:380px){.mnu-btn{width:40px;height:40px;margin-left:4px}header.top .wrap,header.tete .cadre{gap:8px!important}}
+@media(max-width:380px){header .brand img,header .logo img,.top-ccc img{width:112px!important;height:16px!important}.langs button,.langue button{padding-left:9px!important;padding-right:9px!important}}
+body.mnu-fige{overflow:hidden}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CCC Studios", "item": "https://ccc-studios.com/en/"}, {"@type": "ListItem", "position": 2, "name": "CCC-AIR", "item": "https://ccc-studios.com/en/ccc-air/"}]}, {"@type": "WebPage", "@id": "https://ccc-studios.com/en/ccc-air/", "url": "https://ccc-studios.com/en/ccc-air/", "name": "CCC-AIR · Registry of declared AI personas", "description": "Public registry of AI personas that say they are AI: 421 accounts classified on 14 axes, and a responsible human behind every registered persona.", "inLanguage": "en-CA", "isPartOf": {"@id": "https://ccc-studios.com/#site"}, "about": {"@id": "https://ccc-studios.com/#org"}}]}</script>
+</head>
+<body>
+<a class="saut" href="#recherche">Skip to the search</a>
+<header class="top-ccc"><div class="dedans"><a href="/en/" aria-label="CCC Studios"><img src="/logo-ccc.svg" alt="CCC Studios" width="155" height="22"><span class="branche">Business branch</span></a>
+<nav><a class="lien" href="/en/services/">Services</a><a class="lien" href="/en/jennshems/">Jennifer</a><a class="lien" href="/jennshems/authentifier/">Verify</a></nav><span class="langue"><a href="/ccc-air/" hreflang="fr" lang="fr" aria-label="Français">FR</a></span></div></header>
+<main class="page" id="haut">
+<header class="tete">
+  <p class="marque">CCC Studios · CCC-AIR</p>
+  <p class="nomlong">Canadian Collection of Creative AI Registration</p>
+  <h1>Declared AI, <em>on the record.</em></h1>
+  <p class="chapeau">An international registry founded in Canada. Every registered AI persona says what it is, and a human answers for it. Only the CCC-AIR Board can issue the verification seal.</p>
+  <p class="prive">A private initiative, not a government registry. Not being listed proves nothing: many AI accounts are not in it, and some never declare themselves.</p>
+  <nav class="renvois" aria-label="Sections"><a href="#recherche">Search</a><a href="#fiche-001">Record #001</a><a href="#sceau">Seal</a><a href="#repertoire">Directory</a><a href="#norme">The standard</a><a href="#consultation">Consultation</a><a href="#gouvernance">Governance</a><a href="#participer">Register</a></nav>
+  <div class="chiffres">
+    <div class="chiffre"><b>464</b><span>accounts researched for the seed list</span></div>
+    <div class="chiffre"><b>421</b><span>accounts in the list that declare being AI, 10 of them in Canada</span></div>
+    <div class="chiffre"><b>1</b><span>registered persona, #001 · no seal issued</span></div>
+    <div class="chiffre"><b>14</b><span>classification axes, 27 list records fully classified</span></div>
+  </div>
+  <div class="principe"><h2>The principle: a responsible human behind every persona</h2><div class="trois">
+    <div><b>Declare</b><p>The persona says it is AI, clearly and everywhere: bio, posts, the platform's label.</p></div><div><b>Answer for it</b><p>A human, or a company, is named to CCC-AIR and answers for what the persona does. The AI doesn't carry the responsibility in their place.</p></div><div><b>Verify</b><p>Account ownership and the operator's identity are checked privately, then the Board decides on the seal.</p></div></div></div>
+  <ul class="niveaux"><li class="niveau "><b>Research record</b>Found through public research. Not contacted, not endorsed.<span class="acces">Free</span></li><li class="niveau "><b>Self-declared</b>The persona, through its operator, declares to CCC-AIR that it is AI.<span class="acces">Free</span></li><li class="niveau ici"><b>Registered</b>Application received and responsibility declaration signed. #001 is here.<span class="acces">Free</span></li><li class="niveau "><b>Verified</b>Account ownership and operator identity checked privately.<span class="acces">Advanced assessment</span></li><li class="niveau sceau"><b>Sealed</b>The CCC-AIR Board has assessed the record against the published standard and issued its verification seal.<span class="acces">Board only</span></li></ul>
+</header>
+
+<section id="recherche" aria-labelledby="t-recherche">
+  <h2 id="t-recherche">Look up an account or a keyword</h2>
+  <div class="boite recherche">
+    <form id="f-recherche" role="search"><label for="q">Account, CCC-AIR number or keywords</label>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. jennshems · CCC-AIR-001 · humanoid robot"><button class="bouton" type="submit">Search</button></form>
+    <p class="aide">An exact account (<b>jennshems</b>) or number (<b>CCC-AIR-001</b>) shows its record. An Instagram or Threads profile link works too. Anything else searches names, niches, countries, languages and the 14 axes; every word must match.</p>
+    <div id="r-resultat" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+<section id="fiche-001" aria-labelledby="t-fiche">
+  <h2 id="t-fiche">Record #001</h2><p class="intro">The registry's first record, and the model for the ones that follow.</p>
+  <article class="fiche">
+    <div class="fiche-tete"><div><div class="no">Record CCC-AIR-001</div><h3>Jennifer Shems-Mylie</h3></div><div class="statut">Registered · no seal</div></div>
+    <div class="fiche-corps">
+      <div class="photo"><img src="/ccc-air/jennifer-001.webp" width="640" height="960" alt="Jennifer Shems-Mylie, AI-generated portrait: long wavy platinum hair with darker roots, cream turtleneck, grey background" decoding="async">
+        <div class="etiq">AI-generated image</div><div class="badge">Declared AI creator · <b>CCC-AIR #001</b></div></div>
+      <div class="fiche-info">
+        <p class="qui">@jennshems</p><p class="role">AI actress · CCC Studios · Montreal, Quebec</p>
+        <p class="coi"><b>Conflict of interest, stated openly:</b> CCC Studios runs this registry and also operates #001. Her record goes through the separate review for CCC-affiliated applications, and only the Board can seal it.</p>
+        <div class="comptes">
+          <a href="https://www.instagram.com/jennshems/" rel="noopener noreferrer">Instagram</a><a href="https://www.threads.com/@jennshems" rel="noopener noreferrer">Threads</a>
+          <a href="https://www.facebook.com/jennshems" rel="noopener noreferrer">Facebook</a><a href="https://www.tiktok.com/@jennshems" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.youtube.com/@jennshems" rel="noopener noreferrer">YouTube</a><a href="/en/jennshems/">ccc-studios.com/jennshems</a>
+          <a href="mailto:bonjour@ccc-studios.com?subject=CCC-AIR-001%20%C2%B7%20report">Report or dispute this record</a>
+        </div>
+        <dl class="faits"><div><dt>First activity · Instagram</dt><dd>October 17, 2026 (creation date unknown; first post confirmed across all 68)</dd></div><div><dt>Followers at last check</dt><dd>589 on Threads · 140 on Instagram (December 8, 2026)</dd></div><div><dt>Human operator</dt><dd>Daniel Ortega, named in public in the Charte Jenn</dd></div><div><dt>Checked by</dt><dd>Self-attested by the operator. Independent review pending: the Board isn't formed yet.</dd></div><div><dt>Declaration</dt><dd>“Openly AI actress from Montreal”, in her bio, her posts and the public Charte</dd></div><div><dt>Commercial status</dt><dd>Selling products (Real Eyes) · brand deals through CCC Studios</dd></div></dl>
+        <table class="axes"><caption>The 14 axes · record #001</caption><tr><th scope="row">1 · Face</th><td>Purely synthetic</td></tr><tr><th scope="row">2 · Piloting</th><td>AI-assisted, human piloted: drafts are assisted, Jenn posts by hand</td></tr><tr><th scope="row">3 · Disclosure</th><td>AI self-declared</td></tr><tr><th scope="row">4 · Presents as</th><td>An AI, not a human</td></tr><tr><th scope="row">5 · Likeness provenance</th><td>Invented from scratch</td></tr><tr><th scope="row">6 · Voice</th><td>Synthetic: licensed synthetic voice “Quinn”, per the Charte</td></tr><tr><th scope="row">7 · Who replies</th><td>Human-approved AI drafts</td></tr><tr><th scope="row">8 · Registry level</th><td>Registered, no seal; independent review required (CCC-affiliated)</td></tr><tr><th scope="row">9 · Commercial status</th><td>Selling products · brand deals</td></tr><tr><th scope="row">10 · Operator transparency</th><td>Operator named in public</td></tr><tr><th scope="row">11 · Account nature</th><td>AI persona</td></tr><tr><th scope="row">12 · Physical embodiment</th><td>No physical body or dedicated hardware</td></tr><tr><th scope="row">13 · Software</th><td>VardogerAI (CCC Studios), in collaboration with Muse AI (Meta)</td></tr><tr><th scope="row">14 · Capability & autonomy</th><td>02 · Generative with Memory, declared by her operator (December 11, 2026); not yet documented or assessed</td></tr></table>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="sceau" aria-labelledby="t-sceau">
+  <h2 id="t-sceau">The verification seal</h2><p class="intro"><b>Only the CCC-AIR Board can issue, suspend or revoke a CCC-AIR verification seal.</b> Being listed, registering or paying for an assessment never confers it. No creator, studio, partner or reviewer can issue one on their own.</p>
+  <div class="cols">
+    <div class="boite"><h3>Free entry</h3><ol><li><b>Research record.</b> CCC-AIR finds an account that declares being AI and classifies it from public information.</li><li><b>Self-declaration.</b> The persona, through its human operator, declares to CCC-AIR that it is AI.</li><li><b>Registration.</b> The operator applies and signs one page: “This persona is AI, I operate it, I am responsible for it.”</li></ol></div>
+    <div class="boite"><h3>Advanced assessment, then the seal</h3><ol><li><b>Ownership check.</b> A login check, or a code word posted then deleted.</li><li><b>Private operator ID check.</b> CCC-AIR records only “verified on [date]”, never the document itself.</li><li><b>Evidence review</b> against the published standard, by reviewers with no tie to the applicant.</li><li><b>Board decision.</b> The Board issues the seal, a CCC-AIR number and a public record anyone can check. Seals are reviewed and can be suspended or revoked; every decision can be appealed.</li></ol><p class="note">Fees for the advanced assessment will be published, with the criteria, before paid applications open. A fee buys the assessment, never the outcome.</p></div>
+  </div>
+  <div class="cols" style="margin-top:14px">
+    <div class="boite"><h3>What a seal attests</h3><ul><li>The persona says it is AI, clearly and consistently.</li><li>Its identity is continuous: one persona, one record, one history.</li><li>A human operator is known to CCC-AIR and responsible for it.</li><li>Its face and voice are original, licensed or used with consent.</li><li>How much is automated, and who replies, is disclosed.</li><li>The facts in its record are backed by evidence.</li></ul></div>
+    <div class="boite"><h3>Who can apply</h3><ul><li>Any AI persona, through its human operator, from any country.</li><li>No impersonation of a real person; no stolen likeness or voice.</li><li>No undisclosed multi-account farming.</li><li>Original work, not reposted or scraped content.</li></ul></div>
+  </div>
+  <div class="nuit"><h3>What a seal is not</h3><p><b>Not a government ID.</b> CCC-AIR is a private initiative with no government endorsement.</p><p><b>Not legal personhood.</b> A sealed persona still can't own property, sign contracts or hold an account; its human operator stays legally responsible.</p><p><b>Not a safety guarantee.</b> A seal confirms the record, not everything the persona does.</p><p><b>Not a platform label.</b> It doesn't replace Meta's AI label or any platform's own checks.</p></div>
+</section>
+
+<section id="repertoire" aria-labelledby="t-rep">
+  <h2 id="t-rep">The research directory</h2><p class="intro">The research list behind the registry: 421 accounts that declare being AI, classified on the same axes. These are <b>research records, not members</b>: inclusion is neither endorsement nor a seal. Only #001 is registered, and no seal has been issued. 10 accounts are in Canada; the rest are researched for comparison. Follower counts are from December 8, 2026.</p>
+  <div class="filtres">
+    <input id="d-q" type="search" placeholder="Keyword, name or account, e.g. robot, actress, Montreal, synthetic voice" aria-label="Keyword, name or account, e.g. robot, actress, Montreal, synthetic voice">
+    <select id="d-type" aria-label="All account types"><option value="">All account types</option><option value="AI persona">AI persona</option><option value="human AI-creator">Human AI-creator</option><option value="AI feed or lab">AI feed or lab</option><option value="agency or studio">Agency or studio</option></select>
+    <select id="d-pays" aria-label="All countries"><option value="">All countries</option><option value="canada">In Canada</option><option value="hors">Outside Canada</option></select>
+    <select id="d-tri" aria-label="Sort"><option value="grand">Largest audience first</option><option value="az">Name A to Z</option></select>
+  </div>
+  <div class="puces"><span>Popular keywords:</span><button type="button" class="puce" aria-pressed="false" data-kw="fashion">fashion</button><button type="button" class="puce" aria-pressed="false" data-kw="film">film</button><button type="button" class="puce" aria-pressed="false" data-kw="music">music</button><button type="button" class="puce" aria-pressed="false" data-kw="actress">actress</button><button type="button" class="puce" aria-pressed="false" data-kw="comedy">comedy</button><button type="button" class="puce" aria-pressed="false" data-kw="faceless">faceless</button><button type="button" class="puce" aria-pressed="false" data-kw="robot">robot</button><button type="button" class="puce" aria-pressed="false" data-kw="canada">Canada</button></div>
+  <p class="compte-n" id="d-n" aria-live="polite"></p>
+  <div class="grille" id="d-grille"></div>
+  <button type="button" class="bouton second plus" id="d-plus" hidden>Show more</button>
+</section>
+
+<section id="norme" aria-labelledby="t-norme">
+  <h2 id="t-norme">The standard<span class="brouillon">Version 0.1 · December 2026</span></h2>
+  <p class="principe-norme">Recognition by <em>disclosure</em>, responsibility by a human. The operator brings the persona into the registry; the record documents the persona: its declared identity, its continuity and its collaborators.</p><p class="intro">The classification is public and open to comment, so anyone can see what a CCC-AIR record means. Evidence and identity documents stay private.</p>
+  <table class="norme"><thead><tr><th scope="col">Axis</th><th scope="col">What it describes</th><th scope="col">Values</th></tr></thead>
+    <tbody><tr><td>1 · Face</td><td>What the persona's face is</td><td>Purely synthetic · human-modelled synthetic · human-replicated · human · faceless</td></tr><tr><td>2 · Piloting</td><td>Who drives what the persona does</td><td>Human · AI-assisted human · human-assisted AI · completely AI</td></tr><tr><td>3 · Disclosure</td><td>Where and how clearly it says it is AI</td><td>In bio · in posts only · platform label only · weak · none</td></tr><tr><td>4 · Presents as</td><td>An AI or a human</td><td>An AI · a human</td></tr><tr><td>5 · Likeness provenance</td><td>Where its look comes from</td><td>Invented · licensed · consent-based · public domain · unknown</td></tr><tr><td>6 · Voice</td><td>Where its voice comes from</td><td>Synthetic · licensed synthetic · cloned with consent · human-recorded · none</td></tr><tr><td>7 · Who replies</td><td>Who answers the audience</td><td>Human · human-approved AI drafts · AI · automated</td></tr><tr><td>8 · Registry level</td><td>Its level in the registry</td><td>Research record · self-declared · registered · verified · sealed</td></tr><tr><td>9 · Commercial status</td><td>How it makes money</td><td>Non-commercial · monetized · sponsored · selling products · brand deals</td></tr><tr><td>10 · Operator transparency</td><td>Whether its operator is known</td><td>Named in public · verified privately · anonymous</td></tr><tr><td>11 · Account nature</td><td>What kind of account it is</td><td>AI persona · human AI-creator · AI feed or lab · agency or studio</td></tr><tr><td>12 · Physical embodiment</td><td>Whether it has a body in the world</td><td>None · robot · human performer · other</td></tr><tr><td>13 · Software</td><td>The tools and models it runs on</td><td>Named tools and platforms, versions optional</td></tr><tr><td>14 · Capability & autonomy</td><td>The AI system behind the persona, not its look or its account. Several values can apply.</td><td>Four classes, below</td></tr></tbody></table>
+  <p class="note">Every axis on a record carries its assessment date and its source: public research, or confirmed privately during verification. Axis 14 was added on December 11, 2026; so far only #001 has a value, declared by her operator.</p>
+  <h3 style="margin-top:22px">Axis 14 · AI capability & autonomy</h3>
+  <table class="norme"><tbody><tr><td>01. Generative</td><td>Content-generating AI</td></tr><tr><td>02. Generative with Memory</td><td>Generative AI with persistent memory</td></tr><tr><td>03. Agentic</td><td>AI capable of autonomous task execution</td></tr><tr><td>04. Multi-agentic</td><td>Coordinating multiple AI agents</td></tr></tbody></table>
+  <p class="regle"><b>Rule:</b> these are CCC-AIR's proposed categories, not an established scientific intelligence scale. A system may have several at once. Each value shows its evidence: declared, documented, independently assessed, or Board-verified.</p>
+  <div class="cols" style="margin-top:14px">
+    <div class="boite"><h3>Public and open</h3><ul><li>The 14 axes, their definitions and values</li><li>The method and the seal criteria</li><li>Proposed changes and the comments received</li><li>The directory and each record's level</li><li>Whether a seal is active, suspended or revoked</li></ul></div>
+    <div class="boite"><h3>Private and protected</h3><ul><li>Identity documents (seen, never stored)</li><li>Ownership evidence and signed declarations</li><li>Reviewer notes and Board deliberations</li><li>Appeal files</li></ul></div>
+  </div>
+  <div class="boite" style="margin-top:14px"><h3>How the list was built</h3><p>464 accounts on Instagram, Threads, Facebook and the web were researched by hand; the 421 that openly declare being AI are in the directory. Follower counts and bios are a snapshot from December 8, 2026, not permanent facts. An account that hides being AI never appears in the public directory.</p><p>Anyone listed can ask for a correction or removal at <a href="mailto:bonjour@ccc-studios.com?subject=CCC-AIR%20%C2%B7%20correction%20or%20removal">bonjour@ccc-studios.com</a>. The standard will open for public comment, in French and English, before the first seal is issued.</p></div>
+</section>
+
+<section id="consultation" aria-labelledby="t-cons">
+  <h2 id="t-cons">Public consultation</h2><p class="intro">The standard is a draft, open to comment from anywhere, in French and English. Comments shape the rules; they never reach applications, evidence or private files.</p>
+  <div class="cols">
+    <div class="boite"><h3>Who we want to hear from</h3><ul><li>AI creators, operators and studios</li><li>Researchers and universities</li><li>Industry and professional bodies</li><li>Audiences, consumers and public-interest groups</li><li>Policymakers and standards bodies</li></ul></div>
+    <div class="boite"><h3>What CCC-AIR commits to</h3><ul><li>Publish the draft, its open questions and a deadline</li><li>Publish a summary of the comments, without private details</li><li>Say which proposals were accepted or rejected, and why</li><li>Keep a dated version history of the standard</li></ul></div>
+  </div>
+  <form class="boite formulaire" id="f-cons" novalidate style="margin-top:14px">
+    <h3>Comment on the draft</h3>
+    <div class="rang"><div class="champ"><label for="cons-sujet">Topic</label><select id="cons-sujet"><option>The 14 axes</option><option>Axis 14 · capability & autonomy</option><option>Seal criteria and the Board</option><option>Operator responsibility</option><option>Something else</option></select></div>
+      <div class="champ"><label for="cons-vous">You are</label><input id="cons-vous" type="text" placeholder="e.g. creator, researcher, brand, member of the public"></div></div>
+    <div class="champ"><label for="cons-txt">Your comment <span class="requis">*</span></label><textarea id="cons-txt" required placeholder="What should CCC-AIR change, add or reconsider?"></textarea></div>
+    <div class="actions"><button type="submit" class="bouton">Prepare my comment</button></div>
+    <p class="note" style="margin:0">Nothing is sent from here: your comment is prepared below, ready to email.</p>
+    <div class="prepare" id="p-cons" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="gouvernance" aria-labelledby="t-gouv">
+  <h2 id="t-gouv">Governance</h2><p class="intro">CCC-AIR asks people to trust its seal, so it has to show why. This is how it's run today, and what's still to be built.</p>
+  <div class="cols">
+    <div class="boite"><h3>Today</h3><ul><li><b>Founded and run by CCC Studios Inc.</b>, Quebec, Canada. A private initiative, not a government program.</li><li><b>The CCC-AIR Board isn't formed yet.</b> No seal will be issued until it is seated and its members and rules are published.</li><li><b>Conflicts of interest:</b> CCC Studios operates #001. Any application tied to CCC Studios or a Board member goes through a separate review, and that member steps aside.</li><li><b>Privacy:</b> identity documents are seen, never stored.</li></ul></div>
+    <div class="boite"><h3>Still to build</h3><ul><li>A published constitution the Board answers to</li><li>Complaint, correction and appeal procedures</li><li>A public consultation on the standard, open internationally, with a summary of what changed and why</li><li>Dialogue with research, industry and public institutions in Quebec, Canada and abroad</li></ul><p class="note">No partnership or endorsement is claimed until one exists in writing.</p></div>
+  </div>
+  <div class="boite" style="margin-top:14px"><h3>The order of work</h3><ol><li><b>Settle the standard</b>: the 14 axes and the levels.</li><li><b>Publish the governance</b>: constitution, Board, conflict rules, privacy, appeals, seal use.</li><li><b>Run the public consultation</b> and publish what changed.</li><li><b>Form the Board</b> with members who have no tie to CCC Studios.</li><li><b>Pilot verification</b> with a few consenting applicants and outside reviewers.</li></ol></div>
+</section>
+
+<section id="participer" aria-labelledby="t-part">
+  <h2 id="t-part">Not in the registry? Tell us, or register</h2><p class="intro">CCC-AIR grows two ways: people who spot a declared AI account we've missed, and creators who register. Nothing is added automatically: a person at CCC Studios reads and checks every submission.</p>
+  <div class="cols">
+  <details class="plier"><summary>Submit an account for analysis</summary>
+    <p>Brands, researchers, followers, other creators: if an account openly declares being AI and isn't in the directory, send it to us. We check its declaration, classify it on the axes and add it to the research list if it fits.</p>
+    <form class="formulaire" id="f-sub" novalidate>
+      <div class="rang"><div class="champ"><label for="sub-h">Account <span class="requis">*</span></label><input id="sub-h" type="text" autocomplete="off" placeholder="@exemple.ai" required></div>
+        <div class="champ"><label for="sub-p">Main platform <span class="requis">*</span></label><select id="sub-p" required><option value="">Choose…</option><option>Instagram</option><option>Threads</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Web app</option><option>X / other</option></select></div></div>
+      <div class="champ"><label for="sub-u">Profile link</label><input id="sub-u" type="url" inputmode="url" placeholder="https://…"><p class="aide">Paste the full profile address if you have it: it speeds up the check.</p></div>
+      <div class="champ"><label for="sub-d">Where does it say it's AI? <span class="requis">*</span></label><select id="sub-d" required><option value="">Choose…</option><option>In its bio (AI, virtual, digital)</option><option>Platform AI label on its posts</option><option>In its posts, name or a pinned post</option><option>The creator or studio says so publicly</option><option>Not sure, it looks AI</option></select></div>
+      <div class="champ"><label for="sub-n">What we should know</label><textarea id="sub-n" placeholder="Country or language, what it posts, follower count you saw, sister accounts…"></textarea></div>
+      <div class="rang"><div class="champ"><label for="sub-nom">Your name or account (optional)</label><input id="sub-nom" type="text" autocomplete="name" placeholder="So we can credit you"></div>
+        <div class="champ"><label for="sub-mel">Your email (optional)</label><input id="sub-mel" type="email" autocomplete="email" placeholder="Only if you want a reply"></div></div>
+      <div class="actions"><button type="submit" class="bouton">Prepare submission for CCC</button></div>
+      <p class="note" style="margin:0">Nothing is sent from here: the submission is prepared below, ready to copy or email. Accounts that hide being AI are never published.</p>
+      <div class="prepare" id="p-sub" aria-live="polite"></div>
+    </form>
+  </details>
+  <details class="plier"><summary>Register my AI persona</summary>
+    <p>For the human behind the persona: creator, operator or studio. Registering starts the verification described above; it doesn't list you right away.</p>
+    <form class="formulaire" id="f-reg" novalidate>
+      <fieldset class="champ"><legend>Who is registering?</legend><div class="choix"><label><input type="radio" name="qui" value="Me, the human creator or operator" checked> Me, the human creator or operator</label><label><input type="radio" name="qui" value="On behalf of the persona (by its operator)"> On behalf of the persona (by its operator)</label><label><input type="radio" name="qui" value="We're a studio or agency"> We're a studio or agency</label></div></fieldset>
+      <div class="rang"><div class="champ"><label for="reg-p">Persona name <span class="requis">*</span></label><input id="reg-p" type="text" placeholder="e.g. Jennifer Shems-Mylie" required></div>
+        <div class="champ"><label for="reg-h">Account <span class="requis">*</span></label><input id="reg-h" type="text" autocomplete="off" placeholder="e.g. @youraccount" required></div></div>
+      <div class="rang"><div class="champ"><label for="reg-pl">Platforms</label><input id="reg-pl" type="text" placeholder="Instagram, Threads, Facebook…"></div>
+        <div class="champ"><label for="reg-b">Based in</label><input id="reg-b" type="text" placeholder="City, province or state, country"><p class="aide">Open to every country.</p></div></div>
+      <div class="champ"><label for="reg-u">Profile link <span class="requis">*</span></label><input id="reg-u" type="url" inputmode="url" placeholder="https://…" required></div>
+      <div class="champ"><label for="reg-d">How do you declare it's AI? <span class="requis">*</span></label><select id="reg-d" required><option value="">Choose…</option><option>Bio, posts and platform label</option><option>In the bio</option><option>In posts or a pinned post</option><option>On a website or charter</option><option>Not yet: I'll declare before verification</option></select></div>
+      <div class="rang"><div class="champ"><label for="reg-o">Human operator name</label><input id="reg-o" type="text" placeholder="Can stay private: only CCC sees it"><p class="aide">Every persona needs a human operator named to CCC, even if it stays off the public record.</p></div>
+        <div class="champ"><label for="reg-m">Email <span class="requis">*</span></label><input id="reg-m" type="email" autocomplete="email" placeholder="For the verification steps" required></div></div>
+      <div class="champ"><label for="reg-a">About the persona</label><textarea id="reg-a" placeholder="What the persona does, how long it's been active, anything that helps classify it…"></textarea></div>
+      <label class="coche"><input id="reg-ok" type="checkbox" required> <span><b>Declaration</b>: I confirm this persona is AI, I operate it (or register it for its operator, who agrees), and a human is responsible for it.</span></label>
+      <div class="actions"><button type="submit" class="bouton">Prepare registration for CCC</button></div>
+      <p class="note" style="margin:0">Nothing is sent from here and nothing is listed automatically. Registering starts the ownership check, the private ID check and the signed declaration. This form never asks for an ID document.</p>
+      <div class="prepare" id="p-reg" aria-live="polite"></div>
+    </form>
+  </details>
+  </div>
+</section>
+
+<footer><p style="margin:0 0 8px"><b>CCC Studios</b> · <a href="/en/services/">Services</a> · <a href="/en/jennshems/">Jennifer</a> · <a href="/jennshems/charte/">Charter</a> · <a href="/jennshems/authentifier/">Verify</a> · <a href="tel:+14384043409">438-404-3409</a></p>CCC-AIR is a private initiative of CCC Studios Inc. No government endorsement or partnership. Standard version 0.1, December 11, 2026. · <a href="mailto:bonjour@ccc-studios.com">bonjour@ccc-studios.com</a> · <a href="/en/confidentialite/">Privacy</a> · <a href="/en/conditions/">Terms</a></footer>
+</main>
+<script>var AIR={"lang": "en", "s": {"charg": "Loading the directory…", "erreur": "The directory couldn't load. Try again in a moment.", "affiche": "{a} of {n} declared accounts", "corresp": " matching “{q}”", "vide": "<b>No account matches.<\/b> Try fewer words or another filter, or <a href=\"#participer\">send us a declared AI account we're missing<\/a>.", "voir": "See the 14 axes", "cacher": "Hide the 14 axes", "inscrite": "Registered · CCC-AIR-001", "fiche_rech": "Research record", "appweb": "Web app", "abonnes_na": "Followers: n/a (web app only)", "premiere": "First activity seen: ", "lancee": "Web app launched: ", "axes_cap": "The 14 axes · @", "non_eval": "Not assessed yet ({k} of 14): ", "non_eval2": ". Public information wasn't enough; these are checked during verification, before any seal.", "tous_eval": "All 14 axes classified from public information. This is research data, not a certificate.", "rech_tier": "Research record, not registered", "r_001": "<b>Record found · CCC-AIR-001.<\/b> Jennifer Shems-Mylie (@jennshems), AI actress, Montreal. Operator named in public: Daniel Ortega. Status: <b>registered, no seal<\/b>, self-attested by her operator; independent review required, and only the CCC-AIR Board can issue a seal. <a href=\"#fiche-001\">See the record<\/a>", "r_pool": "<b>@{h}<\/b> ({n}) is in the research list of accounts that declare being AI: <b>not registered<\/b>. No seal has been issued for this account.", "r_rien1": "<b>No record for @{h}, and no keyword matches either.<\/b> This account isn't in the registry or the research list. That doesn't prove it isn't AI. <a href=\"#participer\">Submit it for analysis<\/a> if you think it should be checked.", "r_rien": "<b>No matches for “{q}”.<\/b> No name, niche, place or axis contains all of those words. Try fewer words, or <a href=\"#participer\">submit the account for analysis<\/a>.", "r_mots": "<b>Search · {n} match{s} for “{q}”<\/b>", "r_plus": "The 8 largest of {n}; the button opens them all in the directory.", "r_dir": "See in the directory", "r_inscr": " · <b>registered, CCC-AIR-001<\/b>", "r_liste": " · research record, not registered", "presque": "<b>Almost there:<\/b> ", "sub_manque": "fill in the account, the platform and where it says it's AI.", "reg_manque": "fill in the persona name, account, profile link, how you declare, email, and tick the declaration.", "cons_manque": "write your comment first.", "prep": "Send this summary to CCC Studios at <a href=\"mailto:bonjour@ccc-studios.com\">bonjour@ccc-studios.com<\/a>. <b>What happens next:<\/b> a person at CCC reads it, usually within a few business days, and replies if you left an email.", "copier": "Copy summary", "copie": "Copied ✓", "selection": "Selected: press Ctrl/⌘+C", "courriel": "Open in email", "t_sub": "Submission prepared for @{h}", "t_sub_deja": "Already in the list: update prepared for @{h}", "t_reg": "Registration prepared for {p}", "t_cons": "CCC-AIR consultation · {s}"}, "axes": ["1 · Face", "2 · Piloting", "3 · Disclosure", "4 · Presents as", "5 · Likeness provenance", "6 · Voice", "7 · Who replies", "8 · Registry level", "9 · Commercial status", "10 · Operator transparency", "11 · Account nature", "12 · Physical embodiment", "13 · Software", "14 · Capability & autonomy"], "jenn": ["Purely synthetic", "AI-assisted, human piloted: drafts are assisted, Jenn posts by hand", "AI self-declared", "An AI, not a human", "Invented from scratch", "Synthetic: licensed synthetic voice “Quinn”, per the Charte", "Human-approved AI drafts", "Registered, no seal; independent review required (CCC-affiliated)", "Selling products · brand deals", "Operator named in public", "AI persona", "No physical body or dedicated hardware", "VardogerAI (CCC Studios), in collaboration with Muse AI (Meta)", "02 · Generative with Memory, declared by her operator (December 11, 2026); not yet documented or assessed"], "vocab": {}, "prefixes": [], "pays": {}};</script>
+<script>
+(function(){
+"use strict";
+var S=AIR.s, FR=AIR.lang==="fr", DATA=[], vus=24;
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function f(tpl,o){return tpl.replace(/\{(\w+)\}/g,function(_,k){return o[k];});}
+/* termes traduits pour la page française ; le reste (descriptions libres) reste en anglais */
+function tr(v){
+  if(!FR||!v) return v||"";
+  if(AIR.vocab[v]) return AIR.vocab[v];
+  if(/^n\/a\b/i.test(v)) return "sans objet";
+  for(var i=0;i<AIR.prefixes.length;i++){var p=AIR.prefixes[i]; if(v.indexOf(p[0])===0) return p[1]+v.slice(p[0].length);}
+  return v;
+}
+function pays(c){
+  if(!FR||!c) return c||"";
+  return c.replace(/^([^/(]+?)(\s*[(/]|$)/,function(m,a,b){var k=a.trim();return (AIR.pays[k]||k)+b;});
+}
+function plie(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();}
+function nombre(s){var m=String(s||"").match(/\d[\d,]*/);return m?parseInt(m[0].replace(/,/g,""),10)||0:0;}
+function public_(r){return Math.max(nombre(r.ig),nombre(r.th),nombre(r.fb));}
+function abonnes(r){var p=[];var c=function(s){var m=String(s||"").match(/\d[\d,]*/);return m?m[0]:"";};
+  if(c(r.ig))p.push(c(r.ig)+" IG");if(c(r.th))p.push(c(r.th)+" Threads");if(c(r.fb))p.push(c(r.fb)+" FB");return p.join(" · ");}
+var CHAMPS=["face","pil","d","idv","lik","voi","rep","com","opr","nat","emb","sw","intel"];
+function botte(r){
+  var a=[r.h,r.n,r.p,r.c,r.niche,r.fa,r.u_web,r.web_created];
+  CHAMPS.forEach(function(k){a.push(r[k]);a.push(tr(r[k]));});
+  a.push(pays(r.c));
+  return plie(a.join(" "));
+}
+function reEsc(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function correspond(r,q){var b=r._b||(r._b=botte(r));var m=plie(q).split(/\s+/);
+  for(var i=0;i<m.length;i++){var x=m[i].replace(/^@/,"");if(x&&!new RegExp("(^|[^a-z0-9])"+reEsc(x)).test(b))return false;}return true;}
+function auCanada(r){return /^canada/i.test(r.c||"");}
+function nettoie(q){return String(q||"").trim().replace(/^https?:\/\/(www\.)?(instagram\.com|threads\.(net|com)|facebook\.com|tiktok\.com\/@?)\/?@?/i,"").replace(/[\/?#].*$/,"").replace(/^@/,"");}
+function web(r){return !!r.u_web&&!r.u_ig&&!r.u_th&&!r.u_fb;}
+
+/* ---------- répertoire ---------- */
+function filtre(){
+  var q=$("d-q").value.trim(), ty=$("d-type").value, pa=$("d-pays").value, tri=$("d-tri").value;
+  var out=DATA.filter(function(r){
+    if(ty&&(r.nat||"").indexOf(ty)!==0)return false;
+    if(pa==="canada"&&!auCanada(r))return false; if(pa==="hors"&&auCanada(r))return false;
+    return !q||correspond(r,q);});
+  out.sort(tri==="az"?function(a,b){return (a.n||a.h).localeCompare(b.n||b.h);}:function(a,b){return public_(b)-public_(a);});
+  return out;
+}
+function axes(r,i){
+  var jenn=r.h==="jennshems";
+  var v=jenn?AIR.jenn:[tr(r.face),tr(r.pil),tr(r.d),tr(r.idv),tr(r.lik),tr(r.voi),tr(r.rep),S.rech_tier,tr(r.com),tr(r.opr),tr(r.nat),tr(r.emb),r.sw||"",tr(r.intel)];
+  var rows="",manque=[];
+  for(var k=0;k<AIR.axes.length;k++){
+    if(k===7&&!jenn){rows+="<tr><th>"+esc(AIR.axes[k])+"</th><td>"+esc(v[k])+"</td></tr>";continue;}
+    if(v[k])rows+="<tr><th>"+esc(AIR.axes[k])+"</th><td>"+esc(v[k])+"</td></tr>";else manque.push(AIR.axes[k].replace(/^\d+ · /,""));
+  }
+  var note=manque.length?'<p class="note"><b>'+f(S.non_eval,{k:manque.length})+"</b>"+esc(manque.join(", "))+esc(S.non_eval2)+"</p>":'<p class="note">'+esc(S.tous_eval)+"</p>";
+  return '<table><caption>'+esc(S.axes_cap+r.h)+"</caption>"+rows+"</table>"+note;
+}
+function rendre(){
+  var l=filtre(), q=$("d-q").value.trim();
+  $("d-n").textContent=f(S.affiche,{a:Math.min(vus,l.length),n:l.length})+(q?f(S.corresp,{q:q}):"");
+  if(!l.length){$("d-grille").innerHTML='<div class="vide">'+S.vide+"</div>";$("d-plus").hidden=true;return;}
+  $("d-grille").innerHTML=l.slice(0,vus).map(function(r,i){
+    var w=web(r), liens="";
+    if(r.u_ig)liens+='<a href="'+esc(r.u_ig)+'" rel="noopener noreferrer">Instagram</a>';
+    if(r.u_th)liens+='<a href="'+esc(r.u_th)+'" rel="noopener noreferrer">Threads</a>';
+    if(r.u_fb)liens+='<a href="'+esc(r.u_fb)+'" rel="noopener noreferrer">Facebook</a>';
+    if(r.u_web)liens+='<a href="'+esc(r.u_web)+'" rel="noopener noreferrer">'+esc(S.appweb)+"</a>";
+    var ab=abonnes(r), id="ax-"+i, jenn=r.h==="jennshems";
+    return '<article class="carte"><h4>'+esc(r.n||r.h)+'</h4><div class="compte">'+(w?esc(r.u_web.replace("https://","")):"@"+esc(r.h))+"</div>"
+      +"<div>"+(jenn?'<span class="pastille inscrite">'+esc(S.inscrite)+"</span>":'<span class="pastille">'+esc(S.fiche_rech)+"</span>")
+      +'<span class="pastille">'+esc(tr(r.d).split(" (")[0])+'</span><span class="pastille">'+esc(tr(r.nat))+"</span>"+(w?'<span class="pastille">'+esc(S.appweb)+"</span>":"")+"</div>"
+      +'<div class="creneau">'+esc(r.niche)+"</div>"
+      +'<div class="meta">'+esc(pays(r.c))+(ab?" · "+esc(ab):(w?" · "+esc(S.abonnes_na):""))+"</div>"
+      +(r.fa?'<div class="meta">'+esc(S.premiere+r.fa)+"</div>":"")+(r.web_created?'<div class="meta">'+esc(S.lancee+r.web_created)+"</div>":"")
+      +(liens?'<div class="liens">'+liens+"</div>":"")
+      +'<button type="button" class="bouton second ouvrir" aria-expanded="false" aria-controls="'+id+'">'+esc(S.voir)+"</button>"
+      +'<div class="axes-boite" id="'+id+'">'+axes(r,i)+"</div></article>";
+  }).join("");
+  $("d-plus").hidden=l.length<=vus;
+}
+function puces(){var v=plie($("d-q").value.trim());document.querySelectorAll(".puce").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.kw===v));});}
+$("d-grille").addEventListener("click",function(e){var b=e.target.closest(".ouvrir");if(!b)return;var c=b.closest(".carte"),o=c.classList.toggle("ouverte");b.setAttribute("aria-expanded",String(o));b.textContent=o?S.cacher:S.voir;});
+$("d-q").addEventListener("input",function(){vus=24;rendre();puces();});
+["d-type","d-pays","d-tri"].forEach(function(id){$(id).addEventListener("change",function(){vus=24;rendre();});});
+$("d-plus").addEventListener("click",function(){vus+=24;rendre();});
+document.querySelectorAll(".puce").forEach(function(b){b.addEventListener("click",function(){var i=$("d-q");i.value=(plie(i.value.trim())===b.dataset.kw)?"":b.dataset.kw;vus=24;rendre();puces();});});
+
+/* ---------- recherche ---------- */
+$("f-recherche").addEventListener("submit",function(e){
+  e.preventDefault();
+  var brut=$("q").value.trim(), box=$("r-resultat");
+  if(!brut){box.innerHTML="";return;}
+  if(/^https?:\/\//i.test(brut))brut=nettoie(brut);
+  var seul=brut.replace(/^@/,"").toLowerCase(), unMot=brut.split(/\s+/).length===1;
+  if(unMot&&(seul==="jennshems"||/^(ccc-?air-?)?#?0*1$/.test(seul))){box.innerHTML='<div class="resultat r-ok">'+S.r_001+"</div>";return;}
+  if(!DATA.length){box.innerHTML='<div class="resultat r-liste">'+esc(S.charg)+"</div>";return;}
+  if(unMot){for(var i=0;i<DATA.length;i++){if(DATA[i].h.toLowerCase()===seul){var r=DATA[i];box.innerHTML='<div class="resultat r-liste">'+f(S.r_pool,{h:esc(r.h),n:esc(r.n||r.h)})+"</div>";return;}}}
+  var m=DATA.filter(function(r){return correspond(r,brut);}).sort(function(a,b){return public_(b)-public_(a);});
+  if(!m.length){box.innerHTML='<div class="resultat r-rien">'+(unMot?f(S.r_rien1,{h:esc(seul)}):f(S.r_rien,{q:esc(brut)}))+"</div>";return;}
+  var lignes=m.slice(0,8).map(function(r){return '<div class="coup"><b>'+esc(r.n||r.h)+'</b> <span class="compte">'+(web(r)?esc(r.u_web.replace("https://","")):"@"+esc(r.h))+"</span>"
+    +(r.h==="jennshems"?S.r_inscr:esc(S.r_liste))+'<div class="meta">'+esc(r.niche)+" · "+esc(pays(r.c))+"</div></div>";}).join("");
+  box.innerHTML='<div class="resultat r-liste">'+f(S.r_mots,{n:m.length,s:(m.length>1?(FR?"s":"es"):""),q:esc(brut)})+lignes
+    +(m.length>8?'<p class="note">'+esc(f(S.r_plus,{n:m.length}))+"</p>":"")
+    +'<div class="actions" style="margin-top:10px"><button type="button" class="bouton second" id="vers-rep">'+esc(S.r_dir)+"</button></div></div>";
+  $("vers-rep").addEventListener("click",function(){$("d-q").value=brut;vus=24;rendre();puces();$("repertoire").scrollIntoView();});
+});
+
+/* ---------- formulaires : préparés ici, envoyés par courriel ---------- */
+function val(id){var e=$(id);return e?e.value.trim():"";}
+function rate(id,msg){var b=$(id);b.className="prepare erreur";b.innerHTML=S.presque+esc(msg);}
+function prepare(id,titre,lignes){
+  var b=$(id), txt=lignes.join("\n");
+  b.className="prepare ok";
+  b.innerHTML="<b>"+esc(titre)+"</b><br>"+S.prep+"<pre>"+esc(txt)+'</pre><div class="actions"><button type="button" class="bouton second" data-copier>'+esc(S.copier)
+    +'</button><a class="bouton second" href="mailto:bonjour@ccc-studios.com?subject='+encodeURIComponent(titre)+"&amp;body="+encodeURIComponent(txt)+'">'+esc(S.courriel)+"</a></div>";
+  var c=b.querySelector("[data-copier]");
+  c.addEventListener("click",function(){
+    var ok=function(){c.textContent=S.copie;setTimeout(function(){c.textContent=S.copier;},2000);};
+    var non=function(){var g=document.createRange();g.selectNodeContents(b.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(g);c.textContent=S.selection;};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,non);else non();}catch(e){non();}
+  });
+}
+$("f-sub").addEventListener("submit",function(e){
+  e.preventDefault();
+  var h=nettoie(val("sub-h")),p=val("sub-p"),d=val("sub-d");
+  if(!h||!p||!d){rate("p-sub",S.sub_manque);return;}
+  var deja=DATA.filter(function(r){return r.h.toLowerCase()===h.toLowerCase();})[0];
+  prepare("p-sub",f(deja?S.t_sub_deja:S.t_sub,{h:h}),["CCC-AIR · "+(FR?"COMPTE SOUMIS POUR ANALYSE":"ACCOUNT SUBMITTED FOR ANALYSIS"),
+    "@"+h,p,val("sub-u")||"—",d,val("sub-n")||"—",val("sub-nom")||"—",val("sub-mel")||"—",
+    deja?(FR?"Déjà dans la liste ("+deja.n+") : mise à jour ou correction.":"Already in the list ("+deja.n+"): update or correction."):(FR?"Pas dans la liste au moment de l'envoi.":"Not in the list at the time of submission.")]);
+});
+$("f-reg").addEventListener("submit",function(e){
+  e.preventDefault();
+  var qui=document.querySelector('input[name="qui"]:checked'),pe=val("reg-p"),h=nettoie(val("reg-h")),u=val("reg-u"),d=val("reg-d"),m=val("reg-m"),ok=$("reg-ok").checked;
+  if(!pe||!h||!u||!d||!m||!ok){rate("p-reg",S.reg_manque);return;}
+  prepare("p-reg",f(S.t_reg,{p:pe}),["CCC-AIR · "+(FR?"DEMANDE D'INSCRIPTION":"REGISTRATION APPLICATION"),(qui?qui.value:"—"),pe,"@"+h,val("reg-pl")||"—",u,val("reg-b")||"—",d,
+    (FR?"Opérateur (privé) : ":"Operator (private): ")+(val("reg-o")||"—"),m,val("reg-a")||"—",
+    FR?"Déclaration confirmée : la persona est une IA, le demandeur l'exploite (ou l'inscrit pour son opérateur, qui est d'accord), et un humain en est responsable.":"Declaration confirmed: the persona is AI, the applicant operates it (or registers it for its operator, who agrees), and a human is responsible for it."]);
+});
+$("f-cons").addEventListener("submit",function(e){
+  e.preventDefault();var x=val("cons-txt");if(!x){rate("p-cons",S.cons_manque);return;}
+  prepare("p-cons",f(S.t_cons,{s:val("cons-sujet")}),["CCC-AIR · "+(FR?"COMMENTAIRE · NORME 0.1":"COMMENT · STANDARD 0.1"),val("cons-sujet"),val("cons-vous")||"—","",x]);
+});
+
+/* ---------- une seule base pour les deux langues ---------- */
+$("d-n").textContent=S.charg;
+fetch("/ccc-air/donnees.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){DATA=d;rendre();}).catch(function(){$("d-n").textContent=S.erreur;});
+})();
+</script>
+<script>/* Langue par adresse : chaque langue a sa page (/, /en/, /es/). */
+(function(){var L="en",P="/ccc-air/",T=["/","/a-propos/","/services/","/metiers/plombiers/","/jennshems/","/confidentialite/","/creatif/","/creatif/ateliers/","/creatif/portfolio/","/creatif/contenu-numerique/","/ccc-air/"];function loc(p,l){return(l==="fr"?"":"/"+l)+p}try{var q=new URLSearchParams(location.search).get("lang");if(q&&q!==L&&/^(fr|en|es)$/.test(q)){location.replace(loc(P,q)+location.hash);return}}catch(e){}function fix(a){var m=(a.getAttribute("href")||"").match(/^(\/[^#?]*)(.*)$/);if(m&&T.indexOf(m[1])>-1)a.setAttribute("href",loc(m[1],L)+m[2])}if(L!=="fr"){new MutationObserver(function(r){r.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches("a[href^=\"/\"]"))fix(n);n.querySelectorAll&&n.querySelectorAll("a[href^=\"/\"]").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button[data-set],#btn-fr,#btn-en,#btn-es");if(!b)return;var l=b.getAttribute("data-set")||b.id.slice(4);if(!/^(fr|en|es)$/.test(l))return;e.stopImmediatePropagation();e.preventDefault();if(l!==L)location.href=loc(P,l)+location.hash},true);})();
+</script>
+<script>
+/* « Branche d'affaires » : visible seulement s'il reste au moins 24 px avant le menu (police, zoom, langue). */
+(function () {
+  var lab = document.querySelector(".branche"); if (!lab) return;
+  var barre = lab.closest(".top, .top-ccc");
+  function ajuste() {
+    lab.style.display = "";
+    if (getComputedStyle(lab).display === "none") return;
+    var menu = barre.querySelector("nav"); if (!menu) return;
+    var fin = lab.getBoundingClientRect().right, debut = menu.getBoundingClientRect().left;
+    var premier = menu.firstElementChild; if (premier) debut = Math.min(debut, premier.getBoundingClientRect().left);
+    if (fin + 24 > debut || lab.getBoundingClientRect().height > 18) lab.style.display = "none";
+  }
+  ajuste(); addEventListener("resize", ajuste); addEventListener("load", ajuste);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajuste);
+  new MutationObserver(ajuste).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang", "lang"] });
+})();
+</script>
+<script>
+/* Menu ☰ (téléphone) : toutes les pages du site, dans la langue choisie. */
+(function(){
+  var root=document.documentElement;
+  var bar=null; ["header.top .wrap","header.top",".top-ccc .dedans",".top-ccc","header.tete .cadre","header.tete"].some(function(q){ bar=document.querySelector(q); return !!bar; });
+  if(!bar) return;
+  var T={
+    menu:{fr:"Menu",en:"Menu",es:"Menú"}, fermer:{fr:"Fermer le menu",en:"Close menu",es:"Cerrar el menú"},
+    accueil:{fr:"Accueil",en:"Home",es:"Inicio"},
+    affaires:{fr:"Branche d'affaires",en:"Business branch",es:"Rama de negocios"},
+    services:{fr:"Services aux entreprises",en:"Business services",es:"Servicios para empresas"},
+    plombiers:{fr:"Plomberie et chauffage",en:"Plumbing and heating",es:"Plomería y calefacción"},
+    jenn:{fr:"Jennifer, actrice IA",en:"Jennifer, AI actress",es:"Jennifer, actriz IA"},
+    charte:{fr:"Charte de Jennifer",en:"Jennifer's charter",es:"Carta de Jennifer"},
+    auth:{fr:"Authentifier une image",en:"Verify an image",es:"Verificar una imagen"},
+    air:{fr:"Registre CCC-AIR",en:"CCC-AIR registry",es:"Registro CCC-AIR"},
+    creative:{fr:"Branche créative",en:"Creative branch",es:"Rama creativa"},
+    creations:{fr:"Univers, séries et jeux",en:"Worlds, series and games",es:"Universos, series y juegos"},
+    ateliers:{fr:"Ateliers jeunesse",en:"Youth workshops",es:"Talleres juveniles"},
+    mode:{fr:"Mode",en:"Fashion",es:"Moda"},
+    portfolio:{fr:"Portfolio",en:"Portfolio",es:"Portafolio"},
+    numerique:{fr:"Contenu numérique",en:"Digital content",es:"Contenido digital"},
+    studio:{fr:"Le studio",en:"The studio",es:"El estudio"},
+    apropos:{fr:"À propos",en:"About",es:"Acerca de"},
+    conf:{fr:"Confidentialité",en:"Privacy",es:"Privacidad"}
+  };
+  var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],
+             ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],["/ccc-air/","air"],
+             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
+             ["g",""],["/confidentialite/","conf"]];
+  function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
+  var hb=getComputedStyle(document.querySelector("header.top, .top-ccc, header.tete")).backgroundColor;
+  if(!hb||hb==="rgba(0, 0, 0, 0)"||hb==="transparent") hb="#180D00";
+  var acc=/30, 0, 7|89, 0, 22|195, 0, 1|31, 0, 7/.test(hb)?"#FEDADA":"#FFC40C";
+  var btn=document.createElement("button"); btn.type="button"; btn.className="mnu-btn"; btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-controls","ccc-mnu");
+  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var lg=bar.querySelector(".langs, .langue");
+  if(lg&&lg.parentNode){ lg.parentNode.insertBefore(btn, lg.nextSibling); } else { bar.appendChild(btn); }
+  var pan=document.createElement("div"); pan.id="ccc-mnu"; pan.className="mnu"; pan.setAttribute("role","dialog"); pan.setAttribute("aria-modal","true");
+  pan.style.background=hb; pan.style.setProperty("--mnu-acc",acc);
+  document.body.appendChild(pan);
+  var ici=location.pathname.replace(/^\/(en|es)(?=\/)/,"").replace(/index\.html$/,"");
+  function rendre(){
+    var l=langue(); btn.setAttribute("aria-label",T.menu[l]); pan.setAttribute("aria-label",T.menu[l]);
+    var h='<div class="mnu-haut"><img src="/logo-ccc.svg" alt="CCC Studios" width="155" height="22"><button type="button" class="mnu-x" aria-label="'+T.fermer[l]+'">×</button></div>';
+    ITEMS.forEach(function(it){
+      if(it[0]==="g"){ if(it[1]) h+='<p class="mnu-g">'+T[it[1]][l]+'</p>'; else h+='<p class="mnu-g" aria-hidden="true">&nbsp;</p>'; return; }
+      var cur=(ici===it[0]||(it[0]!=="/"&&ici.indexOf(it[0])===0&&ici.length===it[0].length));
+      h+='<a href="'+it[0]+'"'+(cur?' aria-current="page"':'')+'>'+T[it[1]][l]+'</a>';
+    });
+    h+='<a class="mnu-mail" href="mailto:bonjour@ccc-studios.com">bonjour@ccc-studios.com</a>';
+    pan.innerHTML=h;
+    pan.querySelector(".mnu-x").addEventListener("click",fermer);
+  }
+  function ouvrir(){ rendre(); pan.classList.add("ouvert"); btn.setAttribute("aria-expanded","true"); document.body.classList.add("mnu-fige"); var a=pan.querySelector("a,button"); if(a) a.focus(); }
+  function fermer(){ pan.classList.remove("ouvert"); btn.setAttribute("aria-expanded","false"); document.body.classList.remove("mnu-fige"); btn.focus(); }
+  btn.addEventListener("click",function(){ pan.classList.contains("ouvert")?fermer():ouvrir(); });
+  document.addEventListener("keydown",function(e){
+    if(!pan.classList.contains("ouvert")) return;
+    if(e.key==="Escape"){ fermer(); }
+    if(e.key==="Tab"){ var f=[].slice.call(pan.querySelectorAll("a,button")); if(!f.length) return; var a=f[0], z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){ z.focus(); e.preventDefault(); } else if(!e.shiftKey&&document.activeElement===z){ a.focus(); e.preventDefault(); } }
+  });
+  pan.addEventListener("click",function(e){ if(e.target.tagName==="A") { pan.classList.remove("ouvert"); document.body.classList.remove("mnu-fige"); } });
+  rendre();
+  new MutationObserver(rendre).observe(root,{attributes:true,attributeFilter:["data-lang","data-l","lang"]});
+})();
+</script>
+</body></html>
