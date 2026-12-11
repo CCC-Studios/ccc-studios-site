@@ -83,6 +83,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--doux);bo
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 @media(max-width:760px){.photo{aspect-ratio:4/5;min-height:0}}
 .photo .etiq{position:absolute;right:12px;top:12px;background:rgba(24,13,0,.84);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
+.etat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 4px}
+.etatpill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;border:1px solid transparent}
+.etatpill .lab{font-weight:500}
+.etatpill .point{display:block;width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.etatpill.ok{background:var(--ok-fond);color:var(--ok);border-color:rgba(31,107,63,.3)}
+.etatpill.attente{background:#FFF3CC;color:#6B4A00;border-color:rgba(107,74,0,.3)}
+.etatpill.danger{background:var(--danger-fond);color:var(--danger);border-color:rgba(163,39,27,.3)}
+.etatpill.ok .point{animation:pouls 2.4s ease-in-out infinite}
+@keyframes pouls{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.etatpill .point{animation:none}}
+.etat .maj{font-size:13px;color:var(--doux)}
+.conseil{margin-bottom:14px}.conseil-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.conseil-tete h3{margin:0}.conseil .lab-m{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
+.boite ul.membres{list-style:none;padding:0;margin:0}.membres li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--trait)}
+.membres li span{color:var(--doux);font-size:14px}
 .photo .badge{position:absolute;left:12px;bottom:12px;background:rgba(24,13,0,.84);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px}.photo .badge b{color:#FFC40C}
 .fiche-info{padding:22px}
 .fiche-info .qui{font-size:22px;font-weight:700;margin:0}.fiche-info .role{color:var(--doux);font-weight:600;margin:2px 0 12px}
@@ -176,6 +191,7 @@ body.mnu-fige{overflow:hidden}
 <header class="tete">
   <p class="marque">CCC Studios · CCC-AIR</p>
   <p class="nomlong">Collection canadienne des créatrices et créateurs IA enregistrés</p>
+  <p class="etat" role="status"><span class="etatpill ok"><span class="point" aria-hidden="true"></span><span class="lab">État du registre : </span>En ligne</span><span class="maj">vérifié le 11 décembre 2026</span></p>
   <h1>L’IA déclarée, <em>inscrite au registre.</em></h1>
   <p class="chapeau">Un registre international fondé au Canada. Chaque persona IA inscrite dit ce qu’elle est, et un humain en répond. Le sceau de vérification ne peut être émis que par le conseil de CCC-AIR.</p>
   <p class="prive">Une initiative privée, pas un registre du gouvernement. Ne pas y figurer ne prouve rien : bien des comptes IA n’y sont pas, et certains ne se déclarent jamais.</p>
@@ -217,7 +233,7 @@ body.mnu-fige{overflow:hidden}
           <a href="https://www.youtube.com/@jennshems" rel="noopener noreferrer">YouTube</a><a href="/jennshems/">ccc-studios.com/jennshems</a>
           <a href="mailto:bonjour@ccc-studios.com?subject=CCC-AIR-001%20%C2%B7%20signalement">Signaler ou contester cette fiche</a>
         </div>
-        <dl class="faits"><div><dt>Première activité · Instagram</dt><dd>17 octobre 2026 (date de création inconnue ; première publication confirmée parmi les 68)</dd></div><div><dt>Abonnés au dernier relevé</dt><dd>589 sur Threads · 140 sur Instagram (8 décembre 2026)</dd></div><div><dt>Opérateur humain</dt><dd>Daniel Ortega, nommé publiquement dans la Charte Jenn</dd></div><div><dt>Vérifiée par</dt><dd>Déclarée par l’opérateur lui-même. Évaluation indépendante à venir : le conseil n’est pas encore formé.</dd></div><div><dt>Déclaration</dt><dd>« Actrice IA ouvertement déclarée, de Montréal », dans sa bio, ses publications et la Charte publique</dd></div><div><dt>Statut commercial</dt><dd>Vend des produits (Real Eyes) · ententes avec des marques possibles par CCC Studios, aucune signée</dd></div></dl>
+        <dl class="faits"><div><dt>Première activité · Instagram</dt><dd>17 octobre 2026 (date de création inconnue ; première publication confirmée parmi les 68)</dd></div><div><dt>Abonnés au dernier relevé</dt><dd>589 sur Threads · 140 sur Instagram (8 décembre 2026)</dd></div><div><dt>Opérateur humain</dt><dd>Daniel Ortega, nommé publiquement dans la Charte Jenn</dd></div><div><dt>Vérifiée par</dt><dd>Déclarée par l’opérateur lui-même. Évaluation indépendante à venir : le conseil est en construction.</dd></div><div><dt>Déclaration</dt><dd>« Actrice IA ouvertement déclarée, de Montréal », dans sa bio, ses publications et la Charte publique</dd></div><div><dt>Statut commercial</dt><dd>Vend des produits (Real Eyes) · ententes avec des marques possibles par CCC Studios, aucune signée</dd></div></dl>
         <table class="axes"><caption>Les 14 axes · fiche #001</caption><tr><th scope="row">1 · Visage</th><td>Entièrement synthétique</td></tr><tr><th scope="row">2 · Pilotage</th><td>Humain qui pilote, assisté par l’IA : les brouillons sont assistés, Jenn publie à la main</td></tr><tr><th scope="row">3 · Déclaration</th><td>Se déclare IA</td></tr><tr><th scope="row">4 · Se présente comme</th><td>Une IA, pas une humaine</td></tr><tr><th scope="row">5 · Origine de l’apparence</th><td>Inventée de toutes pièces</td></tr><tr><th scope="row">6 · Voix</th><td>Synthétique : voix de synthèse sous licence « Quinn », selon la Charte</td></tr><tr><th scope="row">7 · Qui répond</th><td>Brouillons d’IA approuvés par un humain</td></tr><tr><th scope="row">8 · Niveau au registre</th><td>Inscrite, aucun sceau ; évaluation indépendante requise (liée à CCC Studios)</td></tr><tr><th scope="row">9 · Statut commercial</th><td>Vend des produits</td></tr><tr><th scope="row">10 · Transparence de l’opérateur</th><td>Opérateur nommé publiquement</td></tr><tr><th scope="row">11 · Nature du compte</th><td>Persona IA</td></tr><tr><th scope="row">12 · Corps physique</th><td>Aucun corps physique ni appareil dédié</td></tr><tr><th scope="row">13 · Logiciels</th><td>VardogerAI (CCC Studios) ; utilise aussi Muse AI (Meta), sans partenariat</td></tr><tr><th scope="row">14 · Capacité et autonomie</th><td>02 · Générative avec mémoire, déclarée par son opérateur (11 décembre 2026) ; pas encore documentée ni évaluée</td></tr></table>
       </div>
     </div>
@@ -286,8 +302,9 @@ body.mnu-fige{overflow:hidden}
 
 <section id="gouvernance" aria-labelledby="t-gouv">
   <h2 id="t-gouv">Gouvernance</h2><p class="intro">CCC-AIR demande qu’on fasse confiance à son sceau ; il doit donc montrer pourquoi. Voici comment il est géré aujourd’hui, et ce qui reste à bâtir.</p>
+  <div class="boite conseil"><div class="conseil-tete"><h3>Le conseil de CCC-AIR</h3><span class="etatpill attente"><span class="point" aria-hidden="true"></span>En construction</span></div><p class="lab-m">Membres</p><ul class="membres"><li><b>Daniel Ortega</b><span>Fondateur</span></li></ul><p class="note">Seul le conseil émet, suspend ou révoque un sceau. Aucun sceau ne sera émis avant qu’il siège et que ses membres et ses règles soient publiés. Daniel Ortega exploite aussi #001 (Jennifer Shems-Mylie) : il se retire de toute décision sur cette fiche. Les nouveaux membres seront annoncés ici.</p></div>
   <div class="cols">
-    <div class="boite"><h3>Aujourd’hui</h3><ul><li><b>Fondé et géré par CCC Studios inc.</b>, au Québec. Une initiative privée, pas un programme du gouvernement.</li><li><b>Le conseil de CCC-AIR n’est pas encore formé.</b> Aucun sceau ne sera émis avant qu’il siège et que ses membres et ses règles soient publiés.</li><li><b>Conflits d’intérêts :</b> CCC Studios exploite #001. Toute demande liée à CCC Studios ou à un membre du conseil passe par une évaluation séparée, et ce membre se retire.</li><li><b>Vie privée :</b> les pièces d’identité sont vues, jamais conservées.</li></ul></div>
+    <div class="boite"><h3>Aujourd’hui</h3><ul><li><b>Fondé et géré par CCC Studios inc.</b>, au Québec. Une initiative privée, pas un programme du gouvernement.</li><li><b>Le conseil de CCC-AIR est en construction.</b> Aucun sceau ne sera émis avant qu’il siège et que ses membres et ses règles soient publiés.</li><li><b>Conflits d’intérêts :</b> CCC Studios exploite #001. Toute demande liée à CCC Studios ou à un membre du conseil passe par une évaluation séparée, et ce membre se retire.</li><li><b>Vie privée :</b> les pièces d’identité sont vues, jamais conservées.</li></ul></div>
     <div class="boite"><h3>À bâtir</h3><ul><li>Une constitution publiée, à laquelle le conseil répond</li><li>Des procédures de plainte, de correction et d’appel</li><li>Une consultation publique sur la norme, ouverte à l’international, avec le résumé de ce qui a changé et pourquoi</li><li>Un dialogue avec les milieux de la recherche, de l’industrie et les institutions publiques, au Québec, au Canada et ailleurs</li></ul><p class="note">Aucun partenariat ni appui n’est annoncé tant qu’il n’existe pas par écrit.</p></div>
   </div>
   <div class="boite" style="margin-top:14px"><h3>L’ordre des travaux</h3><ol><li><b>Fixer la norme</b> : les 14 axes et les niveaux.</li><li><b>Publier la gouvernance</b> : constitution, conseil, conflits d’intérêts, vie privée, appels, usage du sceau.</li><li><b>Tenir la consultation publique</b> et publier ce qui a changé.</li><li><b>Former le conseil</b> avec des membres sans lien avec CCC Studios.</li><li><b>Faire un projet pilote de vérification</b> avec quelques demandeurs consentants et des évaluateurs externes.</li></ol></div>
