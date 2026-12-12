@@ -550,7 +550,11 @@ dialog.vt-q::backdrop{background:rgba(10,0,3,.72);backdrop-filter:blur(3px)}
 })();
 </script>
 <style id="ccc-menu">
-.mnu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:6px;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:none;padding:0}
+.mnu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;margin-left:6px;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:none;padding:0 14px 0 11px}
+.mnu-btn:hover{background:rgba(255,255,255,.12)}
+.mnu-lab{font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.01em}
+@media(min-width:761px){#ccc-mnu{padding-left:max(24px,calc(50% - 360px));padding-right:max(24px,calc(50% - 360px))}}
+@media(max-width:760px){.mnu-btn{gap:6px;padding:0 11px 0 9px}.mnu-lab{font-size:14px}header.barre .nav .lien,header.bandeau .retour{display:none!important}}
 .mnu-btn svg{width:22px;height:22px}
 .mnu-btn:focus-visible,.mnu a:focus-visible,.mnu-x:focus-visible{outline:2px solid #FFC40C;outline-offset:3px}
 .mnu{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;overflow-y:auto;padding:20px 24px calc(28px + env(safe-area-inset-bottom,0px));color:#fff}
@@ -564,15 +568,17 @@ dialog.vt-q::backdrop{background:rgba(10,0,3,.72);backdrop-filter:blur(3px)}
 .mnu a[aria-current="page"]::after{content:"•";font-size:22px}
 .mnu .mnu-mail{font:600 17px/1.3 Inter,system-ui,sans-serif;border-bottom:0;margin-top:14px}
 @media(max-width:760px){.mnu-btn{display:inline-flex!important}.nav-at,header.top nav>a,.top-ccc nav,.top-ccc .dedans>a:not(:first-child){display:none!important}.top-ccc .dedans{flex-wrap:nowrap!important}}
-@media(max-width:380px){.mnu-btn{width:40px;height:40px;margin-left:4px}header.top .wrap,header.tete .cadre{gap:8px!important}}
+@media(max-width:385px){.mnu-btn{min-width:40px;width:40px;padding:0}.mnu-lab{display:none}}
+@media(max-width:380px){.mnu-btn{height:40px;margin-left:4px}header.top .wrap,header.tete .cadre{gap:8px!important}}
 @media(max-width:380px){header .brand img,header .logo img,.top-ccc img{width:112px!important;height:16px!important}.langs button,.langue button{padding-left:9px!important;padding-right:9px!important}}
 body.mnu-fige{overflow:hidden}
+.mnu-btn.sans-lab{padding:0;min-width:44px}.mnu-btn.sans-lab .mnu-lab{display:none}
 </style>
 <script>
-/* Menu ☰ (téléphone) : toutes les pages du site, dans la langue choisie. */
+/* Menu ☰ (toutes les tailles d'écran, Dan 12 déc.) : toutes les pages du site, dans la langue choisie. */
 (function(){
   var root=document.documentElement;
-  var bar=null; ["header.top .wrap","header.top",".top-ccc .dedans",".top-ccc","header.tete .cadre","header.tete"].some(function(q){ bar=document.querySelector(q); return !!bar; });
+  var bar=null; ["header.top .wrap","header.top",".top-ccc .dedans",".top-ccc","header.tete .cadre","header.tete","header.barre .nav","header.barre","header.bandeau .int","header.bandeau"].some(function(q){ bar=document.querySelector(q); return !!bar; });
   if(!bar) return;
   var T={
     menu:{fr:"Menu",en:"Menu",es:"Menú"}, fermer:{fr:"Fermer le menu",en:"Close menu",es:"Cerrar el menú"},
@@ -587,31 +593,37 @@ body.mnu-fige{overflow:hidden}
     creative:{fr:"Branche créative",en:"Creative branch",es:"Rama creativa"},
     creations:{fr:"Univers, séries et jeux",en:"Worlds, series and games",es:"Universos, series y juegos"},
     ateliers:{fr:"Ateliers jeunesse",en:"Youth workshops",es:"Talleres juveniles"},
-    mode:{fr:"Mode",en:"Fashion",es:"Moda"},
+    mode:{fr:"Mode",en:"Fashion",es:"Moda"}, garde:{fr:"Garde-robe de Jennifer",en:"Jennifer's wardrobe",es:"Guardarropa de Jennifer"},
     portfolio:{fr:"Portfolio",en:"Portfolio",es:"Portafolio"},
     numerique:{fr:"Contenu numérique",en:"Digital content",es:"Contenido digital"},
     studio:{fr:"Le studio",en:"The studio",es:"El estudio"},
     apropos:{fr:"À propos",en:"About",es:"Acerca de"},
-    conf:{fr:"Confidentialité",en:"Privacy",es:"Privacidad"}
+    conf:{fr:"Confidentialité",en:"Privacy",es:"Privacidad"}, cond:{fr:"Conditions d'utilisation",en:"Terms of use",es:"Condiciones de uso"}
   };
   var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],
              ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],["/ccc-air/","air"],
-             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
-             ["g",""],["/confidentialite/","conf"]];
+             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/fashion/jennshems/","garde"],["/creatif/portfolio/","portfolio"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
+             ["g",""],["/confidentialite/","conf"],["/conditions/","cond"]];
   function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
-  var hb=getComputedStyle(document.querySelector("header.top, .top-ccc, header.tete")).backgroundColor;
+  var hb=getComputedStyle((document.querySelector("header.top, .top-ccc, header.tete, header.barre, header.bandeau")||bar)).backgroundColor;
   if(!hb||hb==="rgba(0, 0, 0, 0)"||hb==="transparent") hb="#180D00";
   var acc=/30, 0, 7|89, 0, 22|195, 0, 1|31, 0, 7/.test(hb)?"#FEDADA":"#FFC40C";
   var btn=document.createElement("button"); btn.type="button"; btn.className="mnu-btn"; btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-controls","ccc-mnu");
-  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="mnu-lab"></span>';
   var lg=bar.querySelector(".langs, .langue");
   if(lg&&lg.parentNode){ lg.parentNode.insertBefore(btn, lg.nextSibling); } else { bar.appendChild(btn); }
+  /* Le mot « Menu » disparaît si la barre manque de place (le logo ne touche jamais la langue ni le bouton). */
+  function ajuste(){ btn.classList.remove("sans-lab");
+    var logo=bar.querySelector(".brand img, .logo img, .marque, img"), voisin=lg||btn;
+    if(!logo) return; var r=logo.getBoundingClientRect(), v=voisin.getBoundingClientRect(), b=btn.getBoundingClientRect();
+    if(r.right+8>v.left || b.right>window.innerWidth) btn.classList.add("sans-lab"); }
+  window.addEventListener("resize", ajuste); window.addEventListener("load", ajuste); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajuste); setTimeout(ajuste,0);
   var pan=document.createElement("div"); pan.id="ccc-mnu"; pan.className="mnu"; pan.setAttribute("role","dialog"); pan.setAttribute("aria-modal","true");
   pan.style.background=hb; pan.style.setProperty("--mnu-acc",acc);
   document.body.appendChild(pan);
   var ici=location.pathname.replace(/^\/(en|es)(?=\/)/,"").replace(/index\.html$/,"");
   function rendre(){
-    var l=langue(); btn.setAttribute("aria-label",T.menu[l]); pan.setAttribute("aria-label",T.menu[l]);
+    var l=langue(); btn.setAttribute("aria-label",T.menu[l]); btn.querySelector(".mnu-lab").textContent=T.menu[l]; pan.setAttribute("aria-label",T.menu[l]);
     var h='<div class="mnu-haut"><img src="/logo-ccc.svg" alt="CCC Studios" width="155" height="22"><button type="button" class="mnu-x" aria-label="'+T.fermer[l]+'">×</button></div>';
     ITEMS.forEach(function(it){
       if(it[0]==="g"){ if(it[1]) h+='<p class="mnu-g">'+T[it[1]][l]+'</p>'; else h+='<p class="mnu-g" aria-hidden="true">&nbsp;</p>'; return; }
