@@ -88,7 +88,7 @@ a{color:inherit}
 .portrait .tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(42,45,51,.12)}
 .portrait .note{position:absolute;top:18%;right:-10px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(42,45,51,.14);max-width:190px}
 .portrait .note b{display:block;font:500 italic 22px/1.1 Lora,Georgia,serif}
-.portrait .note span{font-size:12.5px;color:var(--soft)}
+.portrait .note span{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--soft)}
 @media(min-width:1150px){.portrait .note{right:-54px}}
 /* flocons */
 .snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -96,7 +96,7 @@ a{color:inherit}
 @keyframes tombe{0%{transform:translate3d(0,-40px,0) rotate(0)}100%{transform:translate3d(30px,110vh,0) rotate(200deg)}}
 @media(prefers-reduced-motion:reduce){.snow svg{animation:none;top:auto}}
 
-section{padding:84px 0}
+section{padding:84px 0;scroll-margin-top:64px}
 h2{font:500 italic clamp(32px,4.6vw,46px)/1.1 Lora,Georgia,serif;letter-spacing:-.015em;margin:10px 0 14px}
 .sub{color:var(--soft);max-width:40em;margin-bottom:34px;font-size:17px}
 .sep{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--mist);padding:6px 0}
@@ -127,7 +127,7 @@ h2{font:500 italic clamp(32px,4.6vw,46px)/1.1 Lora,Georgia,serif;letter-spacing:
 .groupe+.groupe{margin-top:44px}
 .groupe h3{font:500 italic 25px/1.2 Lora,Georgia,serif;margin-bottom:6px}
 .groupe .gsub{color:var(--soft);font-size:15px;margin-bottom:20px}
-.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
 .card.star{background:linear-gradient(160deg,#fff 0%,var(--ice) 100%);border-color:var(--mist);box-shadow:0 20px 50px rgba(63,100,136,.12)}
 @media(min-width:760px){.card.star{grid-column:span 2}}
@@ -247,7 +247,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
     <h2>Une IA qui le dit, dès le départ.</h2>
     <div class="grid">
       <div>
-        <p class="big">Jennifer a 21 ans, vient du West Island et étudie le théâtre à Montréal. C'est un personnage fictif créé par CCC Studios, et ses comptes le disent clairement : elle est une IA.</p>
+        <p class="big">Jennifer a 21 ans, vient du West Island et étudie le théâtre à Montréal. C'est un personnage fictif créé par CCC Studios, et ses comptes le disent clairement : elle est une IA.</p>
         <p class="big">Elle n'a pas d'expérience personnelle à vendre. Ce qu'elle offre, c'est une présence soignée, en français, auprès de gens qui la suivent pour son univers d'hiver doux et de quotidien québécois.</p>
       </div>
       <dl class="facts">
@@ -267,11 +267,11 @@ footer p+p{margin-top:6px;color:#bdb8b1}
     <h2>Petit compte, vraie portée.</h2>
     <p class="sub">Les chiffres tels qu'ils sont, avec leur date. Ils montrent combien de gens la voient, pas combien achètent.</p>
     <div class="nums">
-      <div class="num"><b>6 205</b><p>vues sur Instagram en 30 jours, dont 74 % chez des gens qui ne la suivaient pas encore, surtout grâce aux Reels.</p><small>Tableau de bord Instagram, 12 déc. 2026</small></div>
-      <div class="num"><b>4 235</b><p>vues pour une seule publication Threads : un égoportrait au lever du soleil, un matin d'hiver.</p><small>Threads, publication du 8 déc. 2026</small></div>
+      <div class="num"><b>6 205</b><p>vues sur Instagram en 30 jours, dont 74 % chez des gens qui ne la suivaient pas encore, surtout grâce aux Reels.</p><small>Tableau de bord Instagram, 12 déc. 2026</small></div>
+      <div class="num"><b>4 235</b><p>vues pour une seule publication Threads : un égoportrait au lever du soleil, un matin d'hiver.</p><small>Threads, publication du 8 déc. 2026</small></div>
       <div class="num"><b>+639</b><p>abonnés gagnés sur Threads en 30 jours, sa plateforme principale. Elle y dépasse les 650 abonnés.</p><small>Threads, du 11 nov. au 10 déc. 2026</small></div>
     </div>
-    <p class="honest">Ce qui marche chez elle : les moments du quotidien. Un produit montré dans sa routine du matin attire plus de réponses qu'une annonce directe.</p>
+    <p class="honest">Ce qui marche chez elle : les moments du quotidien. Un produit montré dans sa routine du matin attire plus de réponses qu'une annonce directe.</p>
   </div>
 </section>
 
@@ -279,7 +279,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
   <div class="wrap">
     <span class="label">Formats et tarifs</span>
     <h2>Ce qu'on peut faire ensemble</h2>
-    <p class="sub">Prix fixes, en dollars canadiens. Chaque publication commence par « Publicité » et suit sa charte.</p>
+    <p class="sub">Prix fixes, en dollars canadiens. Chaque publication commence par « Publicité » et suit sa charte.</p>
 
     <div class="groupe">
       <h3>Sur ses comptes</h3>
@@ -290,26 +290,26 @@ footer p+p{margin-top:6px;color:#bdb8b1}
             <div>
               <span class="ctag">Nouveau · pour les marques</span>
               <h4>Placement produit</h4>
-              <div class="price">149 $</div>
-              <div class="per">40 $ par variante de plus (autre saveur, autre couleur)</div>
+              <div class="price">149 $</div>
+              <div class="per">40 $ par variante de plus (autre saveur, autre couleur)</div>
             </div>
             <ul>
               <li>Une publication sur Threads et sur Instagram</li>
               <li>Votre produit placé à partir de vos propres photos, jamais redessiné</li>
               <li>Une ronde d'approbation écrite avant la publication</li>
-              <li>« Publicité » en tête du texte, et l'étiquette de partenariat rémunéré de la plateforme activée</li>
-              <li>1 % versé aux artistes d'ici, comme le prévoit sa charte</li>
+              <li>« Publicité » en tête du texte, et l'étiquette de partenariat rémunéré de la plateforme activée</li>
+              <li>1 % versé aux artistes d'ici, comme le prévoit sa charte</li>
             </ul>
           </div>
         </div>
         <div class="card">
           <span class="ctag">Chaque vendredi · commerces d'ici</span>
           <h4>Vendredi pub</h4>
-          <div class="price">99 $</div>
+          <div class="price">99 $</div>
           <div class="per">votre entreprise sur ses comptes</div>
           <ul>
             <li>Une pub publiée sur ses comptes Instagram et TikTok</li>
-            <li>80 $ de plus pour l'utiliser dans vos propres pubs</li>
+            <li>80 $ de plus pour l'utiliser dans vos propres pubs</li>
           </ul>
         </div>
       </div>
@@ -322,21 +322,21 @@ footer p+p{margin-top:6px;color:#bdb8b1}
         <div class="card">
           <span class="ctag">Simple</span>
           <h4>Pub express</h4>
-          <div class="price">179 $</div>
+          <div class="price">179 $</div>
           <div class="per">une pub, une langue</div>
-          <ul><li>10 à 15 secondes</li><li>Une révision</li><li>Deuxième langue : 100 $ de plus</li></ul>
+          <ul><li>10 à 15 secondes</li><li>Une révision</li><li>Deuxième langue : 100 $ de plus</li></ul>
         </div>
         <div class="card">
           <span class="ctag">Saisons</span>
           <h4>Pub du mois</h4>
-          <div class="price">349 $</div>
-          <div class="per">par mois, de mois en mois · −10 % avec un engagement de 3 mois</div>
+          <div class="price">349 $</div>
+          <div class="per">par mois, de mois en mois · −10 % avec un engagement de 3 mois</div>
           <ul><li>Une nouvelle pub chaque mois choisi</li><li>Vous choisissez les mois</li><li>Premier mois payé à la signature, chaque mois suivant d'avance le 1<sup>er</sup></li><li>30 jours d'avis pour arrêter</li></ul>
         </div>
         <div class="card">
           <span class="ctag">3 places</span>
           <h4>Forfait Lancement</h4>
-          <div class="price">250 $<s>399 $</s></div>
+          <div class="price">250 $<s>399 $</s></div>
           <div class="per">pour les 3 premières entreprises</div>
           <ul><li>Pub de 15 à 20 secondes</li><li>Français et anglais</li><li>Deux accroches, donc 4 fichiers</li><li>Une ronde de modifications</li><li>En échange, la permission de montrer le travail et vos commentaires honnêtes</li></ul>
         </div>
@@ -348,8 +348,8 @@ footer p+p{margin-top:6px;color:#bdb8b1}
       <div><b>Vêtements</b>Les vêtements qu'elle porte sont une réplique virtuelle fidèle de vraies pièces.</div>
     </div>
     <div class="fine">
-      <p><b>Livraison des pubs :</b> 5 jours ouvrables après l'approbation du script. Plus vite : 72 h +15 %, 48 h +30 %, 24 h +100 %.</p>
-      <p><b>Paiement :</b> la moitié pour réserver, la moitié pour approuver. Les fichiers finaux partent au paiement du solde. Moins de 200 $ : payé d'avance. Pub du mois : chaque mois payé d'avance.</p>
+      <p><b>Livraison des pubs :</b> 5 jours ouvrables après l'approbation du script. Plus vite : 72 h +15 %, 48 h +30 %, 24 h +100 %.</p>
+      <p><b>Paiement :</b> la moitié pour réserver, la moitié pour approuver. Les fichiers finaux partent au paiement du solde. Moins de 200 $ : payé d'avance. Pub du mois : chaque mois payé d'avance.</p>
     </div>
   </div>
 </section>
@@ -380,7 +380,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
       </article>
     </div>
     <div class="lecons">
-      <div class="lecon"><b class="n">3 061</b><p>vues pour une fausse pub de coloration (marque fictive) sur Instagram, à 99 % chez des non-abonnés. Seulement 12 interactions : c'est de la portée, pas encore de la réaction.</p><small>Reel du 11 déc. 2026</small></div>
+      <div class="lecon"><b class="n">3 061</b><p>vues pour une fausse pub de coloration (marque fictive) sur Instagram, à 99 % chez des non-abonnés. Seulement 12 interactions : c'est de la portée, pas encore de la réaction.</p><small>Reel du 11 déc. 2026</small></div>
       <div class="lecon"><b class="n">9 contre 1</b><p>Quand elle a présenté la pièce d'une petite marque de mode sur Threads, sa publication a reçu 9 commentaires; celle de la marque, 1.</p><small>Threads, publication non commanditée</small></div>
     </div>
   </div>
@@ -394,10 +394,10 @@ footer p+p{margin-top:6px;color:#bdb8b1}
     <div class="rules">
       <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> Toujours déclarée comme IA</b><p>Ses comptes portent la mention IA, et chaque pub la présente comme une IA.</p></div>
       <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> Aucun faux témoignage</b><p>Elle ne dit jamais avoir goûté, bu, essayé ou porté un produit. Elle présente, elle ne témoigne pas.</p></div>
-      <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> Publicité claire</b><p>« Publicité » en tête du texte, et l'étiquette de partenariat rémunéré de la plateforme activée.</p></div>
+      <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> Publicité claire</b><p>« Publicité » en tête du texte, et l'étiquette de partenariat rémunéré de la plateforme activée.</p></div>
       <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> Vos vraies images</b><p>Votre produit vient de vos propres photos. On ne le redessine pas.</p></div>
       <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> Ne ressemble à personne</b><p>Aucun visage, aucune voix ni aucun nom d'une vraie personne. Elle ne remplace personne.</p></div>
-      <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> 1 % pour les artistes</b><p>1 % de chaque contrat et de chaque commandite va à un organisme qui soutient les artistes québécois.</p></div>
+      <div class="rule"><b><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.7.7c2 0 3.9.9 5.3 2.4C13.4 1.6 15.3.7 17.3.7c3.5 0 6.2 2.7 6.2 6.2 0 4.3-3.9 7.8-9.8 13.1z"/></svg> 1 % pour les artistes</b><p>1 % de chaque contrat et de chaque commandite va à un organisme qui soutient les artistes québécois.</p></div>
     </div>
     <div class="verif">
       <a class="btn btn-ghost" href="/jennshems/charte/">Lire la charte complète</a>
@@ -429,7 +429,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
   <div class="wrap">
     <div>
       <p><a href="/">CCC Studios</a> · bonjour@ccc-studios.com · <a href="tel:+14384043409">438-404-3409</a> · <a href="/services/">Services</a> · <a href="/jennshems/charte/">Charte</a> · <a href="/jennshems/authentifier/">Authentifier</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/conditions/">Conditions</a></p>
-      <p>Jennifer est un personnage virtuel créé par IA. Démos : entreprises fictives.</p>
+      <p>Jennifer est un personnage virtuel créé par IA. Démos : entreprises fictives.</p>
     </div>
     <div class="social">
       <a href="https://www.threads.com/@jennshems" rel="noopener">Threads</a>
