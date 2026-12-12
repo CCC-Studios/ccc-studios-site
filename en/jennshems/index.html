@@ -200,6 +200,15 @@ footer p+p{margin-top:6px;color:#bdb8b1}
 }
 @media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 </style>
+<style id="jk-langs">
+.jk-langs{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--snow);flex:none}
+.top nav .jk-langs a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border-radius:999px;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--soft);text-decoration:none}
+.top nav .jk-langs a:hover{color:var(--ink)}
+.top nav .jk-langs a[aria-current="page"]{background:var(--blue);color:#fff}
+.jk-langs a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:430px){.top .brand .kit{display:none}}
+@media(max-width:360px){.top nav .jk-langs a{min-width:30px;padding:0 6px}}
+</style>
 </head>
 <body>
 
@@ -212,6 +221,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
       <a class="opt" href="#offres">Formats</a>
       <a class="opt" href="#charte">Charter</a>
       <a class="cta-nav" href="#contact">Contact</a>
+      <div class="jk-langs langs" role="group" aria-label="Language"><a href="/jennshems/" hreflang="fr" lang="fr">FR</a><a href="/en/jennshems/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/es/jennshems/" hreflang="es" lang="es">ES</a></div>
     </nav>
   </div>
 </header>
