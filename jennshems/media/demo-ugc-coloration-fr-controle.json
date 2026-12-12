@@ -1,0 +1,231 @@
+{
+ "video": "demo-ugc-coloration-fr.mp4",
+ "taille": [
+  1080,
+  1920
+ ],
+ "ips": 30.0,
+ "duree": 11.07,
+ "controles": {
+  "parasite": {
+   "niveau": "✓",
+   "message": "aucune image parasite"
+  },
+  "fige": {
+   "niveau": "✓",
+   "message": "aucune image figée plus d'une seconde"
+  },
+  "etiquette": {
+   "niveau": "✓",
+   "message": "étiquette IA retrouvée sur chaque demi-seconde, de 0 à 9.2 s ; sur la carte de fin elle reste (entière ou abrégée)"
+  },
+  "net": {
+   "niveau": "✓",
+   "message": "netteté régulière d'un plan à l'autre (10 plans)"
+  },
+  "cheveux": {
+   "niveau": "·",
+   "message": "mèches platine partout, mais leur couleur change d'un plan à l'autre (écart au teint de -17 à -6) : normal entre deux lumières (nuit bleue, lumières chaudes) ; dans une MÊME scène, compare côte à côte"
+  },
+  "identite": {
+   "niveau": "⚠",
+   "message": "son visage ne se ressemble plus : 0.7–2.4 s (note 0.57), 2.9–4.9 s (note 0.68). Sous 0.70 : regarde à pleine taille à côté d'un plan sûr ; sous 0.60 : ce n'est plus elle, ou quelque chose cache son visage (un texte sur ses yeux), ou une autre personne est à l'image : corrige ou change de prise",
+   "moments": [
+    [
+     0.73,
+     2.37,
+     0.57
+    ],
+    [
+     2.9,
+     4.87,
+     0.68
+    ]
+   ]
+  },
+  "visage_fige": {
+   "niveau": "✓",
+   "message": "son visage vit sur tous ses plans (jamais immobile plus de 1,2 s)"
+  },
+  "son": {
+   "niveau": "⚠",
+   "message": "pas de piste audio lisible"
+  }
+ },
+ "coupes": [
+  0.73,
+  2.37,
+  2.9,
+  4.87,
+  5.57,
+  6.17,
+  6.53,
+  7.57,
+  8.37,
+  9.17
+ ],
+ "carte_t0": 9.17,
+ "mouvement_median": 26.67,
+ "calmes": [],
+ "etiquette_scores": [
+  0.99,
+  1.0,
+  0.99,
+  0.99,
+  0.99,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.99,
+  1.0,
+  1.0,
+  1.0,
+  0.99,
+  0.99,
+  0.99,
+  0.99,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "nettete": [
+  [
+   0.0,
+   0.73,
+   342.1
+  ],
+  [
+   0.73,
+   2.37,
+   366.0
+  ],
+  [
+   2.37,
+   2.9,
+   397.3
+  ],
+  [
+   2.9,
+   4.87,
+   372.6
+  ],
+  [
+   4.87,
+   5.57,
+   351.2
+  ],
+  [
+   5.57,
+   6.17,
+   369.3
+  ],
+  [
+   6.17,
+   6.53,
+   350.0
+  ],
+  [
+   6.53,
+   7.57,
+   340.5
+  ],
+  [
+   7.57,
+   8.37,
+   356.7
+  ],
+  [
+   8.37,
+   9.17,
+   346.3
+  ],
+  [
+   9.17,
+   11.07,
+   335.3
+  ]
+ ],
+ "cheveux": [
+  {
+   "de": 0.0,
+   "a": 0.73,
+   "b": 7.9,
+   "ecart_teint": -6.1,
+   "L": 66.0
+  },
+  {
+   "de": 0.73,
+   "a": 2.37,
+   "b": 4.7,
+   "ecart_teint": -9.3,
+   "L": 76.0
+  },
+  {
+   "de": 2.37,
+   "a": 2.9,
+   "b": 7.4,
+   "ecart_teint": -8.6,
+   "L": 80.0
+  },
+  {
+   "de": 2.9,
+   "a": 4.87,
+   "b": 0.7,
+   "ecart_teint": -14.3,
+   "L": 55.0
+  },
+  {
+   "de": 6.17,
+   "a": 6.53,
+   "b": 9.3,
+   "ecart_teint": -9.7,
+   "L": 46.0
+  },
+  {
+   "de": 6.53,
+   "a": 7.57,
+   "b": 7.1,
+   "ecart_teint": -11.9,
+   "L": 44.0
+  },
+  {
+   "de": 7.57,
+   "a": 8.37,
+   "b": 4.4,
+   "ecart_teint": -11.6,
+   "L": 67.0
+  },
+  {
+   "de": 8.37,
+   "a": 9.17,
+   "b": 1.3,
+   "ecart_teint": -16.7,
+   "L": 67.0
+  }
+ ],
+ "identite": [
+  {
+   "de": 0.73,
+   "a": 2.37,
+   "note": 0.57,
+   "images": 5,
+   "px": 858
+  },
+  {
+   "de": 2.9,
+   "a": 4.87,
+   "note": 0.68,
+   "images": 7,
+   "px": 338
+  }
+ ],
+ "visage_fige": [],
+ "son": {
+  "lufs": null,
+  "crete_dbtp": null
+ },
+ "verdict": "⚠"
+}
