@@ -166,6 +166,22 @@ h2{font:500 italic clamp(32px,4.6vw,46px)/1.1 Lora,Georgia,serif;letter-spacing:
 .lecon b.n{font:500 34px/1 Lora,Georgia,serif;color:var(--blue)}
 .lecon p{margin-top:10px;font-size:15px}
 .lecon small{display:block;margin-top:8px;color:var(--soft);font-size:13px}
+/* looks de mode : bulle au survol (toucher sur cellulaire), Dan 12 déc. */
+.looks{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.looks-t{display:block;font:500 12px/1.3 "Tenor Sans",Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa)}
+.look-row{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}
+.look{position:relative;display:flex;flex-direction:column;gap:4px}
+.look-btn{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:var(--blue);background:var(--ice);border:1px solid var(--mist);border-radius:999px;padding:8px 14px;cursor:pointer}
+.look-btn svg{width:15px;height:15px;fill:currentColor}
+.look a.orig{font-size:12.5px;color:var(--soft);text-decoration:underline;text-underline-offset:2px;padding-left:4px}
+.bulle{position:absolute;left:0;bottom:calc(100% + 10px);width:200px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 40px rgba(42,45,51,.18);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:30;pointer-events:none}
+.bulle img{display:block;width:100%;height:auto;border-radius:10px}
+.bulle span{display:block;margin-top:6px;font-size:12px;color:var(--soft);text-align:center}
+.bulle::after{content:"";position:absolute;left:26px;top:100%;border:8px solid transparent;border-top-color:#fff}
+@media(hover:hover){.look:hover .bulle{opacity:1;visibility:visible;transform:none}}
+.look-btn:focus-visible+.bulle,.look.open .bulle{opacity:1;visibility:visible;transform:none}
+.looks-note{margin-top:12px!important;font-size:12.5px!important;color:var(--soft)}
+
 
 /* charte */
 .rules{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
@@ -404,7 +420,15 @@ footer p+p{margin-top:6px;color:#bdb8b1}
     </div>
     <div class="lecons">
       <div class="lecon"><b class="n">3,061</b><p>views for a mock hair-dye ad (fictional brand) on Instagram, 99% from non-followers. Only 12 interactions: that's reach, not yet response.</p><small>Reel of Dec 11, 2026</small></div>
-      <div class="lecon"><b class="n">9 to 1</b><p>When she showed a piece from a small fashion brand on Threads, her post got 9 comments; the brand's own post got 1.</p><small>Threads, unsponsored post</small></div>
+      <div class="lecon"><b class="n">9 to 1</b><p>When she showed a piece from a small fashion brand on Threads, her post got 9 comments; the brand's own post got 1.</p><small>Threads, unsponsored post</small>
+        <div class="looks">
+          <span class="looks-t">Her two fashion looks, recreated with AI</span>
+          <div class="look-row">
+            <div class="look"><button type="button" class="look-btn" aria-expanded="false" aria-controls="look-1-en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11.2a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm0-2.2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Chocolate look</button><div class="bulle" id="look-1-en"><img src="/jennshems/media/look-chocolat.jpg" width="520" height="693" loading="lazy" alt="Jennifer, AI render: fluffy brown coat, beret, suede bag and boots, on a Montreal street"><span>Jennifer's AI render</span></div><a class="orig" href="https://www.threads.com/@shoesbycassy/post/DgqGtB-iJO5/media" target="_blank" rel="noopener">Original on Threads</a></div>
+            <div class="look"><button type="button" class="look-btn" aria-expanded="false" aria-controls="look-2-en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11.2a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm0-2.2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Bunny look</button><div class="bulle" id="look-2-en"><img src="/jennshems/media/look-lapin.jpg" width="520" height="924" loading="lazy" alt="Jennifer, AI render: black patent set and bunny-ear mask"><span>Jennifer's AI render</span></div><a class="orig" href="https://www.threads.com/@dominatrix.x.x_oficial/post/DgpwcI9Dmkl/media" target="_blank" rel="noopener">Original on Threads</a></div>
+          </div>
+          <p class="looks-note">Images made with AI in an artificial studio setting, so colours can vary. The clothes are a faithful virtual replica of real pieces.</p>
+        </div></div>
     </div>
   </div>
 </section>
@@ -587,4 +611,13 @@ body.mnu-fige{overflow:hidden}
 })();
 </script>
 
+<script>
+/* Looks : toucher pour ouvrir la bulle sur cellulaire, toucher ailleurs pour la fermer. */
+(function(){
+  var looks=[].slice.call(document.querySelectorAll(".look"));
+  looks.forEach(function(l){var b=l.querySelector(".look-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=!l.classList.contains("open");looks.forEach(function(x){x.classList.remove("open");x.querySelector(".look-btn").setAttribute("aria-expanded","false");});if(o){l.classList.add("open");b.setAttribute("aria-expanded","true");}});});
+  document.addEventListener("click",function(){looks.forEach(function(x){x.classList.remove("open");x.querySelector(".look-btn").setAttribute("aria-expanded","false");});});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")document.dispatchEvent(new Event("click"));});
+})();
+</script>
 </body></html>
