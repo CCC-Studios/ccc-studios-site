@@ -253,6 +253,7 @@ a.carte:hover{border-color:var(--rose)}
 .vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
 .vt-carte{display:grid;gap:10px;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--blanc);cursor:pointer;font:inherit}
 .vt-carte[hidden]{display:none}
+a.vt-carte{text-decoration:none}
 .vt-media{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;border:1px solid var(--trait);background:#1E0007}
 .vt-media img,.vt-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .vt-carte:hover .vt-media img,.vt-carte:hover .vt-media video,.vt-carte:focus-visible .vt-media img{transform:scale(1.03)}
@@ -357,6 +358,11 @@ dialog.vt-q::backdrop{background:rgba(10,0,3,.72);backdrop-filter:blur(3px)}
           <span class="vt-bas"><b>Real Eyes</b><span>Productos</span></span>
           <span class="vt-ligne">Ojos reales para tus personajes IA.</span>
         </button>
+        <a class="vt-carte" href="/creatif/cana-colorao/" data-cat="marque" data-nom="cana-colorao" data-titre="Caña Colorao" data-c="Identidad">
+          <span class="vt-media"><img src="/creatif/vitrine/m/cana-colorao.webp" srcset="/creatif/vitrine/m/cana-colorao-petit.webp 450w, /creatif/vitrine/m/cana-colorao.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"><video src="/creatif/vitrine/m/cana-colorao.mp4" poster="/creatif/vitrine/m/cana-colorao.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vt-ia">Imagen IA</span></span>
+          <span class="vt-bas"><b>Caña Colorao</b><span>Identidad</span></span>
+          <span class="vt-ligne">Lanzamiento completo de una marca ficticia: sitio 3D, anuncios, jingle.</span>
+        </a>
         <button type="button" class="vt-carte" data-cat="marque" data-nom="kit-marque" data-titre="Kit de marca" data-c="Identidad">
           <span class="vt-media"><img src="/creatif/vitrine/m/kit-marque.webp" srcset="/creatif/vitrine/m/kit-marque-petit.webp 450w, /creatif/vitrine/m/kit-marque.webp 900w" sizes="(max-width:520px) 46vw, (max-width:980px) 46vw, 360px" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
           <span class="vt-bas"><b>Kit de marca</b><span>Identidad</span></span>
@@ -378,7 +384,7 @@ dialog.vt-q::backdrop{background:rgba(10,0,3,.72);backdrop-filter:blur(3px)}
   var d=document.getElementById("vt-q"),t=document.getElementById("vt-q-t"),im=document.getElementById("vt-q-i"),oui=document.getElementById("vt-q-oui");
   var cartes=[].slice.call(document.querySelectorAll(".vt-carte"));
   cartes.forEach(function(c){
-    c.addEventListener("click",function(){
+    if(c.tagName!=="A")c.addEventListener("click",function(){
       var ti=c.getAttribute("data-titre"),ca=c.getAttribute("data-c");
       t.textContent=Q.q+" « "+ti+" » ?";
       if(document.documentElement.lang!=="fr")t.textContent=Q.q+" “"+ti+"”?";
