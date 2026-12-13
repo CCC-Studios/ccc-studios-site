@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caña Colorao · caso</title>
+<style id="cana-polices">
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(f/comfortaa-700.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(f/jost-var.woff2) format('woff2')}
+@font-face{font-family:'Sansita';font-style:italic;font-weight:900;font-display:swap;src:url(f/sansita-900-italic.woff2) format('woff2')}
+</style>
+<style>
+/* VOICE  occasion: a nightlife brand launch shown as studio work, cheeky but exact
+   IDEA   the wraparound bottle label: red colorao field, star-anise mark, warning band at the foot
+   PICTURE the 15 s launch film in a tall bottle-shaped frame, then the seven bottles
+   COLOUR  night #140A0E ground (one palette, both themes), colorao red #D9123F, Antioquia green #0B5A3A, white
+   TYPE    Sansita Black Italic (the flavour names) + Jost (the label's small print), Comfortaa for the logotype
+   LAYOUT  red band: title and brief left, film right; phone: title, film, brief */
+:root{color-scheme:dark;--bg:#140A0E;--ink:#F6ECEE;--mute:#C9B4BA;--red:#D9123F;--green:#0B5A3A;--line:#3A2329;--card:#1E1015}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Sansita,Georgia,serif;font-style:italic;font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px}
+p{margin:0 0 .8em;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute)}
+.ia{position:absolute;top:10px;left:10px;font-size:13px;font-weight:600;background:rgba(20,10,14,.82);color:#fff;padding:3px 9px;border-radius:99px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(20,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px 22px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Comfortaa,sans-serif;font-size:18px;margin-right:auto}
+nav a{flex:none;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:#fff}
+@media(max-width:700px){nav .links{display:flex;gap:16px;overflow-x:auto;width:100%;padding-bottom:2px}}
+</style>
+<nav><div class="in"><b><a href="index.html" style="color:#fff;font-size:18px">← Caña Colorao</a></b><span class="links"><a href="#gama">La gama</a> <a href="#identidad">Identidad</a> <a href="#sonido">Sonido</a> <a href="#proceso">Cómo se hizo</a> <a href="#campana">Campaña</a> <a href="#cocteles">Cócteles</a> <a href="#reglas">Reglas</a> <a href="#hablemos">Hablemos</a></span></div></nav>
+
+<style>
+.hero{background:var(--red);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(48px,7.4vw,96px);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero .tag{font-size:20px;font-weight:500;margin:18px 0 26px}
+.hero .fic{display:inline-block;border:2px solid #fff;border-radius:99px;padding:4px 14px;font-weight:600;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;max-width:560px}
+.facts div{border-top:2px solid rgba(255,255,255,.55);padding-top:8px;font-size:15px;line-height:1.35}
+.facts strong{display:block;font-family:Sansita,serif;font-style:italic;font-size:34px}
+.film{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:150px 150px 26px 26px;overflow:hidden;background:#000;box-shadow:0 0 0 6px rgba(255,255,255,.16)}
+.film video{width:100%;height:100%;object-fit:cover}
+.film button{position:absolute;bottom:14px;right:14px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#140A0E;font:600 15px Jost,sans-serif;cursor:pointer}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.film{width:min(78%,320px);order:2}.hero .copy{order:1}.facts{order:3}}
+</style>
+<header class="hero band"><div class="in">
+ <div class="copy">
+  <h1>Caña Colorao</h1>
+  <p class="tag">Lanzamiento completo de una marca de aguardiente: nombre, etiquetas, botella 3D, campaña, cócteles, música, sitio web y libro de marca.</p>
+  <span class="fic">Marca ficticia · proyecto de demostración de CCC Studios</span>
+  <div class="facts"><div><strong>7</strong>botellas en dos ramas</div><div><strong>8</strong>cócteles con receta</div><div><strong>1</strong>logo sonoro propio</div></div>
+ </div>
+ <div class="film"><span class="ia" style="top:auto;bottom:20px;left:14px">Imagen IA</span>
+  <video id="film" src="m/film.mp4" poster="m/poster.webp" playsinline muted loop preload="metadata"></video>
+  <button id="filmBtn" type="button">Ver con sonido</button>
+ </div>
+</div></header>
+
+<style>
+.brief .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.brief dl{margin:0;display:grid;gap:18px}
+.brief dt{font-weight:600;color:var(--red);font-size:15px}
+.brief dd{margin:2px 0 0}
+.quote{font-family:Sansita,serif;font-style:italic;font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1.1;border-left:6px solid var(--red);padding-left:18px;margin:0 0 20px}
+@media(max-width:760px){.brief .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="brief band"><div class="in">
+ <div>
+  <h2>El encargo</h2>
+  <dl style="margin-top:22px">
+   <dt>Brief (ficticio)</dt><dd>Una casa joven de licores lleva el aguardiente a una generación que pide cócteles, no shots. Lanzamiento en Medellín, luego Bogotá y Barranquilla.</dd>
+   <dt>Público</dt><dd>Adultos de 25 a 35 años que salen el fin de semana y piden por trago.</dd>
+   <dt>Insight</dt><dd>El aguardiente es el trago de todos y la marca de nadie. Las grandes venden región y tradición. Nadie vende la noche, ni el color.</dd>
+  </dl>
+ </div>
+ <div>
+  <h2>La plataforma</h2>
+  <p class="quote" style="margin-top:22px">El guaro, pero colorao.</p>
+  <p>El anís que ya conocen, hecho brillante, con sabor y pensado para mezclar. El guaro clásico se sirve; este se prepara, y se ve bien en el vaso.</p>
+  <p><strong>Firma:</strong> Guaro con actitud. <strong>Primera campaña:</strong> Guaro pa' las nenas.</p>
+  <p><strong>Voz:</strong> español paisa de la calle, de 3 a 5 palabras, sin signos de exclamación. El trago, el color y la noche; nunca la borrachera.</p>
+  <p style="color:var(--mute);font-size:15px">Historia de marca, presentada como ficción: una pequeña casa de caña en las montañas de Antioquia que empezó a colorear su guaro con fruta para las fiestas de la familia.</p>
+ </div>
+</div></section>
+
+<style>
+.gama{background:#0C0609}
+.gama .render{border-radius:18px;overflow:hidden;margin:26px 0 30px;position:relative}
+.bot{width:100%;border-collapse:collapse;font-size:16px}
+.bot th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.bot td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.bot .n{font-family:Sansita,serif;font-style:italic;font-weight:900;font-size:22px;white-space:nowrap}
+.chip{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.bot .s{color:var(--mute);font-size:15px;font-style:italic}
+.nw{white-space:nowrap}
+.ramas{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px;font-size:15px;color:var(--mute)}
+@media(max-width:700px){.bot thead{display:none}.bot tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.bot td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:14px}.bot td::before{content:attr(data-l);color:var(--mute);font-size:14px;flex:none}.bot td>span{text-align:right}.bot td.n::before{content:none}}
+</style>
+<section id="gama" class="gama band"><div class="in">
+ <h2>Siete botellas, la bandera de Antioquia</h2>
+ <p class="lede" style="margin-top:12px">La insignia en el centro; a un lado la rama roja, al otro la rama verde. El blanco siempre separa el rojo del verde.</p>
+ <div class="render"><span class="ia">Render 3D · Blender</span><img src="m/gamme.webp" srcset="m/gamme-900.webp 900w, m/gamme.webp 1800w" sizes="(max-width: 760px) 100vw, 900px" alt="Las siete botellas de Caña Colorao en fila: rama roja, Alborotao en el centro, rama verde" width="1800" height="1013" loading="lazy"></div>
+ <div class="scroll"><table class="bot" id="bot"><thead><tr><th>Botella</th><th>Grados</th><th>Sabor</th><th>Cóctel</th><th>Música</th></tr></thead><tbody></tbody></table></div>
+ <div class="ramas"><span>Rama roja: Rozao, Sangrao, Endulzao</span><span>Centro: Alborotao</span><span>Rama verde: Livianito, Tuzao, Biche</span></div>
+</div></section>
+
+<style>
+.iden .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.iden figure{margin:0;border-radius:16px;overflow:hidden;background:#fff}
+.type{display:grid;gap:14px;margin:20px 0 26px}
+.type div{background:var(--card);border-radius:12px;padding:14px 16px}
+.type small{display:block;color:var(--mute);font-size:13px}
+.type .t1{font-family:Comfortaa,sans-serif;font-size:34px}
+.type .t2{font-family:Sansita,serif;font-style:italic;font-weight:900;font-size:34px;color:#FF2EA2}
+.type .t3{font-family:Jost,sans-serif;font-weight:600;letter-spacing:.3em;font-size:18px}
+.son{background:var(--card);border-radius:14px;padding:16px}
+.son img{border-radius:8px;margin:10px 0;background:#fff}
+.son audio{width:100%;margin-top:8px}
+@media(max-width:860px){.iden .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="identidad" class="iden band"><div class="in">
+ <div>
+  <h2>Identidad</h2>
+  <p class="lede" style="margin-top:12px">El anís estrellado es la marca: vuelve en el perfil, la cápsula, los patrones y el punto final de los títulos. Logo de la casa en sello redondo; logo de la marca con el anís sobre «Caña».</p>
+  <figure style="margin-top:22px"><img src="m/logos.webp" alt="Los logos de Caña Colorao en las paletas de la casa y de cada sabor" width="1800" height="1008" loading="lazy"></figure>
+ </div>
+ <div>
+  <div class="type">
+   <div><small>Logotipo · Comfortaa</small><span class="t1">Caña</span></div>
+   <div><small>Nombres y titulares · Sansita Black Italic</small><span class="t2">Pídete una Chimbita.</span></div>
+   <div><small>Etiqueta y textos legales · Jost</small><span class="t3">AGUARDIENTE</span></div>
+  </div>
+  <div class="son">
+   <h3>Un logo sonoro</h3>
+   <p style="margin:8px 0 0;font-size:16px">Tres notas ligadas en un solo soplo, acordeón y armónica: do, mi, do. Suena al final de cada pieza, sea cumbia, samba o vallenato: escucha los ocho ritmos más abajo.</p>
+   <img src="m/partition.webp" alt="Partitura del jingle de 15 segundos" width="1200" height="625" loading="lazy">
+   <label for="aLogo" style="font-size:14px;color:var(--mute)">Logo sonoro (5 s)</label>
+   <audio id="aLogo" controls preload="none" src="m/logo.mp3"></audio>
+   <label for="aJingle" style="font-size:14px;color:var(--mute);display:block;margin-top:10px">Jingle de la casa, cumbia (15 s)</label>
+   <audio id="aJingle" controls preload="none" src="m/jingle.mp3"></audio>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.sonido{background:#0C0609}
+.ritmos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.ritmo{border:0;text-align:left;cursor:pointer;border-radius:16px;padding:16px 16px 14px;background:var(--c);color:var(--t,#fff);font:inherit;display:flex;flex-direction:column;gap:6px;min-height:132px;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.ritmo:hover{transform:translateY(-3px)}
+.ritmo .play{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center;font-size:16px;margin-bottom:auto}
+.ritmo b{font-family:Sansita,serif;font-style:italic;font-size:24px;line-height:1.05}
+.ritmo small{font-size:14px;opacity:.9}
+.ritmo[aria-pressed="true"] .play{background:#fff;color:#000}
+.ritmo .barre{height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.ritmo .barre i{display:block;height:100%;width:0;background:currentColor}
+.mezcla{margin-top:40px;background:var(--card);border-radius:18px;padding:20px}
+.mezcla h3{font-family:Sansita,serif;font-style:italic;font-size:28px}
+.pistas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pistas button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:10px 14px;font:500 15px Jost,sans-serif;cursor:pointer;min-height:44px}
+.pistas button[aria-pressed="true"]{background:#FF2EA2;border-color:#FF2EA2;color:#fff}
+.mezcla .go{border:0;background:#fff;color:#140A0E;border-radius:99px;padding:12px 20px;font:600 16px Jost,sans-serif;cursor:pointer;min-height:44px}
+.mezcla .go[disabled]{opacity:.5}
+.mezcla p.nota{color:var(--mute);font-size:14px;margin:10px 0 0}
+@media(max-width:900px){.ritmos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="sonido" class="sonido band"><div class="in">
+ <h2>Un logo sonoro, ocho ritmos</h2>
+ <p class="lede" style="margin-top:12px">Cada sabor tiene su género, la casa suena a cumbia, y todos terminan con las mismas tres notas: do, mi, do, en acordeón y armónica, siempre a 160 BPM. Música compuesta por máquina (Overstim), en do mayor, 15 segundos cada una.</p>
+ <div class="ritmos" id="ritmos"></div>
+ <div class="mezcla">
+  <h3>La mezcla del jingle</h3>
+  <p style="margin:6px 0 0">El jingle de la casa, instrumento por instrumento. Prende y apaga cada pista mientras suena.</p>
+  <div class="pistas" id="pistas"></div>
+  <button class="go" type="button" id="mezclaGo">▶ Escuchar la mezcla</button>
+  <p class="nota" id="mezclaNota">Las pistas se cargan al primer clic (unos 2 MB).</p>
+ </div>
+ <label for="aCarta" style="font-size:14px;color:var(--mute);display:block;margin-top:22px">Logo sonoro en la tarjeta final, con el cierre de la cumbia</label>
+ <audio id="aCarta" controls preload="none" src="m/logo-carte.mp3" style="width:100%;max-width:520px;margin-top:6px"></audio>
+</div></section>
+<script>
+{
+const R=[
+ ['m/jingle.mp3','Cumbia','La casa, toda la gama','#D9123F'],
+ ['m/son-samba.mp3','Samba','Caña Alborotao','#C40E38'],
+ ['m/son-kizomba.mp3','Kizomba','Caña Sangrao','#FF3500'],
+ ['m/son-reggaeton.mp3','Reggaetón pop','Caña Rozao','#FF2EA2'],
+ ['m/son-hyperpop.mp3','Hyperpop','Caña Endulzao','#FF0C46'],
+ ['m/son-merengue.mp3','Merengue','Caña Biche','#D5FF03','#0B3A20'],
+ ['m/son-vallenato.mp3','Vallenato','Caña Tuzao','#FCDC03','#391D3C'],
+  ['m/son-rnb.mp3','R&B','Caña Livianito','#0E7A4E']];
+const box=document.getElementById('ritmos'), a=new Audio(); a.preload='none';
+box.innerHTML=R.map(([f,n,s,c,t],i)=>`<button class="ritmo" type="button" aria-pressed="false" data-i="${i}" style="--c:${c};${t?'--t:'+t:''}"><span class="play">▶</span><b>${n}</b><small>${s}</small><span class="barre"><i></i></span></button>`).join('');
+const bs=[...box.children]; let cur=-1;
+const etat=()=>bs.forEach((b,i)=>{const on=i===cur&&!a.paused;b.setAttribute('aria-pressed',on);b.querySelector('.play').textContent=on?'❚❚':'▶';});
+bs.forEach((b,i)=>b.addEventListener('click',()=>{ if(i===cur&&!a.paused){a.pause();return;} stopMix(); cur=i; a.src=R[i][0]; a.play().catch(()=>{}); }));
+['play','pause','ended'].forEach(e=>a.addEventListener(e,etat));
+a.addEventListener('timeupdate',()=>{ if(cur>=0) bs[cur].querySelector('.barre i').style.width=(a.currentTime/(a.duration||15)*100)+'%'; });
+// mezcla : 8 pistes lues ensemble (WebAudio), chaque pista a son interrupteur
+const P=[['lead','Melodía'],['logo0','Logo · acordeón'],['logo1','Logo · armónica'],['harm','Armonía'],['comp','Guitarra rítmica'],['pad','Colchón'],['basse','Bajo'],['batterie','Percusión']];
+const pz=document.getElementById('pistas'), go=document.getElementById('mezclaGo'), nota=document.getElementById('mezclaNota');
+pz.innerHTML=P.map(([k,n],i)=>`<button type="button" aria-pressed="true" data-i="${i}">${n}</button>`).join('');
+const pb=[...pz.children]; let ctx=null, bufs=null, gains=[], srcs=[], joue=false;
+pb.forEach((b,i)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(gains[i])gains[i].gain.setTargetAtTime(on?1:0,ctx.currentTime,.02);}));
+function stopMix(){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];joue=false;go.textContent='▶ Escuchar la mezcla';}
+go.addEventListener('click',async()=>{
+  if(joue){stopMix();return;}
+  a.pause();
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); await ctx.resume();
+    if(!bufs){go.disabled=true;nota.textContent='Cargando las pistas…';
+      bufs=await Promise.all(P.map(([k])=>fetch('m/piste-'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>ctx.decodeAudioData(b,ok,ko)))));
+      go.disabled=false;nota.textContent='Ocho pistas, una sola mezcla: así se arma el jingle.';}
+    const t=ctx.currentTime+.08;
+    gains=P.map((_,i)=>{const g=ctx.createGain();g.gain.value=pb[i].getAttribute('aria-pressed')==='true'?1:0;g.connect(ctx.destination);return g;});
+    srcs=bufs.map((b,i)=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(gains[i]);s.start(t);return s;});
+    srcs[0].onended=()=>{if(joue)stopMix();};
+    joue=true;go.textContent='❚❚ Parar';
+  }catch(e){go.disabled=false;nota.textContent='No se pudo cargar la mezcla en este navegador.';}
+});
+}
+</script>
+
+<style>
+.proc{background:#0C0609}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.steps figure{margin:0;display:flex;flex-direction:column}
+.steps .im{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#fff}
+.steps .im img{width:100%;height:100%;object-fit:cover}
+.steps .im.lab img{object-fit:cover}
+.steps figcaption{margin-top:12px;font-size:16px;line-height:1.45}
+.steps figcaption b{display:block;font-family:Sansita,serif;font-style:italic;font-size:22px;margin-bottom:2px}
+.ley{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.ley figure{margin:0}
+.ley img{border-radius:10px}
+.ley figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ley{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="proceso" class="proc band"><div class="in">
+ <h2>Cómo se hizo</h2>
+ <p class="lede" style="margin-top:12px">La IA no inventa la botella ni escribe el texto. La etiqueta es nuestra, la botella es un modelo 3D, la foto se rehace alrededor de ella y las palabras se ponen a mano.</p>
+ <div class="steps">
+  <figure><div class="im lab"><img src="m/mo1c.webp" alt="Etiqueta plana de Caña Rozao" loading="lazy"></div><figcaption><b>Etiqueta</b>Diseñada en código: nombre, patrón de hibisco y rosas, textos legales.</figcaption></figure>
+  <figure><div class="im"><span class="ia">Render 3D</span><img src="m/mo2.webp" alt="Botella de Caña Rozao renderizada en Blender" loading="lazy"></div><figcaption><b>Botella 3D</b>La silueta sale de un croquis a mano y se modela en Blender con vidrio y líquido reales.</figcaption></figure>
+  <figure><div class="im"><span class="ia">Imagen IA</span><img src="m/mo3.webp" alt="Foto de noche generada alrededor de la botella" loading="lazy"></div><figcaption><b>Foto de noche</b>GPT Image vuelve a fotografiar nuestra botella en una escena de bar, sin pegarla.</figcaption></figure>
+  <figure><div class="im"><span class="ia">Imagen IA</span><img src="m/mo4.webp" alt="Anuncio final Pídete una Chimbita" loading="lazy"></div><figcaption><b>Texto a mano</b>Titular y avisos legales colocados por nosotros, nunca por el generador.</figcaption></figure>
+ </div>
+ <div class="ley">
+  <figure><img src="m/mo1.webp" alt="Etiqueta versión 1" loading="lazy"><figcaption>Etiqueta v1, la de los primeros anuncios.</figcaption></figure>
+  <figure><img src="m/v2.webp" alt="Etiqueta versión 2 con franja de advertencia" loading="lazy"><figcaption>Etiqueta v2: franja «El exceso de alcohol es perjudicial para la salud» de al menos 1/10 de la etiqueta, grados y «para consumo en Colombia» (Ley 30 de 1986, modificada por la Ley 1816 de 2016).</figcaption></figure>
+ </div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:500 16px Jost,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tabs button:focus-visible,.film button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ads figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
+.ads img{width:100%;height:100%;object-fit:cover}
+.ads .ia{left:auto;right:10px}   /* 7 déc. : ne cache plus la pastille « CAÑA COLORAO » */
+.note{font-size:15px;color:var(--mute);margin-top:14px}
+@media(max-width:700px){.ads{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}.ads figure{scroll-snap-align:start}}
+</style>
+<section id="campana" class="band"><div class="in">
+ <h2>Guaro pa' las nenas</h2>
+ <p class="lede" style="margin-top:12px">La primera campaña: un cóctel por sabor, pedido por su nombre. Los nombres guiñan el ojo; las imágenes no.</p>
+ <div class="tabs" role="tablist" aria-label="Series de la campaña">
+  <button role="tab" id="t-noche" aria-selected="true" data-s="noche">De noche</button>
+  <button role="tab" id="t-dia" aria-selected="false" data-s="dia">De día</button>
+  <button role="tab" id="t-jenn" aria-selected="false" data-s="jenn">Jennifer en la barra</button>
+  <button role="tab" id="t-calle" aria-selected="false" data-s="calle">Calle y empaque</button>
+ </div>
+ <div class="ads" id="ads" role="tabpanel" aria-live="polite"></div>
+ <p class="note" id="adsNote"></p>
+</div></section>
+
+<style>
+.coct{background:#0C0609}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,24%,290px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:24px}
+.cards figure{margin:0;scroll-snap-align:start}
+.cards img{border-radius:12px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.cards figcaption{font-size:15px;color:var(--mute);margin-top:6px}
+.ctl{display:flex;gap:8px;margin-top:14px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section id="cocteles" class="coct band"><div class="in">
+ <h2>Ocho cócteles, ocho fichas</h2>
+ <p class="lede" style="margin-top:12px">Cada botella tiene su trago y su receta. En diciembre, la Juiciosa se vuelve la Cariñosa: menta, marrasquino y bastón de caramelo.</p>
+ <div class="cards" id="cards" tabindex="0" aria-label="Fichas de recetas"></div>
+ <div class="ctl"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div>
+ <p class="note">Cada ficha lleva la foto de su anuncio de noche: el trago que se ve es el que se prepara.</p>
+</div></section>
+
+<style>
+.reg .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px)}
+.reg ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.reg li{background:var(--card);border-radius:12px;padding:12px 16px;border-left:4px solid var(--green)}
+@media(max-width:800px){.reg .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="reglas" class="reg band"><div class="in">
+ <div><h2>Las reglas que seguimos</h2><p class="lede" style="margin-top:12px">Un licor se lanza dentro de la ley, o no se lanza. Todo lo publicado está en español y lleva sus avisos.</p></div>
+ <ul>
+  <li>«Prohibida la venta a menores de edad» en cada anuncio y etiqueta (Ley 124 de 1994; Decreto 120 de 2010).</li>
+  <li>Franja de advertencia de al menos 1/10 de la etiqueta, grados de alcohol y «para consumo en Colombia».</li>
+  <li>El alcohol nunca cura una pena, no da energía, éxito ni conquista. Ninguna mujer es el premio.</li>
+  <li>Todos se ven mayores de 25. Nada de ambientes de estudiantes ni dibujos para niños.</li>
+  <li>Ninguna marca real en las imágenes: «bebida energizante», «chile en polvo», nunca un logo ajeno.</li>
+  <li>Etiqueta IA y «Marca ficticia · demostración CCC Studios» en cada pieza. Jennifer es una actriz IA declarada: sirve, no dice que probó nada.</li>
+ </ul>
+</div></section>
+
+<style>
+.cta{background:var(--green);color:#fff;text-align:left}
+.cta .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{font-size:clamp(40px,6vw,72px)}
+.cta a.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#fff;color:var(--green);font-weight:600;font-size:18px;text-decoration:none}
+.cta .mail{margin-top:12px;font-size:16px}
+@media(max-width:760px){.cta .in{grid-template-columns:minmax(0,1fr)}}
+.legal{background:#F4EAE3;color:#2D1015;text-align:center;font-weight:600;font-size:clamp(15px,1.8vw,20px);letter-spacing:.04em;padding:22px max(5vw,16px)}
+.legal small{display:block;font-weight:400;letter-spacing:0;font-size:14px;margin-top:6px}
+</style>
+<section id="hablemos" class="cta band"><div class="in">
+ <div><h2>¿Lanzas una marca? Hablemos.</h2><p style="margin-top:14px;font-size:19px">Marca, etiquetas, botella 3D, campaña, música y sitio: lo que ves aquí lo hacemos para la tuya.</p></div>
+ <div><a class="btn" id="mail" href="#">Escribirnos</a><p class="mail">bonjour@ccc-studios.com</p></div>
+</div></section>
+<footer class="legal">PROHIBIDA LA VENTA A MENORES DE EDAD. EL EXCESO DE ALCOHOL ES PERJUDICIAL PARA LA SALUD.<small>Caña Colorao es una marca ficticia creada por CCC Studios como proyecto de demostración. No se vende.</small></footer>
+
+<script>
+{
+const B=[
+ ["Alborotao","#D9123F","34 %","Tradicional, sin sabores añadidos","La Juiciosa","samba de carnaval","El sabor de siempre, pero desatao."],
+ ["Rozao","#FF2EA2","24 %","Hibisco y rosa","La Chimbita","reggaetón pop","Puro pétalo, cero pena."],
+ ["Sangrao","#FF3500","24 %","Toronja y sanguina en barril","La Bandida","kizomba","Pa' las que no se dejan."],
+ ["Endulzao","#FF0C46","24 %","Chicle y cereza","La Gomela","hyperpop","Dulce, pero con malicia."],
+ ["Livianito","#0B5A3A","20 %","Ligero, sin azúcar añadida","La Cucha","R&B","Pa' lo que sea, pa' las que sea."],
+ ["Tuzao","#FCFC03","24 %","Maracuyá y piña","La Soliá","vallenato","Ni despechada ni desparchada."],
+ ["Biche","#D5FF03","24 %","Manzana verde y mango biche","La Grilla","merengue","Verse difícil pero saber rico."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelector('#bot tbody').innerHTML=B.map(b=>`<tr><td class="n" data-l="Botella"><span><span class="chip" style="background:${b[1]}${b[0]==='Livianito'?';box-shadow:0 0 0 3px #fff':''}"></span>Caña ${esc(b[0])}</span></td><td data-l="Grados" class="nw">${esc(b[2])}</td><td data-l="Sabor"><span>${esc(b[3])}${b[6]?`<br><span class="s">${esc(b[6])}</span>`:''}</span></td><td data-l="Cóctel" class="nw">${esc(b[4])}</td><td data-l="Música">${esc(b[5])}</td></tr>`).join('');
+
+const S={noche:{i:[["n-juiciosa","Se ve fácil pero pasa quemando. Pídete una Juiciosa."],["n-carinosa","Alborotada desde la Alborada. Pídete una Cariñosa."],["n-chimbita","Cuidao que te enamoras. Pídete una Chimbita."],["n-bandida","No cualquiera puede conmigo. Pídete una Bandida."],["n-gomela","Bien princesa, como se debe. Pídete una Gomela."],["n-cucha","Tragao con tanta kola y piquete. Pídete una Cucha."],["n-solia","Ya no tiene excusa. Pídete una Soliá."],["n-grilla","Esta gata hace y deshace. Pídete una Grilla."]],n:"Anuncios de noche: cada botella junto a su cóctel, con el lema del trago y «Pídete una…». Para piezas muy cortas y formatos pequeños hay una segunda versión, solo con «Pídete una…». Las tres primeras llevan la etiqueta v1; las cinco nuevas, la final."},
+ dia:{i:[["l-alborotao","Alborotao de día, diciembre en el barrio"],["l-rozao","Rozao de día"],["l-sangrao","Sangrao de día"],["l-endulzao","Endulzao de día"],["l-livianito","Livianito de día, Valle de Aburrá"],["l-tuzao","Tuzao de día, en la playa"],["l-biche","Biche de día, palmas de cera"]],n:"Anuncios de día: la gama completa, cada botella con su eslogan y su paisaje. Etiqueta v2."},
+ calle:{i:[["e-abribus","Paradero en Medellín, de noche: la Juiciosa en formato alto"],["s-carinosa","Paradero en Medellín: La Cariñosa"],["s-chimbita","Paradero en Medellín: La Chimbita"],["s-bandida","Paradero en Medellín: La Bandida"],["s-gomela","Paradero en Medellín: La Gomela"],["s-cucha","Paradero en Medellín: La Cucha"],["s-solia","Paradero en Medellín: La Soliá"],["s-grilla","Paradero en Medellín: La Grilla"],["s-jenn-grilla","Paradero en Medellín: Jennifer · La Grilla"],["s-livianito-jour","Paradero en Medellín: Livianito, de día"],["e-coffret","Estuche Trío de la casa: Sangrao, Rozao y Endulzao en 3D"],["e-collerette-alborotao","Collarín del Alborotao: frente y receta de la Juiciosa"],["e-collerette-biche","Collarín del Biche: frente y receta de la Grilla"]],n:"La marca en la calle y en la mano. Diez paraderos a partir de una sola foto IA (2 créditos): cada afiche puesto en perspectiva por nosotros, con el reflejo en el piso mojado; el estuche es un render 3D de las botellas reales del proyecto; cada collarín vende su propio cóctel."},
+ jenn:{i:[["j-chimbita","Jennifer sirve una Chimbita"],["j-bandida","Jennifer sirve una Bandida"],["j-gomela","Jennifer sirve una Gomela"],["j-juiciosa","Jennifer sirve una Juiciosa"],["j-cucha","Jennifer sirve una Cucha"],["j-solia","Jennifer sirve una Soliá"],["j-grilla","Jennifer sirve una Grilla"]],n:"Jennifer Shems-Mylie es una actriz IA declarada de CCC Studios. La misma foto, siete botellas: cada una se coloca en su mano con la silueta exacta, el neón cambia a los colores de la botella y el chorro toma el color del licor. Ella sirve; nunca dice que probó."}};
+const ads=document.getElementById('ads'),note=document.getElementById('adsNote'),tabs=[...document.querySelectorAll('.tabs button')];
+const show=k=>{ads.innerHTML=S[k].i.map(([f,a])=>`<figure>${k==='jenn'||(k==='calle'&&!/^(e-abribus|s-)/.test(f))?'':'<span class="ia">Imagen IA</span>'}<img src="m/${f}.webp" alt="${esc(a)}" width="960" height="1200" loading="lazy"></figure>`).join('');note.textContent=S[k].n;tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.s===k))};
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.s)));show('noche');
+
+const R=[["juiciosa","La Juiciosa · Alborotao"],["carinosa","La Cariñosa · Alborotao, diciembre"],["chimbita","La Chimbita · Rozao"],["bandida","La Bandida · Sangrao"],["gomela","La Gomela · Endulzao"],["cucha","La Cucha · Livianito"],["solia","La Soliá · Tuzao"],["grilla","La Grilla · Biche"]];
+const cards=document.getElementById('cards');
+cards.innerHTML=R.map(([f,a])=>`<figure><img src="m/r-${f}.webp" alt="Ficha de receta ${esc(a)}" width="960" height="1200" loading="lazy"><figcaption>${esc(a)}</figcaption></figure>`).join('');
+const step=d=>cards.scrollBy({left:d*cards.firstElementChild.getBoundingClientRect().width+d*16,behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+cards.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const v=document.getElementById('film'),fb=document.getElementById('filmBtn');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){v.play().catch(()=>{})}
+fb.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0}v.play().catch(()=>{});fb.textContent=v.muted?'Ver con sonido':'Silenciar'});
+
+const subj='Quiero lanzar una marca',body='Hola CCC Studios,\n\nVi el caso de Caña Colorao. Quiero lanzar una marca y me gustaría hablar.\n\nMarca o producto:\nCiudad:\nCuándo quiero lanzar:\n\nGracias.';
+document.getElementById('mail').href='mailto:bonjour@ccc-studios.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+}
+</script>
+</body>
+</html>

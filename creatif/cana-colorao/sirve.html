@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caña Colorao · Sírvete una</title>
+<meta name="claude:search" content="Demostración 3D interactiva de la botella de Caña Colorao, marca ficticia de aguardiente de CCC Studios: se gira, se destapa y se sirve en un vaso, con el líquido que se mueve dentro. Siete sabores.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="cana-polices">
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(f/comfortaa-700.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(f/jost-var.woff2) format('woff2')}
+@font-face{font-family:'Sansita';font-style:italic;font-weight:900;font-display:swap;src:url(f/sansita-900-italic.woff2) format('woff2')}
+</style>
+<style>
+/* Caña Rosa (marque FICTIVE, démo CCC Studios) : la bouteille Rosa en 3D, qu'on tourne, penche, ouvre et verse. */
+:root{
+  --bg:#eaf4e3;
+  --ink:#24402a;
+  --muted:#6f8a72;
+  --pink:#ff168c;
+  --chip:#ffffff;
+  --shadow:rgba(36,64,42,.16);
+  --font:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#eaf4e3}
+html,body{height:100%;background:var(--bg);color:var(--ink)}
+body{margin:0;overflow:hidden;font-family:var(--font);-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#c:focus-visible{outline:3px solid var(--pink);outline-offset:-6px}
+#c.grab{cursor:grabbing}
+.tete{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.tete b{display:block;font:600 13px/1 var(--font);letter-spacing:.32em;text-transform:uppercase}
+.tete span{display:block;margin-top:6px;font:400 12px/1.3 var(--font);letter-spacing:.06em;color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  pointer-events:none}
+.hint{font-size:12px;letter-spacing:.06em;color:var(--muted);transition:opacity .8s ease;text-align:center}
+.hint.off{opacity:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btns button{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;
+  background:var(--chip);color:var(--ink);font:500 14px/1 var(--font);letter-spacing:.03em;padding:12px 18px;
+  box-shadow:0 6px 22px var(--shadow),0 0 0 1px rgba(36,64,42,.07);cursor:pointer;
+  transition:transform .22s cubic-bezier(.2,1.5,.45,1),box-shadow .2s,background .2s;touch-action:none}
+.btns button:hover{transform:translateY(-2px)}
+.btns button:active,.btns button.on{transform:scale(.95)}
+.btns button:focus-visible,a:focus-visible,button:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#verser{background:var(--pink);color:#fff;box-shadow:0 6px 22px rgba(255,22,140,.32)}
+#verser.on{background:#d80b74}
+#verser[disabled]{opacity:.45}
+.dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9fcd,var(--pink))}
+.sabores{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}
+.sabores button{border:0;border-radius:99px;padding:8px 12px;font:500 13px/1 var(--font);background:var(--chip);color:var(--ink);cursor:pointer;box-shadow:0 3px 12px var(--shadow);display:flex;gap:6px;align-items:center}
+.sabores button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sabores button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ley{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(64px + env(safe-area-inset-top,0px));font-size:12px;color:var(--muted);max-width:220px;pointer-events:none}
+@media (max-width:640px){.sabores{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:none;justify-content:center}.sabores button{padding:7px 10px;font-size:12px}}
+#c:focus-visible{outline:3px solid var(--pink);outline-offset:-6px}  /* clavier : contour visible (testeur, 13 déc.) */
+.err{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted);padding:24px;text-align:center}
+</style>
+
+<canvas id="c" tabindex="0" aria-label="Botella de Caña Colorao en 3D: arrastra a los lados para girarla, arriba o abajo para inclinarla"></canvas>
+<div class="tete"><a href="index.html" style="pointer-events:auto;color:inherit;text-decoration:none"><b>← Caña Colorao</b></a><span>Sírvete una · marca ficticia, demo 3D de CCC Studios</span></div><div class="sabores" role="group" aria-label="Sabor"><button type="button" data-i="0" style="--c:#FF0C46">Endulzao</button><button type="button" data-i="1" style="--c:#FF3500">Sangrao</button><button type="button" data-i="2" style="--c:#FF2EA2">Rozao</button><button type="button" data-i="3" style="--c:#FF6F9A">Alborotao</button><button type="button" data-i="4" style="--c:#21E08F">Livianito</button><button type="button" data-i="5" style="--c:#FCDC03">Tuzao</button><button type="button" data-i="6" style="--c:#D5FF03">Biche</button></div><div class="ley">El exceso de alcohol es perjudicial para la salud. Prohibida la venta a menores de edad.</div>
+<div class="dock">
+  <div class="hint" id="hint">arrastra para girar · arriba / abajo para inclinar · toca la tapa para abrir</div>
+  <div class="btns">
+    <button id="ouvrir" type="button"><span class="dot"></span><span id="ouvrirTxt">Abrir</span></button>
+    <button id="verser" type="button">Servir · mantén presionado</button>
+    <button id="remplir" type="button">Rellenar</button>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"./lib/three-0.160.module.js","three/addons/":"./lib/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+let seed = 7; const alea = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- renderer / scène ----------
+const canvas = document.getElementById('c');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { document.body.insertAdjacentHTML('beforeend', '<div class="err">La 3D no está disponible en este navegador. Activa la aceleración gráfica o mira el sitio.</div>'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setClearColor(0xeaf4e3, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.localClippingEnabled = true;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 100);
+
+// studio virtuel pour les reflets : sphère foncée, boîtes à lumière, drapeaux noirs (dessinent le verre sur fond clair)
+function studio() {
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: 0x4f5a50, side: THREE.BackSide })));
+  const panel = (w, h, col, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, y * 0.3, 0); s.add(m);
+  };
+  panel(4, 16, new THREE.Color(7, 7, 7), -10, 2, 6);
+  panel(3, 16, new THREE.Color(5, 4.2, 4.6), 10, 2, 4);
+  panel(16, 5, new THREE.Color(3, 3, 3), 0, 14, 1);
+  panel(3, 18, 0x080a08, -7, 1, -11);
+  panel(3, 18, 0x080a08, 7, 1, -11);
+  panel(2.2, 18, 0x141614, -12, 1, -1);
+  panel(2.2, 18, 0x141614, 12, 1, -2);
+  panel(2, 18, 0x1c201c, 0, 1, 13);
+  panel(30, 30, 0x9fb79f, 0, -12, 0);
+  return s;
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(studio(), 0.015).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-3, 6, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7ab8, 0.9); rim.position.set(3, 3, -4); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfe3c8, 0.55));
+
+// ---------- profil de la bouteille (relevé sur le croquis de Dan, même profil que le rendu Blender) ----------
+const S = 5;                                           // 1 unité = 20 cm
+const PROF = [[0.0, 0.0], [0.0017, -1e-05], [0.00427, -3e-05], [0.00696, -7e-05], [0.00986, -0.00012], [0.01297, -0.00016], [0.01625, -0.00021], [0.01962, -0.00025], [0.02301, -0.00028], [0.02633, -0.0003], [0.02951, -0.00029], [0.03247, -0.00026], [0.03514, -0.00021], [0.03747, -0.00012], [0.03943, 0.0], [0.04104, 0.00014], [0.04234, 0.00027], [0.04336, 0.00041], [0.04416, 0.00056], [0.04476, 0.00072], [0.0452, 0.00091], [0.04551, 0.00113], [0.04572, 0.00138], [0.04587, 0.00167], [0.04598, 0.00201], [0.04608, 0.00241], [0.0462, 0.00287], [0.04635, 0.0034], [0.04654, 0.004], [0.04674, 0.00467], [0.04694, 0.00539], [0.04713, 0.00616], [0.04729, 0.00698], [0.04742, 0.00785], [0.04753, 0.00878], [0.04762, 0.00975], [0.04769, 0.01078], [0.04775, 0.01185], [0.04781, 0.01298], [0.04785, 0.01416], [0.0479, 0.01539], [0.04795, 0.01667], [0.04801, 0.018], [0.04806, 0.0194], [0.04812, 0.02089], [0.04818, 0.02245], [0.04823, 0.02407], [0.04828, 0.02575], [0.04832, 0.02748], [0.04835, 0.02925], [0.04837, 0.03105], [0.04837, 0.03287], [0.04837, 0.03471], [0.04835, 0.03654], [0.04831, 0.03838], [0.04825, 0.0402], [0.04818, 0.042], [0.04809, 0.04379], [0.04799, 0.0456], [0.04787, 0.04742], [0.04774, 0.04925], [0.0476, 0.0511], [0.04745, 0.05295], [0.04727, 0.05481], [0.04708, 0.05668], [0.04687, 0.05856], [0.04663, 0.06044], [0.04638, 0.06233], [0.0461, 0.06422], [0.04579, 0.06611], [0.04545, 0.068], [0.04509, 0.06989], [0.04469, 0.07179], [0.04427, 0.07368], [0.04382, 0.07558], [0.04335, 0.07749], [0.04285, 0.0794], [0.04234, 0.08131], [0.04181, 0.08324], [0.04127, 0.08517], [0.04073, 0.08711], [0.04017, 0.08906], [0.03961, 0.09103], [0.03905, 0.09301], [0.03848, 0.095], [0.0379, 0.09701], [0.0373, 0.09902], [0.03668, 0.10105], [0.03605, 0.10308], [0.0354, 0.10513], [0.03475, 0.10718], [0.0341, 0.10925], [0.03346, 0.11133], [0.03283, 0.11341], [0.03222, 0.11551], [0.03163, 0.11762], [0.03107, 0.11973], [0.03054, 0.12186], [0.03005, 0.124], [0.02959, 0.12614], [0.02915, 0.12829], [0.02874, 0.13044], [0.02835, 0.13259], [0.02798, 0.13476], [0.02764, 0.13694], [0.02731, 0.13913], [0.027, 0.14133], [0.02671, 0.14355], [0.02644, 0.14579], [0.02619, 0.14806], [0.02595, 0.15034], [0.02573, 0.15266], [0.02553, 0.155], [0.02535, 0.15738], [0.02519, 0.15982], [0.02506, 0.16229], [0.02494, 0.1648], [0.02484, 0.16733], [0.02476, 0.16988], [0.02469, 0.17244], [0.02464, 0.175], [0.0246, 0.17756], [0.02457, 0.1801], [0.02455, 0.18263], [0.02453, 0.18512], [0.02451, 0.18758], [0.0245, 0.19], [0.0245, 0.1924], [0.02449, 0.1948], [0.02449, 0.1972], [0.0245, 0.19959], [0.02451, 0.20198], [0.02453, 0.20434], [0.02457, 0.20669], [0.02461, 0.209], [0.02467, 0.21128], [0.02475, 0.21353], [0.02484, 0.21573], [0.02495, 0.21787], [0.02508, 0.21997], [0.02523, 0.222], [0.0254, 0.22397], [0.0256, 0.22588], [0.02581, 0.22774], [0.02604, 0.22956], [0.02628, 0.23133], [0.02654, 0.23306], [0.02682, 0.23475], [0.02711, 0.23641], [0.0274, 0.23805], [0.02771, 0.23967], [0.02803, 0.24127], [0.02835, 0.24285], [0.02868, 0.24443], [0.02903, 0.246], [0.02939, 0.24756], [0.02977, 0.2491], [0.03017, 0.25062], [0.03058, 0.25212], [0.03101, 0.2536], [0.03145, 0.25506], [0.03188, 0.2565], [0.03232, 0.25792], [0.03273, 0.25932], [0.03313, 0.26069], [0.03351, 0.26205], [0.03386, 0.26339], [0.03417, 0.2647], [0.03445, 0.266], [0.0347, 0.26727], [0.03493, 0.2685], [0.03513, 0.26969], [0.03531, 0.27086], [0.03546, 0.27201], [0.0356, 0.27314], [0.03572, 0.27425], [0.03582, 0.27535], [0.03589, 0.27645], [0.03595, 0.27755], [0.03598, 0.27864], [0.036, 0.27975], [0.036, 0.28087], [0.03598, 0.282], [0.03594, 0.28314], [0.03588, 0.28429], [0.03581, 0.28543], [0.03572, 0.28657], [0.03562, 0.28771], [0.03549, 0.28886], [0.03534, 0.29], [0.03516, 0.29114], [0.03495, 0.29229], [0.03472, 0.29343], [0.03445, 0.29457], [0.03415, 0.29571], [0.03381, 0.29686], [0.03343, 0.298], [0.03301, 0.29915], [0.03254, 0.3003], [0.03202, 0.30146], [0.03147, 0.30263], [0.03088, 0.3038], [0.03027, 0.30496], [0.02963, 0.30612], [0.02898, 0.30728], [0.02831, 0.30843], [0.02764, 0.30957], [0.02697, 0.3107], [0.02631, 0.31182], [0.02565, 0.31292], [0.025, 0.314], [0.02434, 0.31506], [0.02368, 0.31609], [0.023, 0.3171], [0.02232, 0.31809], [0.02162, 0.31907], [0.02093, 0.32003], [0.02025, 0.321], [0.01957, 0.32197], [0.01891, 0.32293], [0.01828, 0.32391], [0.01767, 0.3249], [0.0171, 0.32591], [0.01656, 0.32694], [0.01606, 0.328], [0.01559, 0.32907], [0.01516, 0.33013], [0.01476, 0.33119], [0.01438, 0.33225], [0.01403, 0.33332], [0.01371, 0.3344], [0.01341, 0.3355], [0.01313, 0.33662], [0.01287, 0.33776], [0.01262, 0.33893], [0.0124, 0.34014], [0.01219, 0.34138], [0.012, 0.34267], [0.01183, 0.344], [0.01168, 0.34542], [0.01156, 0.34695], [0.01146, 0.34857], [0.01138, 0.35026], [0.01132, 0.35199], [0.01128, 0.35374], [0.01125, 0.3555], [0.01124, 0.35724], [0.01123, 0.35893], [0.01122, 0.36056], [0.01122, 0.3621], [0.01122, 0.36354], [0.01121, 0.36485], [0.0112, 0.366], [0.01119, 0.36702], [0.01117, 0.36795], [0.01117, 0.36878], [0.01116, 0.36954], [0.01116, 0.37022], [0.01116, 0.37083], [0.01116, 0.37138], [0.01117, 0.37187], [0.01118, 0.37231], [0.01118, 0.37271], [0.01119, 0.37307], [0.01119, 0.3734], [0.0112, 0.37371], [0.0112, 0.374]];                                 // (rayon, hauteur) en mètres, lissé
+const V2 = (x, y) => new THREE.Vector2(x, y);
+const rOut = z => {                                    // rayon extérieur à la hauteur z (m)
+  for (let i = 1; i < PROF.length; i++) { const a = PROF[i - 1], b = PROF[i];
+    if (b[1] >= z && b[1] > a[1]) return lerp(a[0], b[0], clamp((z - a[1]) / (b[1] - a[1]), 0, 1)); }
+  return PROF[PROF.length - 1][0];
+};
+const Z_TOP = 0.374, Z_COL = 0.368;
+// verre : profil extérieur qui monte + intérieur qui redescend (paroi 2,2 mm, fond épais)
+const outer = PROF.map(p => V2(p[0] * S, p[1] * S));
+const inner = PROF.filter(p => p[1] < Z_COL).map(p => V2(Math.max(0, p[0] - 0.0022) * S, (p[1] + 0.004) * S)).reverse();
+const glassGeo = new THREE.LatheGeometry([...outer, V2(0.0090 * S, Z_TOP * S), ...inner], 128);
+// volume intérieur du liquide (fermé en haut et en bas)
+const LIQ = PROF.filter(p => p[1] <= 0.372).map(p => [Math.max(0, p[0] - 0.0026), p[1] + 0.0045]);
+LIQ.push([0, LIQ[LIQ.length - 1][1]]);
+const liqGeo = new THREE.LatheGeometry(LIQ.map(p => V2(p[0] * S, p[1] * S)), 96);
+const rLiq = z => { for (let i = 1; i < LIQ.length; i++) { const a = LIQ[i - 1], b = LIQ[i];
+  if (b[1] >= z && b[1] > a[1]) return lerp(a[0], b[0], clamp((z - a[1]) / (b[1] - a[1]), 0, 1)); } return 0; };
+
+// points répartis dans le volume intérieur : le niveau du liquide = le quantile de leur hauteur (reste plat quand on penche)
+const NPT = 4000, PTS = new Float32Array(NPT * 3), HT = new Float32Array(NPT);
+{ const z0 = LIQ[1][1], z1 = LIQ[LIQ.length - 1][1], rmax = Math.max(...LIQ.map(p => p[0]));
+  let n = 0; while (n < NPT) { const x = (alea() * 2 - 1) * rmax, y = (alea() * 2 - 1) * rmax, z = lerp(z0, z1, alea());
+    if (x * x + y * y <= rLiq(z) ** 2) { PTS[n * 3] = x * S; PTS[n * 3 + 1] = z * S; PTS[n * 3 + 2] = y * S; n++; } } }
+let F0 = 0; for (let i = 0; i < NPT; i++) if (PTS[i * 3 + 1] < 0.300 * S) F0++; F0 /= NPT;   // plein = comme le rendu Blender
+
+// ---------- matériaux ----------
+function fresnel(mat, { edge = 0.6, dark = 0.5, pow = 2.5, hi = 0.7 } = {}) {
+  mat.onBeforeCompile = sh => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+      float fr = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), ${pow.toFixed(2)});
+      float lum = dot(outgoingLight, vec3(0.299, 0.587, 0.114));
+      outgoingLight = mix(outgoingLight, outgoingLight * ${(1 - dark).toFixed(2)}, fr);
+      diffuseColor.a = clamp(diffuseColor.a + fr * ${edge.toFixed(2)} + smoothstep(1.4, 3.2, lum) * ${hi.toFixed(2)}, 0.0, 1.0);
+      #include <opaque_fragment>`);
+  };
+  mat.customProgramCacheKey = () => 'fr' + edge + dark + pow + hi;
+  return mat;
+}
+const glassOpts = { color: 0xffffff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.05, envMapIntensity: 1.7, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false };
+const glassBack = () => fresnel(new THREE.MeshPhysicalMaterial({ ...glassOpts, side: THREE.BackSide, opacity: 0.04 }), { edge: 0.35, dark: 0.45, pow: 2.2, hi: 0.4 });
+const glassFront = () => fresnel(new THREE.MeshPhysicalMaterial({ ...glassOpts, side: THREE.FrontSide }), { edge: 0.62, dark: 0.55, pow: 2.6, hi: 0.75 });
+
+const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1);
+const ROSE_LIQ = new THREE.Color('#ffa8c6');
+const liqFront = fresnel(new THREE.MeshPhysicalMaterial({ color: ROSE_LIQ, emissive: new THREE.Color('#ff5f9e'), emissiveIntensity: 0.22,
+  roughness: 0.08, clearcoat: 0.6, transparent: true, opacity: 0.62, depthWrite: false, envMapIntensity: 0.8, clippingPlanes: [clip] }),
+  { edge: 0.12, dark: 0.3, pow: 2.0, hi: 0.3 });
+const liqSurf = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffc4d8'), transparent: true, opacity: 0.88, side: THREE.BackSide,
+  depthWrite: false, clippingPlanes: [clip] });   // les faces arrière vues par la coupe = la surface du liquide
+
+// ---------- la bouteille ----------
+const pivot = new THREE.Group(); scene.add(pivot);          // point de rotation (penche, verse)
+const bottle = new THREE.Group(); pivot.add(bottle);         // tourne sur elle-même
+const PIV_Y = 1.0; bottle.position.y = -PIV_Y;
+const gB = new THREE.Mesh(glassGeo, glassBack()); gB.renderOrder = 4;
+const gF = new THREE.Mesh(glassGeo, glassFront()); gF.renderOrder = 5;
+const lB = new THREE.Mesh(liqGeo, liqSurf); lB.renderOrder = 1;
+const lF = new THREE.Mesh(liqGeo, liqFront); lF.renderOrder = 2;
+bottle.add(gB, gF, lB, lF);
+
+// étiquette (image de l'étiquette Rosa, la même que dans Blender), enroulée sur le bas du corps
+const etqImg = new Image();
+const etqTex = new THREE.Texture(etqImg); etqImg.onload = () => { etqTex.needsUpdate = true; };
+etqTex.colorSpace = THREE.SRGBColorSpace; etqTex.wrapS = THREE.RepeatWrapping; etqTex.offset.x = 0.5;
+etqTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const etqPts = []; for (let i = 0; i <= 30; i++) { const z = 0.006 + i * (0.096 - 0.006) / 30; etqPts.push(V2((rOut(z) + 0.0005) * S, z * S)); }
+const etq = new THREE.Mesh(new THREE.LatheGeometry(etqPts, 128),
+  new THREE.MeshPhysicalMaterial({ map: etqTex, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.3, side: THREE.DoubleSide, envMapIntensity: 0.6 }));
+bottle.add(etq);
+
+// bouchon rose fluo verni (objet à part : il se dévisse, se soulève, se pose à côté)
+const CAP0 = 0.352;
+const capProf = [[0, 0], [0.0126, 0], [0.0130, 0.004], [0.0124, 0.008], [0.0127, 0.012], [0.0121, 0.017], [0.0124, 0.021],
+  [0.0118, 0.052], [0.0110, 0.056], [0, 0.056]].map(p => V2(p[0] * S, p[1] * S));
+const cap = new THREE.Mesh(new THREE.LatheGeometry(capProf, 64),
+  new THREE.MeshPhysicalMaterial({ color: 0xff168c, emissive: 0xff0a7a, emissiveIntensity: 0.18, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.1 }));
+cap.matrixAutoUpdate = false; scene.add(cap);
+
+// ---------- le verre (rocks) où l'on verse ----------
+const GX = 1.35;
+const vOut = [[0, 0], [0.33, 0], [0.355, 0.012], [0.365, 0.06], [0.385, 0.70], [0.39, 0.72]];
+const vIn = [[0.375, 0.72], [0.37, 0.70], [0.35, 0.13], [0.3, 0.11], [0, 0.105]];
+const verreGeo = new THREE.LatheGeometry([...vOut, ...vIn].map(p => V2(p[0], p[1])), 96);
+const verre = new THREE.Group(); verre.position.x = GX; scene.add(verre);
+const vB = new THREE.Mesh(verreGeo, glassBack()); vB.renderOrder = 4;
+const vF = new THREE.Mesh(verreGeo, glassFront()); vF.renderOrder = 5;
+const vLiqMat = fresnel(new THREE.MeshPhysicalMaterial({ color: ROSE_LIQ, emissive: new THREE.Color('#ff5f9e'), emissiveIntensity: 0.2,
+  roughness: 0.06, clearcoat: 0.8, transparent: true, opacity: 0.7, depthWrite: false, envMapIntensity: 0.8 }), { edge: 0.12, dark: 0.3, pow: 2.0, hi: 0.3 });
+const vLiq = new THREE.Mesh(new THREE.CylinderGeometry(0.348, 0.338, 1, 72), vLiqMat); vLiq.renderOrder = 2; vLiq.visible = false;
+verre.add(vB, vF, vLiq);
+
+// ombres de contact (dégradé radial)
+function ombreTex() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(30,60,35,.55)'); r.addColorStop(.5, 'rgba(30,60,35,.18)'); r.addColorStop(1, 'rgba(30,60,35,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; }
+const OT = ombreTex();
+const ombre = (s) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: OT, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.001; m.renderOrder = 0; scene.add(m); return m; };
+const oBout = ombre(0.85), oVerre = ombre(1.1), oCap = ombre(0.35); oVerre.position.x = GX;
+
+// jet (tube refait à chaque image le long d'une parabole)
+const jetMat = new THREE.MeshPhysicalMaterial({ color: ROSE_LIQ, emissive: new THREE.Color('#ff5f9e'), emissiveIntensity: 0.25, roughness: 0.05,
+  clearcoat: 1, transparent: true, opacity: 0.8, envMapIntensity: 1.0, depthWrite: false });
+const jet = new THREE.Mesh(new THREE.BufferGeometry(), jetMat); jet.renderOrder = 3; jet.visible = false; scene.add(jet);
+// gouttes (fin du jet, éclaboussures)
+const GOUT = 60, gouttes = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), jetMat, GOUT); gouttes.renderOrder = 3; gouttes.count = 0; scene.add(gouttes);
+const D = [];
+
+// ---------- état ----------
+const H = 1 / 120;
+const st = {
+  t: 0, f: F0,                      // part du volume de la bouteille (F0 = plein d'usine)
+  g: 0,                             // remplissage du verre 0..1
+  yaw: -0.35, yawV: 0,              // tourner (avec élan)
+  tw: 0, twV: 0, twT: 0,            // pencher vers / loin de nous (ressort)
+  p: 0, pV: 0, pT: 0,               // verser 0..1 (ressort)
+  px: 0.42,                         // position du pivot pendant le versement (s'ajuste pour viser le verre)
+  cap: 0, capT: 0,                  // bouchon 0 = vissé, 1 = posé à côté
+  sl: new THREE.Vector2(), slV: new THREE.Vector2(),   // ballottement de la surface
+  lastAcc: new THREE.Vector3(), lastPos: new THREE.Vector3(0, PIV_Y, 0), lastVel: new THREE.Vector3(),
+  rate: 0, head: 0, tail: 0, tl: 0.3, level: 0,
+};
+
+// ---------- bouchon : pose ----------
+const M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), QA = new THREE.Quaternion(), QB = new THREE.Quaternion(),
+  PA = new THREE.Vector3(), PB = new THREE.Vector3(), SA = new THREE.Vector3(1, 1, 1), SB = new THREE.Vector3();
+const REPOS = new THREE.Vector3(-0.42, 0, 0.30);
+function poseCap() {
+  const p = st.cap, u = clamp(p / 0.55, 0, 1);
+  const spin = -smooth(u) * Math.PI * 3, lift = smooth(u) * 0.05;
+  M1.makeRotationY(spin).setPosition(0, CAP0 * S + lift, 0);
+  M2.multiplyMatrices(bottle.matrixWorld, M1);
+  if (p <= 0.55) { cap.matrix.copy(M2); }
+  else {
+    const q = smooth((p - 0.55) / 0.45);
+    M2.decompose(PA, QA, SB);
+    QB.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.6);
+    PB.copy(PA).lerp(REPOS, q); PB.y += Math.sin(q * Math.PI) * 0.45;
+    QA.slerp(QB, q);
+    cap.matrix.compose(PB, QA, SA);
+  }
+  cap.matrixWorldNeedsUpdate = true;
+  oCap.position.set(lerp(-9, REPOS.x, 1), 0.002, REPOS.z);
+  oCap.material.opacity = clamp((p - 0.85) / 0.15, 0, 1);
+}
+
+// ---------- physique ----------
+const UP = new THREE.Vector3(), MC = new THREE.Vector3(), AX = new THREE.Vector3(), TMP = new THREE.Vector3();
+const POUR_Y = 1.62;
+function niveau() {
+  // le liquide reste à plat (dans le repère du monde) : niveau = quantile f des hauteurs des points intérieurs
+  UP.set(st.sl.x, 1, st.sl.y).normalize();
+  const e = bottle.matrixWorld.elements;
+  for (let i = 0; i < NPT; i++) { const x = PTS[i * 3], y = PTS[i * 3 + 1], z = PTS[i * 3 + 2];
+    HT[i] = UP.x * (e[0] * x + e[4] * y + e[8] * z + e[12]) + UP.y * (e[1] * x + e[5] * y + e[9] * z + e[13]) + UP.z * (e[2] * x + e[6] * y + e[10] * z + e[14]); }
+  HT.sort();
+  const k = st.f * (NPT - 1), i = Math.floor(k);
+  st.level = st.f <= 0 ? -99 : (i >= NPT - 1 ? HT[NPT - 1] + 0.01 : lerp(HT[i], HT[i + 1], k - i));
+  clip.normal.copy(UP).negate(); clip.constant = st.level;
+}
+function poser() {
+  const th = st.p * (Math.PI * (0.56 + 0.30 * (1 - st.f / F0)));       // plus elle se vide, plus on penche
+  const q = smooth(st.p);
+  pivot.position.set(lerp(0, st.px, q), lerp(PIV_Y, POUR_Y, q), 0);
+  pivot.rotation.set(st.tw, 0, -th, 'XYZ');
+  bottle.rotation.y = st.yaw;
+  scene.updateMatrixWorld(true);
+}
+function step(dt) {
+  st.t += dt;
+  // tourner : élan qui ralentit
+  st.yaw += st.yawV * dt; st.yawV *= Math.exp(-1.1 * dt);
+  // pencher (glisser haut/bas) : ressort vers la cible, retour au repos quand on lâche
+  st.twV += (-(st.tw - st.twT) * 70 - st.twV * 10) * dt; st.tw += st.twV * dt;
+  // verser : ressort un peu lent (une bouteille pleine est lourde), légèrement sous-amorti
+  const kP = 16, cP = 6.2; st.pV += (-(st.p - st.pT) * kP - st.pV * cP) * dt; st.p += st.pV * dt; st.p = clamp(st.p, -0.05, 1.08);
+  // bouchon
+  st.cap = st.capT > st.cap ? Math.min(st.capT, st.cap + dt * 0.95) : Math.max(st.capT, st.cap - dt * 1.1);
+  poser();
+  // ballottement : forcé par l'accélération du goulot
+  bottle.localToWorld(MC.set(0, 1.7, 0));
+  const vel = TMP.copy(MC).sub(st.lastPos).divideScalar(dt); st.lastPos.copy(MC);
+  const acc = vel.clone().sub(st.lastVel).divideScalar(dt); st.lastVel.copy(vel);
+  st.slV.x += (-st.sl.x * 60 - st.slV.x * 2.2 - clamp(acc.x, -60, 60) * 0.006) * dt;
+  st.slV.y += (-st.sl.y * 60 - st.slV.y * 2.2 - clamp(acc.z, -60, 60) * 0.006) * dt;
+  st.sl.addScaledVector(st.slV, dt); st.sl.clampLength(0, 0.22);
+  niveau();
+  // le goulot : centre, axe, point le plus bas du bord
+  bottle.localToWorld(MC.set(0, Z_TOP * S, 0));
+  AX.set(0, 1, 0).transformDirection(bottle.matrixWorld);
+  const rm = (0.0112 - 0.0022) * S, cu = UP.dot(AX);
+  const bord = UP.dot(MC) - rm * Math.sqrt(Math.max(0, 1 - cu * cu));
+  const ouvert = st.cap > 0.6;
+  let r = 0;
+  if (ouvert && st.f > 0 && st.level > bord) { const h = st.level - bord; r = 0.20 * Math.sqrt(h) * (0.78 + 0.22 * Math.sin(st.t * 15) * Math.sin(st.t * 6.3)); }
+  r = Math.min(r, st.f / dt);
+  st.rate = lerp(st.rate, r, 1 - Math.exp(-dt * 18));
+  st.f = Math.max(0, st.f - st.rate * dt);
+  // jet : parabole qui part du goulot
+  const v0 = 0.45 + 1.6 * Math.sqrt(Math.max(0, st.level - bord));
+  const G = 26, vx = AX.x * v0, vy = AX.y * v0, vz = AX.z * v0;
+  const dans = x => Math.abs(x - GX) < 0.36;
+  const yFin = (x) => dans(x) ? 0.11 + st.g * 0.56 : 0.0;
+  // temps d'arrivée (au verre ou au sol)
+  let tl = 0; for (let k = 1; k <= 80; k++) { const t = k * 0.006, x = MC.x + vx * t, y = MC.y + vy * t - 0.5 * G * t * t; if (y <= yFin(x)) { tl = t; break; } tl = t; }
+  st.tl = tl;
+  const coule = st.rate > 0.004;
+  if (coule) { st.head = Math.min(tl, st.head + dt); st.tail = 0; }
+  else if (st.head > 0) { st.tail += dt * 1.4; if (st.tail >= st.head) st.head = st.tail = 0; }
+  // viser : on déplace le pivot pour que le jet tombe au centre du verre
+  if (st.pT > 0.5 && st.p > 0.6) { const xL = MC.x + vx * tl; st.px += clamp((GX - xL) * 2.2 * dt, -0.02, 0.02); st.px = clamp(st.px, 0.1, 0.9); }
+  // le verre se remplit quand le jet y arrive
+  if (coule && st.head >= tl - 1e-3) { const xL = MC.x + vx * tl;
+    if (dans(xL)) st.g = Math.min(1, st.g + st.rate * dt * 1.15);
+    if (alea() < st.rate * 6) eclabousse(xL, yFin(xL), MC.z + vz * tl); }
+  // gouttes
+  for (const d of D) { if (!d.v) continue; d.v.y -= G * dt; d.p.addScaledVector(d.v, dt); d.life += dt;
+    if (d.p.y < yFin(d.p.x) && d.v.y < 0) d.v = null; }
+  for (let i = D.length - 1; i >= 0; i--) if (!D[i].v) D.splice(i, 1);
+  st.jet = { x: MC.x, y: MC.y, z: MC.z, vx, vy, vz, G, r: st.rate };
+}
+function eclabousse(x, y, z) {
+  if (D.length >= GOUT) return;
+  const a = alea() * Math.PI * 2, s = 0.4 + alea() * 0.7;
+  D.push({ p: new THREE.Vector3(x, y + 0.01, z), v: new THREE.Vector3(Math.cos(a) * s * 0.5, 1.2 + alea() * 1.1, Math.sin(a) * s * 0.5), s: 0.008 + alea() * 0.012, life: 0 });
+}
+
+// ---------- dessin ----------
+const PO = new THREE.Vector3(), M4 = new THREE.Matrix4(), QI = new THREE.Quaternion(), SC = new THREE.Vector3();
+function dessinerJet() {
+  const j = st.jet; if (!j || st.head <= 0.001) { jet.visible = false; return; }
+  const n = 24, pts = [];
+  for (let k = 0; k <= n; k++) { const t = lerp(st.tail, st.head, k / n); pts.push(new THREE.Vector3(j.x + j.vx * t, j.y + j.vy * t - 0.5 * j.G * t * t, j.z + j.vz * t)); }
+  const rad = clamp(0.012 + 0.045 * Math.sqrt(j.r / 0.2), 0.012, 0.05) * (0.92 + 0.08 * Math.sin(st.t * 40));
+  jet.geometry.dispose(); jet.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, rad, 10, false); jet.visible = true;
+}
+function dessiner() {
+  poseCap();
+  lB.visible = lF.visible = st.f > 0.002;
+  vLiq.visible = st.g > 0.004;
+  const hg = st.g * 0.56; vLiq.scale.set(1, Math.max(0.001, hg), 1); vLiq.position.y = 0.11 + hg / 2;
+  dessinerJet();
+  let n = 0; for (const d of D) { SC.setScalar(d.s); M4.compose(d.p, QI, SC); gouttes.setMatrixAt(n++, M4); }
+  gouttes.count = n; gouttes.instanceMatrix.needsUpdate = true;
+  // ombre de la bouteille : sous le fond, s'allonge et pâlit quand elle se lève pour verser
+  bottle.localToWorld(PO.set(0, 0.6, 0));
+  oBout.position.set(PO.x, 0.001, PO.z); const lev = clamp(st.p, 0, 1);
+  oBout.scale.setScalar(1 + lev * 0.6); oBout.material.opacity = 1 - lev * 0.6;
+  btnOuvrirTxt.textContent = st.capT > 0.5 ? 'Cerrar' : 'Abrir';
+  btnVerser.classList.toggle('on', st.pT > 0.5);
+  placerCamera();
+  renderer.render(scene, camera);
+}
+
+// ---------- caméra : cadre bouteille + verre, sur ordinateur comme sur téléphone ----------
+function placerCamera() {
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+  const asp = w / h; camera.aspect = asp;
+  const q = smooth(st.p);                               // la caméra recule pendant qu'on verse (bouteille entière à l'écran)
+  const halfH = Math.max(1.42, 1.32 / asp) * (1 + 0.5 * q), D = halfH / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const cx = 0.5 + 0.06 * q, cy = 1.05 - (asp < 0.8 ? 0.15 : 0) + 0.55 * q;
+  camera.position.set(cx + st.yawCam, cy + D * 0.16, D); camera.lookAt(cx, cy, 0); camera.updateProjectionMatrix();
+}
+st.yawCam = 0;
+
+// ---------- gestes ----------
+const hint = document.getElementById('hint');
+const btnOuvrir = document.getElementById('ouvrir'), btnOuvrirTxt = document.getElementById('ouvrirTxt');
+const btnVerser = document.getElementById('verser'), btnRemplir = document.getElementById('remplir');
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let drag = null;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId); canvas.classList.add('grab');
+  drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), vx: 0, lt: performance.now() };
+  st.yawV = 0;
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const now = performance.now(), dx = e.clientX - drag.x, dy = e.clientY - drag.y, dtm = Math.max(1, now - drag.lt);
+  st.yaw += dx * 0.011; drag.vx = lerp(drag.vx, dx * 0.011 / (dtm / 1000), 0.35);
+  st.twT = clamp(st.twT + dy * 0.004, -0.55, 0.55);
+  drag.x = e.clientX; drag.y = e.clientY; drag.lt = now;
+  hint.classList.add('off');
+});
+const fin = e => {
+  if (!drag) return; canvas.classList.remove('grab');
+  const court = performance.now() - drag.t0 < 300 && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 7;
+  if (court) {   // toucher le bouchon = ouvrir / fermer
+    const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    if (ray.intersectObject(cap).length) basculerBouchon();
+  } else st.yawV = clamp(drag.vx, -30, 30);
+  st.twT = 0; drag = null;
+};
+canvas.addEventListener('pointerup', fin); canvas.addEventListener('pointercancel', fin);
+function basculerBouchon() { st.capT = st.capT > 0.5 ? 0 : 1; if (st.capT === 0) st.pT = 0; }
+btnOuvrir.addEventListener('click', basculerBouchon);
+const verser = on => { if (on && st.capT < 0.5) st.capT = 1; st.pT = on ? 1 : 0; if (on) hint.classList.add('off'); };
+btnVerser.addEventListener('pointerdown', e => { e.preventDefault(); btnVerser.setPointerCapture(e.pointerId); verser(true); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => btnVerser.addEventListener(n, () => verser(false)));
+btnVerser.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); verser(true); } });
+btnVerser.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') verser(false); });
+function remplir() { st.f = F0; st.g = 0; st.capT = 0; st.pT = 0; st.head = st.tail = 0; D.length = 0; }
+btnRemplir.addEventListener('click', remplir);
+canvas.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') st.yawV -= 2; if (e.key === 'ArrowRight') st.yawV += 2; });
+
+// ---------- boucle ----------
+const now = () => performance.now() / 1000;
+let last = now(), accu = 0;
+function boucle() {
+  const t = now(); accu += Math.min(0.1, t - last); last = t;
+  while (accu >= H) { step(H); accu -= H; }
+  dessiner(); requestAnimationFrame(boucle);
+}
+// ---------- sabores (Caña Colorao, 12 déc.) : étiquette, liquide, bouchon et fond ----------
+const SAB = [{"k": "dulce", "nom": "Endulzao", "b": "#FF0C46", "a": "#9A1F3A", "cap": "#FF0C46", "clair": false}, {"k": "sangriente", "nom": "Sangrao", "b": "#FF3500", "a": "#B32400", "cap": "#FF3500", "clair": false}, {"k": "rosa", "nom": "Rozao", "b": "#FF2EA2", "a": "#8F1060", "cap": "#FF168C", "clair": false}, {"k": "alborotao", "nom": "Alborotao", "b": "#FF6F9A", "a": "#C40E38", "cap": "#D9123F", "clair": true}, {"k": "livianito", "nom": "Livianito", "b": "#21E08F", "a": "#0E7A4E", "cap": "#0B5A3A", "clair": true}, {"k": "tuzao", "nom": "Tuzao", "b": "#FCDC03", "a": "#6B2F78", "cap": "#FCDC03", "clair": false}, {"k": "biche", "nom": "Biche", "b": "#D5FF03", "a": "#0A5C36", "cap": "#B4E600", "clair": false}];
+const blanc = new THREE.Color('#ffffff');
+function sabor(i){
+  const g = SAB[i], liq = g.clair ? new THREE.Color('#eef3ff') : new THREE.Color(g.b);
+  etqImg.src = 'm/et-' + g.k + '.jpg';
+  for (const m of [liqFront, vLiqMat, jetMat]) { m.color.copy(liq); m.emissive.copy(liq).multiplyScalar(g.clair ? .15 : .55); m.opacity = g.clair ? .38 : .82; }
+  liqSurf.color.copy(liq).lerp(blanc, g.clair ? .2 : .25); liqSurf.opacity = g.clair ? .5 : .9;
+  cap.material.color.set(g.cap); cap.material.emissive.set(g.cap);
+  const fond = new THREE.Color(g.b).lerp(blanc, .84);
+  renderer.setClearColor(fond, 1); document.documentElement.style.setProperty('--bg', '#' + fond.getHexString());
+  document.querySelectorAll('.sabores button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+}
+document.querySelectorAll('.sabores button').forEach(b => b.addEventListener('click', () => { remplir(); sabor(+b.dataset.i); }));
+sabor(2);
+step(H); boucle();
+window.__sim = { step, H, st, F0, ouvrir: () => { st.capT = 1; }, fermer: () => { st.capT = 0; }, verser, remplir, dessiner };
+</script>

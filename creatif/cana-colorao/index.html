@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caña Colorao · Guaro con actitud</title>
+<meta name="description" content="Caña Colorao: siete sabores de aguardiente, ocho cócteles y mucha actitud. Marca ficticia, demostración de CCC Studios.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="cana-polices">
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(f/comfortaa-700.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(f/jost-var.woff2) format('woff2')}
+@font-face{font-family:'Sansita';font-style:italic;font-weight:900;font-display:swap;src:url(f/sansita-900-italic.woff2) format('woff2')}
+</style>
+<style>
+/* VOICE marca ficticia de aguardiente (demo CCC Studios), tono parcero, coqueto, sin pena
+   IDEA el guaro se derrama por la pantalla: un charco de colores que sube, burbujas, salpicaduras al tocar,
+        y la botella real gira y cambia de sabor al deslizar
+   PICTURE líquido brillante en shader (metaballs con relieve, cáusticas, burbujas) + la botella Caña en 3D (perfil de Blender, etiquetas reales)
+   COLOUR una paleta por sabor (kit.json / etiquette.py), la casa: Rojo Colorao #D9123F, Rosa fluo #FF48B0, Noche violeta
+   TYPE Sansita itálica 900 (anuncios) + Comfortaa (logo) + Jost (texto)
+   LAYOUT portátil: texto a la izquierda, botella a la derecha ; teléfono: texto arriba, botella abajo */
+:root{color-scheme:dark;--rojo:#D9123F;--fluo:#FF48B0;--noche:#1B0830;--txt:#fff;--a:#D9123F;--b:#FF48B0;
+  --pad:max(5vw,18px);--padL:max(5vw,18px,env(safe-area-inset-left,0px));--padR:max(5vw,18px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:#D9123F}
+html{overflow-x:clip}
+body{color:#fff;font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Sansita,Georgia,serif;font-style:italic;font-weight:900;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#chargement{position:fixed;inset:0;z-index:30;transition:opacity .55s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:12;display:flex;align-items:center;gap:22px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) var(--padR) 14px var(--padL);pointer-events:none}
+nav>*{pointer-events:auto}
+.logo{font:700 20px/1 Comfortaa,sans-serif;color:#fff;text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:6px;
+  text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.logo i{font:italic 900 22px/1 Sansita,serif}
+nav .liens{display:flex;gap:18px}
+nav .liens a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+nav .liens a:hover{text-decoration:underline;text-underline-offset:4px}
+.son{border:0;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font:500 14px/1 Jost,sans-serif;padding:10px 14px;cursor:pointer;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px}
+.son b{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.son b i{width:3px;background:#fff;border-radius:2px;height:4px;transition:height .2s}
+.son[aria-pressed="true"] b i{animation:eq .9s ease-in-out infinite alternate}
+.son[aria-pressed="true"] b i:nth-child(2){animation-delay:-.3s}.son[aria-pressed="true"] b i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:12px}}
+.fictive{position:fixed;z-index:12;right:var(--padR);bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.02em;
+  background:rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:99px;pointer-events:none}
+
+/* écrans */
+.ecran{position:relative;z-index:1;min-height:100svh;padding:0 var(--padR) 0 var(--padL)}
+#haut .indice{position:absolute;left:var(--padL);bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:14px;display:flex;gap:10px;align-items:center;
+  text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.goutte{width:12px;height:16px;background:#fff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:gout 1.6s ease-in infinite}
+@keyframes gout{0%{transform:translateY(-4px) scale(.7);opacity:0}30%{opacity:1}100%{transform:translateY(12px) scale(1);opacity:0}}
+
+/* secours sans 3D : titre en HTML, rendu Blender des 7 bouteilles, dégradé de la marque */
+.secours{display:none}
+.sans-gl{background:linear-gradient(170deg,#D9123F 0,#FF48B0 30%,#8F1060 55%,#1B0830 75%) fixed}
+.sans-gl .secours{display:block;padding-top:110px}
+.secours p{margin:0;line-height:1}.secours .s1{font:700 clamp(28px,4vw,52px) Comfortaa,sans-serif}
+.secours .s2{font:italic 900 clamp(76px,13vw,190px)/.95 Sansita,serif}.secours .s3{font:italic 900 clamp(24px,3vw,40px) Sansita,serif;margin-top:8px}
+.secours img{margin-top:24px;width:min(100%,900px);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sans-gl .saveur{background:var(--a)}
+.sans-gl .sec h2 em{color:#FCDC03}
+
+/* la gama */
+.saveur{display:flex;flex-direction:column;justify-content:center;padding-top:80px;padding-bottom:60px}
+.saveur .bloc{max-width:min(560px,44vw)}
+.saveur .n{font:500 15px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.9;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.saveur .n::before{content:"";width:28px;height:2px;background:currentColor}
+.saveur h2{font-size:clamp(60px,7.6vw,112px);text-shadow:0 6px 30px rgba(0,0,0,.18)}
+.saveur h2 small{display:block;font:700 .26em/1 Comfortaa,sans-serif;font-style:normal;letter-spacing:.04em;margin-bottom:.15em}
+.saveur .desc{font-size:19px;margin:14px 0 18px;font-weight:500}
+.lema{display:inline-block;font:italic 900 clamp(22px,2.6vw,32px)/1.15 Sansita,serif;padding:10px 18px 12px;border-radius:22px 22px 22px 6px;
+  background:var(--b);color:var(--a);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(-1.5deg)}
+.saveur .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.saveur .meta span,.saveur .meta a{border:1.5px solid rgba(255,255,255,.75);border-radius:99px;padding:6px 13px;color:#fff;text-decoration:none}
+.saveur .meta a:hover{background:#fff;color:#000}
+
+/* sections */
+.sec{position:relative;z-index:1;padding:110px var(--padR) 40px var(--padL)}
+.sec>header{max-width:880px;margin-bottom:34px}
+.sec h2{font-size:clamp(44px,7.2vw,104px);text-shadow:0 6px 30px rgba(0,0,0,.22)}
+.sec h2 em{font-style:inherit;color:var(--fluo);-webkit-text-stroke:0}
+.sec header p{font-size:19px;max-width:56ch;margin:14px 0 0;text-shadow:0 1px 12px rgba(0,0,0,.3)}
+.bande{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.carte{position:relative;margin:0;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.35);
+  cursor:zoom-in;transform:translateZ(0);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.carte:hover{transform:translateY(-6px) rotate(-.6deg)}
+.carte img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ia{position:absolute;top:10px;right:10px;font:600 12px/1 Jost,sans-serif;letter-spacing:.06em;background:rgba(0,0,0,.55);color:#fff;
+  padding:6px 9px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.carte figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62));font-weight:500;font-size:15px}
+.carte figcaption b{font:italic 900 22px/1.05 Sansita,serif;display:block}
+/* révélation « liquide » : la carte arrive en goutte et se pose */
+.rev{opacity:0;transform:translateY(40px) scale(.92);border-radius:48% 52% 44% 56%/56% 44% 58% 42%}
+.rev.vu{opacity:1;transform:none;border-radius:22px;transition:opacity .6s,transform .8s cubic-bezier(.2,1.5,.4,1),border-radius 1s cubic-bezier(.3,1.6,.5,1)}
+
+/* bascule noche / día */
+.bascule{display:inline-flex;background:rgba(0,0,0,.3);border-radius:99px;padding:5px;margin-top:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bascule button{border:0;background:none;color:#fff;font:600 16px/1 Jost,sans-serif;padding:12px 20px;border-radius:99px;cursor:pointer;transition:background .3s,color .3s}
+.bascule button[aria-pressed="true"]{background:#fff;color:#1B0830}
+.jour{display:none}
+.mode-jour .jour{display:block}.mode-jour .nuit{display:none}
+
+/* marquee */
+.marquee{position:relative;z-index:1;overflow:hidden;padding:22px 0;transform:rotate(-2deg);margin:40px -2vw;background:#fff;color:#1B0830;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.marquee.b{transform:rotate(1.6deg);background:#FCDC03}
+.marquee div{display:flex;gap:28px;width:max-content;animation:defile 28s linear infinite;font:italic 900 clamp(30px,4.4vw,58px)/1 Sansita,serif;white-space:nowrap}
+.marquee.b div{animation-direction:reverse}
+.marquee span:nth-child(7n+1){color:#FF0C46}.marquee span:nth-child(7n+2){color:#FF3500}.marquee span:nth-child(7n+3){color:#FF2EA2}
+.marquee span:nth-child(7n+4){color:#D9123F}.marquee span:nth-child(7n+5){color:#0B5A3A}.marquee span:nth-child(7n+6){color:#6B2A74}.marquee span:nth-child(7n){color:#4A8A00}
+.marquee.b span{color:#1B0830!important}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* calle, regalo, suena */
+.calle{grid-template-columns:repeat(5,1fr)}
+.regalo{display:grid;grid-template-columns:1.1fr 1.4fr;gap:26px;align-items:center}
+.regalo .carte img{aspect-ratio:4/5}
+.collarines{display:flex;justify-content:center;align-items:flex-end;padding:20px 0 10px}
+.collarines img{width:min(15%,120px);margin:0 -1.2%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35));transform-origin:50% 0;cursor:pointer;
+  transition:transform .5s cubic-bezier(.2,1.6,.4,1);animation:balance 4s ease-in-out infinite alternate}
+.collarines img:nth-child(odd){animation-delay:-2s}
+.collarines img:hover{transform:translateY(-14px) rotate(0deg)!important;animation-play-state:paused}
+@keyframes balance{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.collarines+p{text-align:center;margin:8px 0 0;font-size:15px}
+.suena{display:grid;grid-template-columns:1fr 1.25fr;gap:34px;align-items:center}
+.boton-jingle{display:flex;align-items:center;gap:22px;border:0;background:none;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0}
+.disque{width:124px;height:124px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#FF0C46,#FF3500,#FCDC03,#D5FF03,#21E08F,#FF2EA2,#FF48B0,#FF0C46);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.disque i{width:84px;height:84px;border-radius:50%;background:#1B0830;display:grid;place-items:center;font-style:normal;font-size:30px}
+.joue .disque{animation:tourne 2.4s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.boton-jingle b{font:italic 900 30px/1.05 Sansita,serif;display:block}
+.suena video{width:100%;aspect-ratio:9/16;max-height:78svh;object-fit:cover;border-radius:22px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.suena .film{position:relative;justify-self:center;width:min(100%,420px)}
+
+.caso{padding-top:60px}
+.vers-caso{display:block;text-decoration:none;color:#1B0830;border-radius:30px;padding:clamp(26px,5vw,56px);max-width:1100px;margin:0 auto;
+  background:linear-gradient(120deg,#FCDC03,#FF48B0 45%,#21E08F);box-shadow:0 24px 70px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
+.vers-caso:hover{transform:scale(1.02) rotate(-.5deg)}
+.vers-caso.sirve{background:linear-gradient(120deg,#FF0C46,#FF3500 30%,#FCDC03 70%,#D5FF03)}
+#sirve{padding-bottom:0}
+.vers-caso span{display:block;font-weight:600;font-size:18px}
+.vers-caso b{display:block;font:italic 900 clamp(38px,6vw,84px)/1.02 Sansita,serif;margin:6px 0 10px}
+.vers-caso small{font-size:17px;font-weight:500}
+footer{position:relative;z-index:1;padding:120px var(--padR) calc(70px + env(safe-area-inset-bottom,0px)) var(--padL);text-align:center}
+footer h2{font-size:clamp(56px,11vw,170px)}
+.loi{margin:30px auto 0;max-width:760px;font-weight:600;letter-spacing:.04em;font-size:15px;background:#fff;color:#1B0830;padding:14px 18px;border-radius:14px}
+footer small{display:block;margin-top:18px;opacity:.85;font-size:13px;line-height:1.6}
+footer a{color:#fff}
+
+/* âge */
+#age{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:24px;background:rgba(27,8,48,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .5s}
+#age .boite{text-align:center;max-width:520px}
+#age h2{font-size:clamp(40px,7vw,70px);margin-bottom:12px}
+#age p{margin:0 0 24px}
+#age .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#age button{border:0;border-radius:99px;font:600 17px/1 Jost,sans-serif;padding:16px 26px;cursor:pointer;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+#age button:hover{transform:scale(1.05)}
+#age .oui{background:#fff;color:#D9123F}
+#age .non{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#age small{display:block;margin-top:22px;opacity:.85;font-size:13px}
+
+/* visionneuse */
+#zoom{position:fixed;inset:0;z-index:26;display:none;place-items:center;background:rgba(10,3,18,.86);padding:24px;cursor:zoom-out}
+#zoom.ouvert{display:grid}
+#zoom img{max-height:88svh;width:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8);border-radius:45%}}
+
+a:focus-visible,button:focus-visible,.carte:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (max-width:1000px){.bande{grid-template-columns:repeat(3,1fr)}.calle{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  nav .liens{display:none}
+  .saveur{justify-content:flex-start;padding-top:96px}
+  .saveur .bloc{max-width:none}
+  .saveur h2{font-size:clamp(58px,17vw,96px)}
+  .saveur .desc{font-size:17px;margin:10px 0 14px}
+  .saveur .meta{margin-top:16px}
+  .bande,.calle{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--padR)) 0 calc(-1*var(--padL));
+    padding:6px var(--padR) 26px var(--padL);scrollbar-width:none}
+  .bande::-webkit-scrollbar{display:none}
+  .bande>.carte{flex:0 0 76%;scroll-snap-align:center}
+  .regalo,.suena{grid-template-columns:1fr}
+  .collarines img{width:19%;margin:0 -2.4%}
+  .disque{width:100px;height:100px}.disque i{width:68px;height:68px}
+  .fictive{font-size:12px}
+  #haut .indice{top:37svh;bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rev{opacity:1;transform:none;border-radius:22px}
+  .marquee div,.collarines img,.goutte{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="chargement" aria-hidden="true"></canvas>
+
+<nav aria-label="Principal">
+  <a class="logo" href="#haut">Caña <i>Colorao</i></a>
+  <div class="liens"><a href="#gama">Sabores</a><a href="#cocteles">Cócteles</a><a href="#anuncios">Anuncios</a><a href="#jenn">Jennifer</a><a href="#suena">Jingle</a><a href="sirve.html">Sírvete una</a><a href="caso.html">Caso de estudio</a></div>
+  <button class="son" type="button" aria-pressed="false" id="son"><b><i></i><i></i><i></i></b><span>Sonido</span></button>
+</nav>
+<div class="fictive">Marca ficticia · demo CCC Studios</div>
+
+<main>
+  <section class="ecran" id="haut">
+    <h1 class="sr">Caña Colorao, guaro con actitud: siete sabores de aguardiente</h1>
+    <div class="secours" aria-hidden="true"><p class="s1">Caña</p><p class="s2">Colorao</p><p class="s3">Guaro con actitud.</p>
+      <img src="m/gamme.webp" alt="" width="1800" height="1013"></div>
+    <span class="indice"><span class="goutte"></span>Desliza, y toca la pantalla pa' salpicar</span>
+  </section>
+
+  <div id="gama">
+  <section class="ecran saveur" id="s-endulzao" style="--a:#9A1F3A;--b:#FF0C46" aria-labelledby="t-endulzao">
+    <div class="bloc">
+      <div class="n">01 / 07 · Sabor</div>
+      <h2 id="t-endulzao"><small>Caña</small>Endulzao</h2>
+      <p class="desc">Sabor artificial a chicle rosa y cereza</p>
+      <p class="lema">«Dulce, pero con malicia.»</p>
+      <div class="meta"><span>24 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Gomela</a></div>
+    </div>
+  </section>
+  <section class="ecran saveur" id="s-sangrao" style="--a:#B32400;--b:#FF3500" aria-labelledby="t-sangrao">
+    <div class="bloc">
+      <div class="n">02 / 07 · Sabor</div>
+      <h2 id="t-sangrao"><small>Caña</small>Sangrao</h2>
+      <p class="desc">Toronja y sanguina en barril</p>
+      <p class="lema">«Pa&#x27; las que no se dejan.»</p>
+      <div class="meta"><span>24 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Bandida</a></div>
+    </div>
+  </section>
+  <section class="ecran saveur" id="s-rozao" style="--a:#8F1060;--b:#FF2EA2" aria-labelledby="t-rozao">
+    <div class="bloc">
+      <div class="n">03 / 07 · Sabor</div>
+      <h2 id="t-rozao"><small>Caña</small>Rozao</h2>
+      <p class="desc">Doble pétalo de rosa natural</p>
+      <p class="lema">«Puro pétalo, cero pena.»</p>
+      <div class="meta"><span>24 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Chimbita</a></div>
+    </div>
+  </section>
+  <section class="ecran saveur" id="s-alborotao" style="--a:#C40E38;--b:#FF6F9A" aria-labelledby="t-alborotao">
+    <div class="bloc">
+      <div class="n">04 / 07 · Sabor</div>
+      <h2 id="t-alborotao"><small>Caña</small>Alborotao</h2>
+      <p class="desc">Tradicional · sin sabores añadidos</p>
+      <p class="lema">«El sabor de siempre, pero desatao.»</p>
+      <div class="meta"><span>34 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Juiciosa</a></div>
+    </div>
+  </section>
+  <section class="ecran saveur" id="s-livianito" style="--a:#0E7A4E;--b:#21E08F" aria-labelledby="t-livianito">
+    <div class="bloc">
+      <div class="n">05 / 07 · Sabor</div>
+      <h2 id="t-livianito"><small>Caña</small>Livianito</h2>
+      <p class="desc">Anís de siempre · sin azúcar añadida</p>
+      <p class="lema">«Pa&#x27; lo que sea, pa&#x27; las que sea.»</p>
+      <div class="meta"><span>20 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Cucha</a></div>
+    </div>
+  </section>
+  <section class="ecran saveur" id="s-tuzao" style="--a:#6B2F78;--b:#FCDC03" aria-labelledby="t-tuzao">
+    <div class="bloc">
+      <div class="n">06 / 07 · Sabor</div>
+      <h2 id="t-tuzao"><small>Caña</small>Tuzao</h2>
+      <p class="desc">Maracuyá y piña</p>
+      <p class="lema">«Ni despechada ni desparchada.»</p>
+      <div class="meta"><span>24 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Soliá</a></div>
+    </div>
+  </section>
+  <section class="ecran saveur" id="s-biche" style="--a:#0A5C36;--b:#D5FF03" aria-labelledby="t-biche">
+    <div class="bloc">
+      <div class="n">07 / 07 · Sabor</div>
+      <h2 id="t-biche"><small>Caña</small>Biche</h2>
+      <p class="desc">Manzana verde y mango biche</p>
+      <p class="lema">«Verse difícil pero saber rico.»</p>
+      <div class="meta"><span>24 % Vol. · 750 ml</span><a href="#cocteles">Cóctel: La Grilla</a></div>
+    </div>
+  </section></div>
+
+  <div class="ecran" id="pont" aria-hidden="true" style="min-height:100svh"></div>
+
+  <section class="sec" id="cocteles">
+    <header><h2>Ocho cócteles, <em>ocho actitudes.</em></h2>
+      <p>Uno pa' cada sabor (y dos pa' la Alborotao). Toca una tarjeta para verla en grande, con la receta completa.</p></header>
+    <div class="bande"><figure class="carte rev" tabindex="0"><img src="m/r-chimbita.webp" alt="Receta de La Chimbita: Caña Rozao + gaseosa de manzana" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-bandida.webp" alt="Receta de La Bandida: Caña Sangrao + bebida energizante" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-gomela.webp" alt="Receta de La Gomela: Caña Endulzao + cola negra, malta o root beer" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-juiciosa.webp" alt="Receta de La Juiciosa: Caña Alborotao + ginger ale" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-carinosa.webp" alt="Receta de La Cariñosa: Caña Alborotao + ginger ale + marrasquino" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-cucha.webp" alt="Receta de La Cucha: Caña Livianito + kola roja" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-solia.webp" alt="Receta de La Soliá: Caña Tuzao + gaseosa de cola dorada" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/r-grilla.webp" alt="Receta de La Grilla: Caña Biche + agua tónica" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Foto IA</span></figure></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div><span>Guaro con actitud</span><span>✦</span><span>Endulzao</span><span>✦</span><span>Sangrao</span><span>✦</span><span>Rozao</span><span>✦</span><span>Alborotao</span><span>✦</span><span>Livianito</span><span>✦</span><span>Tuzao</span><span>✦</span><span>Biche</span><span>✦</span><span>Guaro con actitud</span><span>✦</span><span>Endulzao</span><span>✦</span><span>Sangrao</span><span>✦</span><span>Rozao</span><span>✦</span><span>Alborotao</span><span>✦</span><span>Livianito</span><span>✦</span><span>Tuzao</span><span>✦</span><span>Biche</span><span>✦</span></div></div>
+
+  <section class="sec" id="anuncios">
+    <header><h2>De noche se arma. <em>De día se antoja.</em></h2>
+      <p>La campaña «Guaro pa' las nenas»: un anuncio por cóctel, de noche en la discoteca y de día al sol.</p>
+      <div class="bascule" role="group" aria-label="Momento del día"><button type="button" aria-pressed="true" data-mode="nuit">De noche</button><button type="button" aria-pressed="false" data-mode="jour">De día</button></div>
+    </header>
+    <div class="bande nuit"><figure class="carte rev" tabindex="0"><img src="m/n-chimbita.webp" alt="Anuncio de noche de La Chimbita, «Cuidao que te enamoras»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-bandida.webp" alt="Anuncio de noche de La Bandida, «No cualquiera puede conmigo»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-gomela.webp" alt="Anuncio de noche de La Gomela, «Bien princesa, como se debe»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-juiciosa.webp" alt="Anuncio de noche de La Juiciosa, «Se ve fácil pero pasa quemando»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-carinosa.webp" alt="Anuncio de noche de La Cariñosa, «Alborotada desde la Alborada»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-cucha.webp" alt="Anuncio de noche de La Cucha, «Tragao con tanta kola y piquete»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-solia.webp" alt="Anuncio de noche de La Soliá, «Ya no tiene excusa»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/n-grilla.webp" alt="Anuncio de noche de La Grilla, «Esta gata hace y deshace»" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure></div>
+    <div class="bande jour"><figure class="carte rev" tabindex="0"><img src="m/l-rozao.webp" alt="Anuncio de día de Caña Rozao" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/l-sangrao.webp" alt="Anuncio de día de Caña Sangrao" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/l-endulzao.webp" alt="Anuncio de día de Caña Endulzao" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/l-alborotao.webp" alt="Anuncio de día de Caña Alborotao" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/l-livianito.webp" alt="Anuncio de día de Caña Livianito" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/l-tuzao.webp" alt="Anuncio de día de Caña Tuzao" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure><figure class="carte rev" tabindex="0"><img src="m/l-biche.webp" alt="Anuncio de día de Caña Biche" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span></figure></div>
+  </section>
+
+  <section class="sec" id="jenn">
+    <header><h2>Jennifer <em>en la barra.</em></h2>
+      <p>Jennifer Shems-Mylie es una actriz IA declarada de CCC Studios. Sirve los cócteles de la casa; no los prueba, no los recomienda, solo los sirve con estilo.</p></header>
+    <div class="bande"><figure class="carte rev" tabindex="0"><img src="m/j-chimbita.webp" alt="Jennifer, actriz IA, sirve una Chimbita en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Chimbita</b>Jennifer · actriz IA</figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/j-bandida.webp" alt="Jennifer, actriz IA, sirve una Bandida en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Bandida</b>Jennifer · actriz IA</figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/j-gomela.webp" alt="Jennifer, actriz IA, sirve una Gomela en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Gomela</b>Jennifer · actriz IA</figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/j-juiciosa.webp" alt="Jennifer, actriz IA, sirve una Juiciosa en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Juiciosa</b>Jennifer · actriz IA</figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/j-cucha.webp" alt="Jennifer, actriz IA, sirve una Cucha en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Cucha</b>Jennifer · actriz IA</figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/j-solia.webp" alt="Jennifer, actriz IA, sirve una Soliá en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Soliá</b>Jennifer · actriz IA</figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/j-grilla.webp" alt="Jennifer, actriz IA, sirve una Grilla en la barra" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Actriz IA</span><figcaption><b>La Grilla</b>Jennifer · actriz IA</figcaption></figure></div>
+  </section>
+
+  <div class="marquee b" aria-hidden="true"><div><span>Pídete una Chimbita</span><span>✦</span><span>Pídete una Bandida</span><span>✦</span><span>Pídete una Gomela</span><span>✦</span><span>Pídete una Juiciosa</span><span>✦</span><span>Pídete una Cariñosa</span><span>✦</span><span>Pídete una Cucha</span><span>✦</span><span>Pídete una Soliá</span><span>✦</span><span>Pídete una Grilla</span><span>✦</span><span>Pídete una Chimbita</span><span>✦</span><span>Pídete una Bandida</span><span>✦</span><span>Pídete una Gomela</span><span>✦</span><span>Pídete una Juiciosa</span><span>✦</span><span>Pídete una Cariñosa</span><span>✦</span><span>Pídete una Cucha</span><span>✦</span><span>Pídete una Soliá</span><span>✦</span><span>Pídete una Grilla</span><span>✦</span></div></div>
+
+  <section class="sec" id="calle">
+    <header><h2>Medellín, <em>parada por parada.</em></h2>
+      <p>Diez paraderos de bus, de noche y de día, con el piso mojado reflejando el anuncio.</p></header>
+    <div class="bande calle"><figure class="carte rev" tabindex="0"><img src="m/s-juiciosa.webp" alt="Paradero de bus en Medellín con el anuncio La Juiciosa" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Juiciosa</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-carinosa.webp" alt="Paradero de bus en Medellín con el anuncio La Cariñosa" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Cariñosa</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-chimbita.webp" alt="Paradero de bus en Medellín con el anuncio La Chimbita" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Chimbita</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-bandida.webp" alt="Paradero de bus en Medellín con el anuncio La Bandida" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Bandida</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-gomela.webp" alt="Paradero de bus en Medellín con el anuncio La Gomela" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Gomela</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-cucha.webp" alt="Paradero de bus en Medellín con el anuncio La Cucha" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Cucha</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-solia.webp" alt="Paradero de bus en Medellín con el anuncio La Soliá" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Soliá</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-grilla.webp" alt="Paradero de bus en Medellín con el anuncio La Grilla" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>La Grilla</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-jenn-grilla.webp" alt="Paradero de bus en Medellín con el anuncio Jennifer · La Grilla" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>Jennifer · La Grilla</b></figcaption></figure><figure class="carte rev" tabindex="0"><img src="m/s-livianito-jour.webp" alt="Paradero de bus en Medellín con el anuncio Livianito, de día" width="960" height="1200" loading="lazy" decoding="async"><span class="ia">Imagen IA</span><figcaption><b>Livianito, de día</b></figcaption></figure></div>
+  </section>
+
+  <section class="sec" id="regalo">
+    <header><h2>Pa' regalar <em>(o pa' regalarse).</em></h2>
+      <p>El estuche Trío de la casa y un collarín por sabor, colgado del cuello de cada botella.</p></header>
+    <div class="regalo">
+      <figure class="carte rev" tabindex="0"><img src="m/e-coffret.webp" alt="Estuche Trío de la casa con tres botellas de Caña Colorao" width="960" height="1200" loading="lazy"><span class="ia">Render 3D</span><figcaption><b>Trío de la casa</b>Sangrao, Rozao y Endulzao</figcaption></figure>
+      <div><div class="collarines"><img src="m/c-sangrao.webp" alt="Collarín de Caña Sangrao" width="600" height="1100" loading="lazy" tabindex="0"><img src="m/c-rozao.webp" alt="Collarín de Caña Rozao" width="600" height="1100" loading="lazy" tabindex="0"><img src="m/c-endulzao.webp" alt="Collarín de Caña Endulzao" width="600" height="1100" loading="lazy" tabindex="0"><img src="m/c-alborotao.webp" alt="Collarín de Caña Alborotao" width="600" height="1100" loading="lazy" tabindex="0"><img src="m/c-livianito.webp" alt="Collarín de Caña Livianito" width="600" height="1100" loading="lazy" tabindex="0"><img src="m/c-tuzao.webp" alt="Collarín de Caña Tuzao" width="600" height="1100" loading="lazy" tabindex="0"><img src="m/c-biche.webp" alt="Collarín de Caña Biche" width="600" height="1100" loading="lazy" tabindex="0"></div><p>Toca un collarín para verlo de cerca.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="suena">
+    <header><h2>Suena <em>a Caña.</em></h2>
+      <p>Un jingle original de 15 segundos y el comercial de la marca.</p></header>
+    <div class="suena">
+      <div>
+        <button class="boton-jingle" type="button" id="jingle" aria-pressed="false"><span class="disque"><i>▶</i></span><span><b>El jingle</b>15 s · compuesto para la marca</span></button>
+        <audio id="aJingle" src="m/jingle.mp3" preload="none"></audio>
+      </div>
+      <div class="film"><video src="m/film.mp4" poster="m/poster.webp" controls playsinline preload="none"></video><span class="ia">Video IA</span></div>
+    </div>
+  </section>
+</main>
+
+<section class="sec caso" id="sirve">
+  <a class="vers-caso sirve" href="sirve.html"><span>Demo 3D interactiva</span><b>Sírvete una →</b>
+  <small>Gira la botella, quítale la tapa y sírvela en el vaso: el guaro se mueve de verdad. Siete sabores.</small></a>
+</section>
+<section class="sec caso" id="caso">
+  <a class="vers-caso" href="caso.html"><span>¿Cómo se hizo?</span><b>Mira el caso de estudio →</b>
+  <small>Marca, etiquetas, botella 3D, campaña, música y este sitio: todo, paso a paso.</small></a>
+</section>
+
+<footer>
+  <h2>Guaro con actitud.</h2>
+  <p class="loi">EL EXCESO DE ALCOHOL ES PERJUDICIAL PARA LA SALUD. PROHIBIDA LA VENTA DE BEBIDAS ALCOHÓLICAS A MENORES DE EDAD.</p>
+  <small>Caña Colorao es una marca ficticia: demostración de CCC Studios. Botellas, fotos, personajes y videos hechos con IA y en 3D; ningún producto real.<br>
+  Hecho con Overstim por <a href="https://ccc-studios.com">CCC Studios</a> · diciembre de 2026.</small>
+</footer>
+
+<div id="age" role="dialog" aria-modal="true" aria-labelledby="ageT">
+  <div class="boite">
+    <h2 id="ageT">¿Eres mayor de edad?</h2>
+    <p>Este sitio habla de bebidas alcohólicas. Solo para mayores de 18 años.</p>
+    <div class="btns"><button class="oui" type="button">Sí, tengo 18 o más</button><button class="non" type="button">No</button></div>
+    <small>Marca ficticia · demostración CCC Studios</small>
+  </div>
+</div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+
+<script src="lib/three-r128.min.js"></script>
+<script>
+{
+// three r128 (UMD, cdnjs) : comme le site liquide approuvé ; essaie WebGL2 puis WebGL1 (r170 exigeait WebGL2 : écran rouge vide chez Dan, 12 déc.)
+const T3 = typeof THREE !== 'undefined';
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const lisse = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const hex = h => T3 ? new THREE.Color(h) : null;            // sRGB, utilisé tel quel dans le shader
+const PROF = [[0.0, 0.0], [0.0017, -1e-05], [0.00427, -3e-05], [0.00696, -7e-05], [0.00986, -0.00012], [0.01297, -0.00016], [0.01625, -0.00021], [0.01962, -0.00025], [0.02301, -0.00028], [0.02633, -0.0003], [0.02951, -0.00029], [0.03247, -0.00026], [0.03514, -0.00021], [0.03747, -0.00012], [0.03943, 0.0], [0.04104, 0.00014], [0.04234, 0.00027], [0.04336, 0.00041], [0.04416, 0.00056], [0.04476, 0.00072], [0.0452, 0.00091], [0.04551, 0.00113], [0.04572, 0.00138], [0.04587, 0.00167], [0.04598, 0.00201], [0.04608, 0.00241], [0.0462, 0.00287], [0.04635, 0.0034], [0.04654, 0.004], [0.04674, 0.00467], [0.04694, 0.00539], [0.04713, 0.00616], [0.04729, 0.00698], [0.04742, 0.00785], [0.04753, 0.00878], [0.04762, 0.00975], [0.04769, 0.01078], [0.04775, 0.01185], [0.04781, 0.01298], [0.04785, 0.01416], [0.0479, 0.01539], [0.04795, 0.01667], [0.04801, 0.018], [0.04806, 0.0194], [0.04812, 0.02089], [0.04818, 0.02245], [0.04823, 0.02407], [0.04828, 0.02575], [0.04832, 0.02748], [0.04835, 0.02925], [0.04837, 0.03105], [0.04837, 0.03287], [0.04837, 0.03471], [0.04835, 0.03654], [0.04831, 0.03838], [0.04825, 0.0402], [0.04818, 0.042], [0.04809, 0.04379], [0.04799, 0.0456], [0.04787, 0.04742], [0.04774, 0.04925], [0.0476, 0.0511], [0.04745, 0.05295], [0.04727, 0.05481], [0.04708, 0.05668], [0.04687, 0.05856], [0.04663, 0.06044], [0.04638, 0.06233], [0.0461, 0.06422], [0.04579, 0.06611], [0.04545, 0.068], [0.04509, 0.06989], [0.04469, 0.07179], [0.04427, 0.07368], [0.04382, 0.07558], [0.04335, 0.07749], [0.04285, 0.0794], [0.04234, 0.08131], [0.04181, 0.08324], [0.04127, 0.08517], [0.04073, 0.08711], [0.04017, 0.08906], [0.03961, 0.09103], [0.03905, 0.09301], [0.03848, 0.095], [0.0379, 0.09701], [0.0373, 0.09902], [0.03668, 0.10105], [0.03605, 0.10308], [0.0354, 0.10513], [0.03475, 0.10718], [0.0341, 0.10925], [0.03346, 0.11133], [0.03283, 0.11341], [0.03222, 0.11551], [0.03163, 0.11762], [0.03107, 0.11973], [0.03054, 0.12186], [0.03005, 0.124], [0.02959, 0.12614], [0.02915, 0.12829], [0.02874, 0.13044], [0.02835, 0.13259], [0.02798, 0.13476], [0.02764, 0.13694], [0.02731, 0.13913], [0.027, 0.14133], [0.02671, 0.14355], [0.02644, 0.14579], [0.02619, 0.14806], [0.02595, 0.15034], [0.02573, 0.15266], [0.02553, 0.155], [0.02535, 0.15738], [0.02519, 0.15982], [0.02506, 0.16229], [0.02494, 0.1648], [0.02484, 0.16733], [0.02476, 0.16988], [0.02469, 0.17244], [0.02464, 0.175], [0.0246, 0.17756], [0.02457, 0.1801], [0.02455, 0.18263], [0.02453, 0.18512], [0.02451, 0.18758], [0.0245, 0.19], [0.0245, 0.1924], [0.02449, 0.1948], [0.02449, 0.1972], [0.0245, 0.19959], [0.02451, 0.20198], [0.02453, 0.20434], [0.02457, 0.20669], [0.02461, 0.209], [0.02467, 0.21128], [0.02475, 0.21353], [0.02484, 0.21573], [0.02495, 0.21787], [0.02508, 0.21997], [0.02523, 0.222], [0.0254, 0.22397], [0.0256, 0.22588], [0.02581, 0.22774], [0.02604, 0.22956], [0.02628, 0.23133], [0.02654, 0.23306], [0.02682, 0.23475], [0.02711, 0.23641], [0.0274, 0.23805], [0.02771, 0.23967], [0.02803, 0.24127], [0.02835, 0.24285], [0.02868, 0.24443], [0.02903, 0.246], [0.02939, 0.24756], [0.02977, 0.2491], [0.03017, 0.25062], [0.03058, 0.25212], [0.03101, 0.2536], [0.03145, 0.25506], [0.03188, 0.2565], [0.03232, 0.25792], [0.03273, 0.25932], [0.03313, 0.26069], [0.03351, 0.26205], [0.03386, 0.26339], [0.03417, 0.2647], [0.03445, 0.266], [0.0347, 0.26727], [0.03493, 0.2685], [0.03513, 0.26969], [0.03531, 0.27086], [0.03546, 0.27201], [0.0356, 0.27314], [0.03572, 0.27425], [0.03582, 0.27535], [0.03589, 0.27645], [0.03595, 0.27755], [0.03598, 0.27864], [0.036, 0.27975], [0.036, 0.28087], [0.03598, 0.282], [0.03594, 0.28314], [0.03588, 0.28429], [0.03581, 0.28543], [0.03572, 0.28657], [0.03562, 0.28771], [0.03549, 0.28886], [0.03534, 0.29], [0.03516, 0.29114], [0.03495, 0.29229], [0.03472, 0.29343], [0.03445, 0.29457], [0.03415, 0.29571], [0.03381, 0.29686], [0.03343, 0.298], [0.03301, 0.29915], [0.03254, 0.3003], [0.03202, 0.30146], [0.03147, 0.30263], [0.03088, 0.3038], [0.03027, 0.30496], [0.02963, 0.30612], [0.02898, 0.30728], [0.02831, 0.30843], [0.02764, 0.30957], [0.02697, 0.3107], [0.02631, 0.31182], [0.02565, 0.31292], [0.025, 0.314], [0.02434, 0.31506], [0.02368, 0.31609], [0.023, 0.3171], [0.02232, 0.31809], [0.02162, 0.31907], [0.02093, 0.32003], [0.02025, 0.321], [0.01957, 0.32197], [0.01891, 0.32293], [0.01828, 0.32391], [0.01767, 0.3249], [0.0171, 0.32591], [0.01656, 0.32694], [0.01606, 0.328], [0.01559, 0.32907], [0.01516, 0.33013], [0.01476, 0.33119], [0.01438, 0.33225], [0.01403, 0.33332], [0.01371, 0.3344], [0.01341, 0.3355], [0.01313, 0.33662], [0.01287, 0.33776], [0.01262, 0.33893], [0.0124, 0.34014], [0.01219, 0.34138], [0.012, 0.34267], [0.01183, 0.344], [0.01168, 0.34542], [0.01156, 0.34695], [0.01146, 0.34857], [0.01138, 0.35026], [0.01132, 0.35199], [0.01128, 0.35374], [0.01125, 0.3555], [0.01124, 0.35724], [0.01123, 0.35893], [0.01122, 0.36056], [0.01122, 0.3621], [0.01122, 0.36354], [0.01121, 0.36485], [0.0112, 0.366], [0.01119, 0.36702], [0.01117, 0.36795], [0.01117, 0.36878], [0.01116, 0.36954], [0.01116, 0.37022], [0.01116, 0.37083], [0.01116, 0.37138], [0.01117, 0.37187], [0.01118, 0.37231], [0.01118, 0.37271], [0.01119, 0.37307], [0.01119, 0.3734], [0.0112, 0.37371], [0.0112, 0.374]];
+const GAMA = [{"k": "dulce", "a": "#9A1F3A", "b": "#FF0C46", "liq": [1, 0.36, 0.52], "cap": "#FF0C46", "op": 0.92}, {"k": "sangriente", "a": "#B32400", "b": "#FF3500", "liq": [1, 0.62, 0.48], "cap": "#FF3500", "op": 0.92}, {"k": "rosa", "a": "#8F1060", "b": "#FF2EA2", "liq": [1, 0.54, 0.7], "cap": "#FF168C", "op": 0.92}, {"k": "alborotao", "a": "#C40E38", "b": "#FF6F9A", "liq": [0.97, 0.98, 1], "cap": "#D9123F", "op": 0.45}, {"k": "livianito", "a": "#0E7A4E", "b": "#21E08F", "liq": [0.97, 0.98, 1], "cap": "#0B5A3A", "op": 0.45}, {"k": "tuzao", "a": "#6B2F78", "b": "#FCDC03", "liq": [1, 0.82, 0.36], "cap": "#FCDC03", "op": 0.92}, {"k": "biche", "a": "#0A5C36", "b": "#D5FF03", "liq": [0.78, 1, 0.3], "cap": "#B4E600", "op": 0.92}];
+// paletas : la casa (inicio), los 7 sabores, y el contenido (noche violeta, gotas de todos los colores)
+const P = [{a:'#D9123F', b:'#FF48B0', multi:.9}, ...GAMA.map(g => ({a:g.a, b:g.b, multi:0})), {a:'#1B0830', b:'#FF48B0', multi:1}];
+const COLS = ['#FF0C46','#FF3500','#FF2EA2','#FFFFFF','#21E08F','#FCDC03','#D5FF03'].map(hex);
+const secours = () => { document.body.classList.add('sans-gl'); document.getElementById('gl')?.remove(); document.getElementById('chargement')?.remove(); };
+
+// ---------- rendu ----------
+let actx = null, sonOn = false;
+function bloop(h){ if (!sonOn) return; try {
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime, f0 = 260 + h * 420;
+  o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 2.6, t + .09);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22); } catch (e) {} }
+const cv = document.getElementById('gl');
+let R;
+try { if (T3) R = new THREE.WebGLRenderer({canvas:cv, antialias:true}); } catch (e) { R = null; }
+if (!R) secours();
+if (R) {
+R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+R.autoClear = false;
+R.outputEncoding = THREE.sRGBEncoding;
+R.toneMapping = THREE.LinearToneMapping;
+R.physicallyCorrectLights = true;          // r128 : sans ça, lumières ×π et verre laiteux
+
+// ---------- titre dessiné dans une texture (le liquide l'inverse) ----------
+const tc = document.createElement('canvas'), tx = tc.getContext('2d');
+const tex = new THREE.CanvasTexture(tc);
+function dessinerTexte(){
+  const W = tc.width, H = tc.height, large = W > H * 1.05, pr = R.getPixelRatio();
+  tx.clearRect(0, 0, W, H); tx.fillStyle = '#fff'; tx.textBaseline = 'alphabetic';
+  const s = large ? Math.min(W * .15, H * .25) : W * .215;
+  const x = Math.max(W * .05, 18 * pr);
+  const y0 = large ? H * .43 : H * .25;
+  tx.font = `700 ${s * .34}px Comfortaa, sans-serif`;
+  tx.fillText('Caña', x + s * .04, y0 - s * .9);
+  tx.font = `italic 900 ${s}px Sansita, Georgia, serif`;
+  tx.fillText('Colorao', x, y0);
+  const t = Math.max(17 * pr, s * .17);
+  tx.font = `italic 900 ${t * 1.35}px Sansita, Georgia, serif`;
+  tx.fillText('Guaro con actitud.', x, y0 + t * 2.1);
+  tx.font = `500 ${t * .82}px Jost, sans-serif`;
+  tx.fillText('Siete sabores de aguardiente, ocho cócteles.', x, y0 + t * 3.45);
+  tex.needsUpdate = true;
+}
+
+// ---------- fond : le guaro liquide (metaballs avec relief, cáusticas, burbujas, salpicaduras) ----------
+const NS = 6;
+const U = {uT:{value:0}, uRes:{value:new THREE.Vector2()}, uM:{value:new THREE.Vector2(.7,.5)}, uI:{value:0}, uVis:{value:1},
+  uA:{value:hex(P[0].a)}, uB:{value:hex(P[0].b)}, uMulti:{value:P[0].multi}, uCols:{value:COLS}, uTex:{value:tex},
+  uP:{value:0}, uC:{value:new THREE.Vector2(.7,.5)}, uFl:{value:hex('#FF48B0')},
+  uS:{value:Array.from({length:NS}, () => new THREE.Vector4(0, 0, -99, 0))}};
+const fond = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms:U, toneMapped:false, depthWrite:false, depthTest:false,
+vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`
+precision highp float;
+uniform float uT,uI,uVis,uMulti,uP; uniform vec2 uRes,uM,uC; uniform vec3 uA,uB,uFl; uniform vec3 uCols[7];
+uniform vec4 uS[${NS}]; uniform sampler2D uTex;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float bruit(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+vec2 A;
+// une goutte : poids r²/d², sa couleur, et le gradient (pour le relief)
+void goutte(vec2 q, vec2 c, float r, vec3 col, inout float f, inout vec3 cs, inout vec2 g){
+  vec2 d=q-c; float D=max(dot(d,d),1e-5); float w=r*r/D; f+=w; cs+=w*col; g-=2.*w*d/D;}
+float champ(vec2 q, out vec3 cs, out vec2 g){
+  float f=0.; cs=vec3(0.); g=vec2(0.);
+  for(int i=0;i<6;i++){float k=float(i);      // gouttes qui flottent
+    vec2 c=A*vec2(.1+.16*k+.1*sin(uT*.23+k*1.7),.52+.34*sin(uT*.31+k*2.3));
+    goutte(q,c,(.082+.03*sin(k*3.1+uT*.5))*uI,uCols[i],f,cs,g);}
+  for(int i=0;i<5;i++){float k=float(i); float ph=fract(uT*.07+k*.217);   // bulles qui montent (frais !)
+    vec2 c=vec2((.1+.2*k)*A.x+.05*sin(uT*.9+k*2.),A.y*(-.12+ph*1.3));
+    goutte(q,c,.062*sin(ph*3.1416)*uI,uCols[i+1],f,cs,g);}
+  float dy=max(q.y,.004);                       // la flaque qui monte du bas
+  float bord=(.055+.028*sin(q.x*5.+uT*.7)+.014*sin(q.x*13.-uT*1.3))*uI;
+  float w=.6*bord*bord/(dy*dy); f+=w; cs+=w*uB; g.y-=2.*w/dy;
+  goutte(q,uM*A,.105*uI,uB,f,cs,g);            // la souris
+  for(int s=0;s<${NS};s++){ float tau=uT-uS[s].z; if(tau<0.||tau>1.8) continue;
+    float a=uS[s].w; vec2 c=uS[s].xy*A;
+    goutte(q,c,.13*a*exp(-3.*tau),uB,f,cs,g);
+    for(int j=0;j<7;j++){ float an=float(j)*.8976+uS[s].z*5.3;
+      vec2 p=c+vec2(cos(an),sin(an)*.8+.45)*.7*a*tau-vec2(0.,1.15*tau*tau);
+      goutte(q,p,.048*a*max(0.,1.-tau/1.8),uCols[j],f,cs,g);} }
+  return f;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes; float sm=min(uRes.x,uRes.y); A=uRes/sm; vec2 q=gl_FragCoord.xy/sm;
+  for(int s=0;s<${NS};s++){ float tau=uT-uS[s].z; if(tau<0.||tau>1.6) continue;   // onde de choc
+    vec2 d=q-uS[s].xy*A; float dd=length(d); float R=.1+tau*.62;
+    float w=exp(-2.2*tau)*smoothstep(.12,0.,abs(dd-R))*uS[s].w;
+    q+=d/max(dd,1e-4)*sin((dd-R)*48.)*.013*w; uv+=d/max(dd,1e-4)*sin((dd-R)*48.)*.004*w; }
+  vec3 cs; vec2 g; float f=champ(q,cs,g);
+  float n=bruit(q*3.+uT*.2);
+  float e=f+(n-.5)*.2;
+  float encre=smoothstep(.97,1.03,e);
+  // relief : hauteur = smoothstep du champ ; normale depuis son gradient
+  // hauteur = 1 − 1/f : pour une goutte seule, un dôme parabolique (pas d'anneau « globule ») ; gradient = g/f²
+  vec2 gh=g/max(f*f,1.);
+  vec3 nr=normalize(vec3(-gh*.032,1.));
+  vec3 L=normalize(vec3(-.45,.6,.7));
+  float dif=.8+.3*dot(nr,L);
+  float spec=pow(max(dot(reflect(-L,nr),vec3(0.,0.,1.)),0.),46.);
+  float rim=1.-nr.z;
+  vec3 coul=mix(uB,cs/max(f,1e-4),uMulti);
+  float men=encre*(1.-smoothstep(1.03,1.35,e));                      // ménisque : bord un peu plus dense
+  vec3 liq=coul*dif*(1.-.22*men)+rim*.22;
+  float ca=bruit(q*5.+vec2(uT*.35,-uT*.2))*bruit(q*8.-vec2(uT*.25,uT*.3));   // cáusticas dans le fond
+  vec3 bg=mix(uA*1.06,uA*.8,uv.y)+uB*ca*.16+vec3(ca*ca*.18);
+  vec3 col=mix(bg,liq,encre)+spec*encre*.9;
+  float t=texture2D(uTex,uv).a*uVis;
+  col=mix(col,mix(vec3(1.),uA*.85,encre),t);
+  vec2 c0=uC*A; float Rr=uP*uP*length(A)*1.2+uP*.1;                  // la vague qui noie l'écran
+  float vague=smoothstep(Rr,Rr-.03,length(q-c0)+(bruit(q*4.+uT*.5)-.5)*.16*uP);
+  col=mix(col,uFl*(.92+.12*ca),vague);
+  col+=(h2(gl_FragCoord.xy+fract(uT)*91.)-.5)*.028;
+  gl_FragColor=vec4(col,1.);
+}`}));
+fond.frustumCulled = false;
+const sceneFond = new THREE.Scene(); sceneFond.add(fond);
+const camFond = new THREE.Camera();
+
+// ---------- la botella (perfil de Blender, etiquetas reales) ----------
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, 0, 7);
+function studio(){
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({color:0x4a3040, side:THREE.BackSide})));
+  const panel = (w, h, col, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:col, side:THREE.DoubleSide}));
+    m.position.set(x, y, z); m.lookAt(0, y * .3, 0); s.add(m); };
+  panel(4, 16, new THREE.Color(7, 7, 7), -10, 2, 6);
+  panel(3, 16, new THREE.Color(5, 3.6, 4.4), 10, 2, 4);
+  panel(16, 5, new THREE.Color(3, 3, 3), 0, 14, 1);
+  panel(3, 18, 0x080408, -7, 1, -11); panel(3, 18, 0x080408, 7, 1, -11);
+  panel(2.2, 18, 0x140c12, -12, 1, -1); panel(2.2, 18, 0x140c12, 12, 1, -2);
+  panel(30, 30, 0x9f6f86, 0, -12, 0);
+  return s;
+}
+const pmrem = new THREE.PMREMGenerator(R);
+scene.environment = pmrem.fromScene(studio(), .015).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-3, 6, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7ab8, .9); rim.position.set(3, 3, -4); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xffd0e0, .55));
+
+const S = 5, V2 = (x, y) => new THREE.Vector2(x, y);
+const rOut = z => { for (let i = 1; i < PROF.length; i++) { const a = PROF[i-1], b = PROF[i];
+  if (b[1] >= z && b[1] > a[1]) return lerp(a[0], b[0], clamp((z - a[1]) / (b[1] - a[1]), 0, 1)); } return PROF[PROF.length-1][0]; };
+const Z_TOP = .374, Z_COL = .368, Z_LIQ = .350;
+const outer = PROF.map(p => V2(p[0] * S, p[1] * S));
+const inner = PROF.filter(p => p[1] < Z_COL).map(p => V2(Math.max(0, p[0] - .0022) * S, (p[1] + .004) * S)).reverse();
+const glassGeo = new THREE.LatheGeometry([...outer, V2(.009 * S, Z_TOP * S), ...inner], 128);
+const LIQ = PROF.filter(p => p[1] <= Z_LIQ).map(p => [Math.max(0, p[0] - .0026), p[1] + .0045]); LIQ.push([0, LIQ[LIQ.length-1][1]]);
+const liqGeo = new THREE.LatheGeometry(LIQ.map(p => V2(p[0] * S, p[1] * S)), 96);
+function fresnel(mat, {edge = .6, dark = .5, pow = 2.5, hi = .7} = {}){
+  mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );', `
+    float fr = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), ${pow.toFixed(2)});
+    float lum = dot(outgoingLight, vec3(0.299, 0.587, 0.114));
+    outgoingLight = mix(outgoingLight, outgoingLight * ${(1 - dark).toFixed(2)}, fr);
+    diffuseColor.a = clamp(diffuseColor.a + fr * ${edge.toFixed(2)} + smoothstep(1.4, 3.2, lum) * ${hi.toFixed(2)}, 0.0, 1.0);
+    gl_FragColor = vec4( outgoingLight, diffuseColor.a );`); };
+  mat.customProgramCacheKey = () => 'fr' + edge + dark + pow + hi; return mat;
+}
+const glassOpts = {color:0xffffff, roughness:.02, metalness:0, transparent:true, opacity:.03, envMapIntensity:.8, clearcoat:1, clearcoatRoughness:.02, depthWrite:false};
+const bottle = new THREE.Group(); scene.add(bottle);
+const corps = new THREE.Group(); bottle.add(corps);
+const gB = new THREE.Mesh(glassGeo, fresnel(new THREE.MeshPhysicalMaterial({...glassOpts, side:THREE.BackSide, opacity:.04}), {edge:.35, dark:.45, pow:2.2, hi:.4})); gB.renderOrder = 1;
+const gF = new THREE.Mesh(glassGeo, fresnel(new THREE.MeshPhysicalMaterial({...glassOpts, side:THREE.FrontSide}), {edge:.5, dark:.55, pow:2.8, hi:.45})); gF.renderOrder = 5;
+const liqMat = fresnel(new THREE.MeshPhysicalMaterial({color:0xffffff, emissive:0xffffff, emissiveIntensity:.6, roughness:.08, clearcoat:.6, envMapIntensity:.35,
+  transparent:true, opacity:.66, depthWrite:false}), {edge:.14, dark:.3, pow:2, hi:.1});
+const lF = new THREE.Mesh(liqGeo, liqMat); lF.renderOrder = 3;
+corps.add(gB, gF, lF);
+const chargeur = new THREE.TextureLoader();
+const textures = GAMA.map(g => { const t = chargeur.load('m/et-' + g.k + '.jpg'); t.encoding = THREE.sRGBEncoding;
+  t.wrapS = THREE.RepeatWrapping; t.offset.x = .5; t.anisotropy = R.capabilities.getMaxAnisotropy(); return t; });
+const etqPts = []; for (let i = 0; i <= 30; i++) { const z = .006 + i * (.096 - .006) / 30; etqPts.push(V2((rOut(z) + .0005) * S, z * S)); }
+const etqMat = new THREE.MeshPhysicalMaterial({map:textures[3], roughness:.55, clearcoat:.25, clearcoatRoughness:.3, side:THREE.DoubleSide, envMapIntensity:.6});
+const etq = new THREE.Mesh(new THREE.LatheGeometry(etqPts, 128), etqMat); corps.add(etq);
+const capProf = [[0,0],[.0126,0],[.013,.004],[.0124,.008],[.0127,.012],[.0121,.017],[.0124,.021],[.0118,.052],[.011,.056],[0,.056]].map(p => V2(p[0] * S, p[1] * S));
+const capMat = new THREE.MeshPhysicalMaterial({color:0xD9123F, emissive:0xD9123F, emissiveIntensity:.15, roughness:.14, clearcoat:1, clearcoatRoughness:.04, envMapIntensity:1.1});
+const cap = new THREE.Mesh(new THREE.LatheGeometry(capProf, 64), capMat); cap.position.y = .352 * S; corps.add(cap);
+corps.position.y = 0;
+const H_B = .408 * S;                     // hauteur totale avec le bouchon
+
+// ---------- taille ----------
+let large = true, place = {x:0, y:0, s:1}, gamaTop = 0, vh = innerHeight, docH = 0;
+function taille(){
+  const W = innerWidth, H = innerHeight; vh = H; large = W > H * 1.05;
+  R.setSize(W, H, false);
+  const db = R.getDrawingBufferSize(new THREE.Vector2());
+  U.uRes.value.copy(db); tc.width = db.x; tc.height = db.y; dessinerTexte();
+  cam.aspect = W / H; cam.updateProjectionMatrix();
+  const hv = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * 7, wv = hv * cam.aspect;
+  if (large) { const s = Math.min(.8 * hv / H_B, wv * .36 / (2 * .0482 * S) / 3.2); place = {x:wv * .22, y:-H_B * s * .5 - hv * .01, s}; }
+  else { const s = .46 * hv / H_B; place = {x:wv * .1, y:-hv / 2 + hv * .045, s}; }
+  gamaTop = document.getElementById('gama').offsetTop;
+}
+addEventListener('resize', taille);
+
+// ---------- entrée : souris, toucher, salpicaduras ----------
+const cible = new THREE.Vector2(.7, .5);
+addEventListener('pointermove', e => cible.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight), {passive:true});
+let horloge = 0, avant = performance.now(), intro = calme ? 1 : 0, iS = 0, ressort = 0, vRessort = 0;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function salpica(x, y, a){
+  U.uS.value[iS].set(x, y, horloge, a); iS = (iS + 1) % NS; bloop(y);
+}
+addEventListener('pointerdown', e => {
+  if (e.target.closest('a,button,figure,video,audio,#age,#zoom,.carte,.collarines,.bascule')) return;
+  const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight;
+  ndc.set(x * 2 - 1, y * 2 - 1); ray.setFromCamera(ndc, cam);
+  const touche = bottle.visible && ray.intersectObject(gF).length > 0;
+  if (touche) { vRessort += 9; salpica(U.uC.value.x, U.uC.value.y + .05, 1.25); }
+  else salpica(x, y, 1);
+});
+
+// ---------- défilement : sabor activo, giro de la botella, la vague ----------
+let iTex = 3, xPal = 0;
+const cA = new THREE.Color(), cB = new THREE.Color(), cL = new THREE.Color(), cK = new THREE.Color(), v3 = new THREE.Vector3();
+// Dan 12 déc. : « bottles filled » : liquide coloré et dense, pas des bouteilles vides
+const LIQC = GAMA.map(g => new THREE.Color(...g.liq).lerp(hex(g.b), g.op > .7 ? 1 : .35).convertSRGBToLinear()), CAPC = GAMA.map(g => hex(g.cap).convertSRGBToLinear());   // r128 : les couleurs des matériaux sont linéaires
+function etat(){
+  // x : 0 = inicio, 1..7 = cada sabor centrado, 8 = contenido
+  const x = clamp((scrollY - gamaTop) / vh + 1, 0, 8);
+  const i = Math.min(Math.floor(x), 7), fr = x - i;
+  let k;
+  if (i >= 7) { k = lisse(.48, .52, fr); }               // 7 → 8 : la vague cache le changement
+  else k = lisse(.3, .7, fr);
+  const p0 = P[i], p1 = P[Math.min(i + 1, 8)];
+  cA.set(p0.a).lerp(cB.set(p1.a), k); U.uA.value.copy(cA);
+  cA.set(p0.b).lerp(cB.set(p1.b), k); U.uB.value.copy(cA);
+  U.uMulti.value = lerp(p0.multi, p1.multi, k);
+  U.uP.value = i >= 7 ? 1 - Math.abs(fr - .5) * 2 : 0;
+  U.uVis.value = 1 - lisse(.15, .7, x);
+  // botella : sabor = índice de la gama (el inicio muestra la Alborotao), giro de 360° entre dos sabores
+  const sab = j => j <= 0 ? 3 : j - 1;
+  let tour = 0, s0 = sab(i), s1 = sab(Math.min(i + 1, 7));
+  if (i < 7) { tour = lisse(.3, .7, fr); }
+  const sCur = tour < .5 ? s0 : s1;
+  if (sCur !== iTex) { iTex = sCur; etqMat.map = textures[iTex]; etqMat.needsUpdate = true; }
+  cL.copy(LIQC[s0]).lerp(LIQC[s1], tour); liqMat.color.copy(cL); liqMat.emissive.copy(cL).multiplyScalar(.3);
+  liqMat.opacity = lerp(GAMA[s0].op, GAMA[s1].op, tour);
+  cK.copy(CAPC[s0]).lerp(CAPC[s1], tour); capMat.color.copy(cK); capMat.emissive.copy(cK);
+  const sortie = lisse(7.05, 7.45, x);
+  return {tour, sortie, x};
+}
+
+function image(now){
+  const dt = Math.min(.05, (now - avant) / 1000); avant = now;
+  try { pas(dt); } catch (e) { console.error(e); secours(); return; }
+  requestAnimationFrame(image);
+}
+function pas(dt){
+  horloge += calme ? 0 : dt; U.uT.value = horloge;
+  intro = Math.min(1, intro + dt * .9); U.uI.value = 1 - Math.pow(1 - intro, 3);
+  U.uM.value.lerp(cible, calme ? 1 : .06);
+  const {tour, sortie} = etat();
+  // ressort (tape sur la botella)
+  vRessort += (-120 * ressort - 9 * vRessort) * dt; ressort += vRessort * dt;
+  const fl = calme ? 0 : Math.sin(horloge * 1.1) * .07;
+  const s = place.s * (.6 + .4 * U.uI.value) * (1 - sortie * .7);
+  bottle.position.set(place.x, place.y + fl * place.s + sortie * 3.5, 0);
+  bottle.scale.set(s * (1 - ressort * .04), s * (1 + ressort * .06), s * (1 - ressort * .04));
+  bottle.visible = sortie < .995;
+  const cibleRot = (U.uM.value.x - .5) * .8 + tour * Math.PI * 2 + (calme ? 0 : Math.sin(horloge * .5) * .12);
+  corps.rotation.y += (cibleRot - corps.rotation.y) * (calme ? 1 : .12);
+  bottle.rotation.z = (calme ? 0 : Math.sin(horloge * .7) * .03) + ressort * .03;
+  bottle.rotation.x = ((.5 - U.uM.value.y) * .25 - bottle.rotation.x) * .08 + bottle.rotation.x;
+  v3.set(0, H_B * .5, 0).applyMatrix4(bottle.matrixWorld).project(cam); U.uC.value.set(v3.x * .5 + .5, v3.y * .5 + .5);
+  R.clear(); R.render(sceneFond, camFond); R.clearDepth(); R.render(scene, cam);
+}
+window.__avance = sec => { for (let t = 0; t < sec; t += 1 / 30) pas(1 / 30); };   // pruebas sin GPU
+window.__salpica = (x, y) => salpica(x, y, 1);
+
+// ---------- chargement : des points qui deviennent la bouteille ----------
+const ch = document.getElementById('chargement'), cx = ch.getContext('2d');
+function chargement(fin){
+  if (calme || window.__test) { ch.remove(); fin(); return; }
+  const pr = Math.min(devicePixelRatio, 2); ch.width = innerWidth * pr; ch.height = innerHeight * pr;
+  const W = ch.width, H = ch.height, Rl = Math.min(W, H) * .2, sp = Rl / 13, pts = [];
+  const rTot = z => z > .352 ? .0128 : rOut(z);
+  for (let y = -Rl; y <= Rl; y += sp) for (let x = -Rl; x <= Rl; x += sp) {
+    const u = x / Rl, w = y / Rl; if (u * u + w * w > 1) continue;
+    const z = (1 - (y + Rl) / (2 * Rl)) * .43 - .01, xm = Math.abs(x) / (2 * Rl) * .43;
+    pts.push([x, y, z >= 0 && z <= .408 && xm <= rTot(z)]); }
+  const t0 = performance.now(); let fini = false;
+  const passer = () => { if (fini) return; fini = true; ch.style.opacity = 0; setTimeout(() => ch.remove(), 550); fin(); };
+  ch.addEventListener('pointerdown', passer);
+  (function boucle(n){
+    const t = (n - t0) / 1000, m = clamp((t - .45) / .75, 0, 1), e = m * m * (3 - 2 * m);
+    cx.fillStyle = '#D9123F'; cx.fillRect(0, 0, W, H);
+    cx.save(); cx.translate(W / 2, H / 2);
+    for (const [x, y, dans] of pts) { const tw = .75 + .25 * Math.sin(t * 6 + x * .05 + y * .07);
+      const s = sp * .28 * (dans ? 1 + .5 * e : 1 - e) * tw;
+      cx.fillStyle = dans ? '#FFFFFF' : '#FF48B0';
+      if (s > .2) { cx.beginPath(); cx.arc(x, y + (dans ? 0 : e * sp * 2), s, 0, 7); cx.fill(); } }
+    cx.restore();
+    if (t > 1.6) passer(); if (!fini) requestAnimationFrame(boucle);
+  })(t0);
+}
+taille();
+document.fonts.ready.then(() => { dessinerTexte(); taille(); });
+['italic 900 100px Sansita', '700 40px Comfortaa', '500 20px Jost'].forEach(f => document.fonts.load(f).then(dessinerTexte, () => {}));
+chargement(() => {});
+requestAnimationFrame(image);
+}
+
+// ---------- âge, sonido, jingle, bascule, visionneuse, révélations ----------
+const age = document.getElementById('age');
+let ok = false; try { ok = sessionStorage.getItem('cana-edad') === '1'; } catch (e) {}
+if (ok) age.remove();
+age.querySelector('.oui')?.addEventListener('click', () => { try { sessionStorage.setItem('cana-edad', '1'); } catch (e) {}
+  age.style.opacity = 0; setTimeout(() => age.remove(), 500); });
+age.querySelector('.non')?.addEventListener('click', () => {
+  age.querySelector('h2').textContent = 'Vuelve cuando seas mayor de edad.';
+  age.querySelector('p').textContent = 'Mientras tanto, nada de guaro. Este sitio es solo para mayores de 18 años.';
+  age.querySelector('.btns').remove(); });
+const bSon = document.getElementById('son');
+bSon.addEventListener('click', () => { sonOn = !sonOn; bSon.setAttribute('aria-pressed', sonOn); if (sonOn) bloop(.6); });
+const bJ = document.getElementById('jingle'), aJ = document.getElementById('aJingle');
+bJ.addEventListener('click', () => { if (aJ.paused) { aJ.play(); } else { aJ.pause(); } });
+aJ.addEventListener('play', () => { bJ.classList.add('joue'); bJ.setAttribute('aria-pressed', 'true'); bJ.querySelector('i').textContent = '❚❚'; });
+['pause', 'ended'].forEach(ev => aJ.addEventListener(ev, () => { bJ.classList.remove('joue'); bJ.setAttribute('aria-pressed', 'false'); bJ.querySelector('i').textContent = '▶'; }));
+const anuncios = document.getElementById('anuncios');
+anuncios.querySelectorAll('.bascule button').forEach(b => b.addEventListener('click', () => {
+  anuncios.classList.toggle('mode-jour', b.dataset.mode === 'jour');
+  anuncios.querySelectorAll('.bascule button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  anuncios.querySelectorAll('.rev').forEach(r => r.classList.add('vu')); }));
+const zoom = document.getElementById('zoom'), zImg = zoom.querySelector('img');
+function ouvrir(img){ zImg.src = img.currentSrc || img.src; zImg.alt = img.alt; zoom.classList.add('ouvert'); }
+document.querySelectorAll('.carte,.collarines img').forEach(c => {
+  const img = c.tagName === 'IMG' ? c : c.querySelector('img');
+  c.addEventListener('click', () => ouvrir(img));
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(img); } }); });
+zoom.addEventListener('click', () => zoom.classList.remove('ouvert'));
+addEventListener('keydown', e => { if (e.key === 'Escape') zoom.classList.remove('ouvert'); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rev').forEach((r, i) => { r.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(r); });
+}
+</script>
+</body>
+</html>
