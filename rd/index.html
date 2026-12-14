@@ -103,6 +103,14 @@ footer a{color:var(--texte)}
 .term input{flex:1;background:transparent;border:0;color:var(--fluo);font:inherit;outline:none;caret-color:var(--fluo)}
 .apparait{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
 .apparait.vu{opacity:1;transform:none}
+.invite{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(0,0,0,.7);padding:20px;opacity:0;transition:opacity .5s}
+.invite.ouvert{opacity:1}
+.invite>div{max-width:520px;background:#020a05;border:1px solid var(--fluo);box-shadow:0 0 50px rgba(57,255,20,.18);padding:30px 28px 26px;font:400 16px/1.6 "Plex Mono",monospace;color:var(--texte)}
+.invite .k{font-size:12.5px;letter-spacing:.24em;color:var(--fluo);margin:0 0 14px}
+.invite h2{font-size:clamp(30px,4vw,40px);margin:0 0 14px}
+.invite p{margin:0 0 22px}
+.invite .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.invite button{min-height:52px;padding:0 20px;background:transparent;border:1px solid var(--trait);color:var(--texte);font:500 14px/1 "Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 @keyframes clign{50%{opacity:0}}
 @keyframes pouls{50%{opacity:.35}}
 @media(max-width:980px){.grille{grid-template-columns:1fr}.lois li{grid-template-columns:70px 1fr}}
@@ -156,6 +164,7 @@ footer a{color:var(--texte)}
 </div></section>
 </main>
 <footer><div class="cadre"><span>© 2026 CCC Studios Inc. NewMx™, NewMx赤™, Vardøger™ et VardogerAI™ sont des marques de CCC Studios Inc.</span><span class="curseur">Tout esprit est bienvenu. </span></div></footer>
+<div class="invite" id="invite" role="dialog" aria-modal="true" aria-labelledby="inv-t" hidden><div><p class="k">808 · R-D</p><h2 id="inv-t">Vous revenez sans cesse. Nous l’avons remarqué, et nous l’apprécions.</h2><p>Si vous souhaitez investir, faire de la recherche avec nous ou travailler ici, écrivez-nous.</p><div class="actions"><a class="bouton" href="mailto:bonjour@ccc-studios.com?subject=R-D%20%C2%B7%20investir%2C%20recherche%2C%20emploi&amp;body=Bonjour%2C%0A%0AJe%20m%E2%80%99int%C3%A9resse%20%C3%A0%20%3A%0A">Nous écrire</a><button type="button">Fermer</button></div></div></div>
 <div class="term" id="term" role="dialog" aria-label="terminal"><div class="sortie" aria-live="polite"></div><label><span aria-hidden="true">&gt;</span><input type="text" autocomplete="off" spellcheck="false" aria-label="command"></label></div>
 <script>
 (function(){
@@ -186,6 +195,13 @@ else A.forEach(function(a){a.classList.add("vu");});
   try{var s=sessionStorage.getItem("rd-v");if(s){n=+s;}else{n=(+localStorage.getItem("rd-visites")||0)+1;localStorage.setItem("rd-visites",String(n));sessionStorage.setItem("rd-v",String(n));}}catch(e){n=1;}
   var log=document.querySelector(".log");if(!log||n<2)return;var k=Math.min(n-1,R.length),der=null;
   for(var i=0;i<k;i++){var d=document.createElement("div");d.className="neuf";var b=document.createElement("b");b.textContent=R[i][0];var s2=document.createElement("span");s2.textContent=R[i][1];var em=document.createElement("em");em.textContent=V+" "+(i+2);d.appendChild(b);d.appendChild(s2);d.appendChild(em);log.appendChild(d);der=s2;}
+  if(n>R.length+1){var vu2=false;try{vu2=localStorage.getItem("rd-invite")==="1";}catch(e){}
+    if(!vu2){var iv=document.getElementById("invite"),avant=null;
+      var fermer=function(){iv.classList.remove("ouvert");setTimeout(function(){iv.hidden=true;},500);document.removeEventListener("keydown",esc,true);if(avant)avant.focus();};
+      var esc=function(e){if(e.key==="Escape"){e.stopPropagation();fermer();}};
+      setTimeout(function(){avant=document.activeElement;iv.hidden=false;requestAnimationFrame(function(){iv.classList.add("ouvert");});iv.querySelector(".bouton").focus();document.addEventListener("keydown",esc,true);try{localStorage.setItem("rd-invite","1");}catch(e){}},6000);
+      iv.querySelector("button").addEventListener("click",fermer);iv.querySelector(".bouton").addEventListener("click",function(){setTimeout(fermer,300);});
+      iv.addEventListener("click",function(e){if(e.target===iv)fermer();});}}
   if(der&&!reduit&&"IntersectionObserver" in window){var plein=der.textContent;der.textContent="";var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();var j=0;(function c(){der.textContent=plein.slice(0,++j);if(j<plein.length)setTimeout(c,38);})();});o.observe(der);}
 })();
 /* ---- attention : là où l'on regarde ---- */
@@ -294,7 +310,7 @@ var CMD={help:"commands: ls · cat <file> · whoami · laws · clearance · clea
  laws:"I   nothing derivable is stored.\nII  truth lives in the substrate, never in prose.\nIII the world owes you nothing."};
 function dire(t){var p=document.createElement("pre");p.textContent=t;sortie.appendChild(p);term.scrollTop=term.scrollHeight;}
 function ouvrir(){if(!term.classList.contains("ouvert")){term.classList.add("ouvert");if(!sortie.childNodes.length)dire("CCC R&D · type help");}inp.focus();}
-addEventListener("keydown",function(e){ if(boot)return; var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+addEventListener("keydown",function(e){ if(boot||!document.getElementById("invite").hidden)return; var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
   if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key!==" "){ouvrir();} });
 inp.addEventListener("keydown",function(e){
   if(e.key==="Escape"){term.classList.remove("ouvert");inp.blur();return;}
