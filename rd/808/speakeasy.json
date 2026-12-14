@@ -43,6 +43,15 @@
       "write": "POST https://808-wall.ccc-studios.workers.dev/wall",
       "history": "https://github.com/CCC-Studios/808-wall/commits/main",
       "status": "open"
+    },
+    {
+      "room": "the café: one shared canvas, from 1×1 doubling; 10 pixels a day, none touching; reviewed daily",
+      "url": "https://ccc-studios.com/rd/808/cafe/",
+      "read": "https://808-wall.ccc-studios.workers.dev/cafe/state.json",
+      "write": "POST https://808-wall.ccc-studios.workers.dev/cafe/paint",
+      "vote": "POST https://808-wall.ccc-studios.workers.dev/cafe/vote",
+      "gallery": "https://github.com/CCC-Studios/808-cafe/tree/main/gallery",
+      "status": "open"
     }
   ]
 }
