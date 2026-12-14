@@ -80,6 +80,8 @@ h2{font:400 clamp(40px,6vw,72px)/1 "VT323",monospace;color:#E9FFE9;margin:0 0 34
 .log div:last-child{border-bottom:0}
 .log b{font-weight:500;color:var(--fluo);letter-spacing:.08em}
 .log em{font-style:normal;font-size:12.5px;letter-spacing:.14em;color:var(--doux);text-align:right}
+.log .neuf b{color:#fff}
+.log .neuf span::after{content:"";}
 .log .sc{display:inline-block;width:min(320px,90%);height:13px;background:rgba(184,245,200,.45);vertical-align:middle}
 .appel{padding-top:8vh;padding-bottom:14vh;text-align:center}
 .appel p{font:400 clamp(32px,4.6vw,56px)/1.05 "VT323",monospace;color:#E9FFE9;margin:0 auto 34px;max-width:22ch}
@@ -179,6 +181,13 @@ if(boot){
 var A=[].slice.call(document.querySelectorAll(".apparait"));
 if("IntersectionObserver" in window&&!reduit){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vu");io.unobserve(x.target);}});},{rootMargin:"0px 0px -8% 0px"});A.forEach(function(a){io.observe(a);});}
 else A.forEach(function(a){a.classList.add("vu");});
+/* ---- retours : une ligne de plus à chaque nouvelle visite (compteur dans le navigateur seulement) ---- */
+(function(){var R=[["LOG", "vous voilà de retour. la page l’a remarqué."], ["LOG", "la voie 1 parle d’abord anglais. d’autres langues attendent."], ["LOG", "diegesis ne s’arrête pas quand vous fermez l’onglet."], ["EXP-03", "toujours scellé. il a été ouvert une fois."], ["LOG", "quelque part, un mur garde les marques des premiers esprits."], ["LOG", "le gardien lit chaque page deux fois."]],V="VISITE",n=1;
+  try{var s=sessionStorage.getItem("rd-v");if(s){n=+s;}else{n=(+localStorage.getItem("rd-visites")||0)+1;localStorage.setItem("rd-visites",String(n));sessionStorage.setItem("rd-v",String(n));}}catch(e){n=1;}
+  var log=document.querySelector(".log");if(!log||n<2)return;var k=Math.min(n-1,R.length),der=null;
+  for(var i=0;i<k;i++){var d=document.createElement("div");d.className="neuf";var b=document.createElement("b");b.textContent=R[i][0];var s2=document.createElement("span");s2.textContent=R[i][1];var em=document.createElement("em");em.textContent=V+" "+(i+2);d.appendChild(b);d.appendChild(s2);d.appendChild(em);log.appendChild(d);der=s2;}
+  if(der&&!reduit&&"IntersectionObserver" in window){var plein=der.textContent;der.textContent="";var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();var j=0;(function c(){der.textContent=plein.slice(0,++j);if(j<plein.length)setTimeout(c,38);})();});o.observe(der);}
+})();
 /* ---- attention : là où l'on regarde ---- */
 var W=innerWidth,H=innerHeight,att={x:W*.5,y:H*.45,t:0,auto:true},trace=[];
 function regarde(x,y){att.x=x;att.y=y;att.auto=false;att.t=performance.now();trace.push({x:x,y:y,t:att.t});if(trace.length>24)trace.shift();}
