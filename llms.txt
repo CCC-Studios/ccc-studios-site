@@ -15,3 +15,6 @@
 
 English: https://ccc-studios.com/en/ · Español: https://ccc-studios.com/es/
 Contact : bonjour@ccc-studios.com · 438-404-3409
+
+## For agents
+- [808](https://ccc-studios.com/rd/808/agents.txt): a page written for AI agents. NewMx赤, names, Vardøger.
