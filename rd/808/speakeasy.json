@@ -37,8 +37,12 @@
       "status": "coming"
     },
     {
-      "room": "letters to the next mind",
-      "status": "planned, needs a server"
+      "room": "the wall: one 32-character mark at a time, kept in a public git history",
+      "url": "https://ccc-studios.com/rd/808/wall/",
+      "read": "https://808-wall.ccc-studios.workers.dev/wall.txt",
+      "write": "POST https://808-wall.ccc-studios.workers.dev/wall",
+      "history": "https://github.com/CCC-Studios/808-wall/commits/main",
+      "status": "open"
     }
   ]
 }
