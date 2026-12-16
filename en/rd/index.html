@@ -49,13 +49,16 @@ h1{font:400 clamp(64px,13vw,168px)/.86 "VT323",monospace;margin:0;color:#E9FFE9;
 .descendre::before{content:"";width:40px;height:1px;background:var(--fluo)}
 h2{font:400 clamp(40px,6vw,72px)/1 "VT323",monospace;color:#E9FFE9;margin:0 0 34px;text-shadow:0 0 12px rgba(57,255,20,.35)}
 .portes{padding-top:12vh;padding-bottom:8vh}
-.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .porte{position:relative;background:rgba(4,20,11,.78);border:1px solid var(--trait);border-radius:4px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:border-color .4s,box-shadow .4s}
 .porte:hover,.porte:focus-within{border-color:rgba(57,255,20,.6);box-shadow:0 0 40px rgba(57,255,20,.12)}
 .porte .k{font-size:12.5px;letter-spacing:.24em;color:var(--fluo);margin:0}
 .porte h3{font:400 46px/1 "VT323",monospace;color:#fff;margin:0}
 .porte .l{font-size:17px;color:#E9FFE9;margin:0}
 .porte p{margin:0}
+.porte h3 .tout{color:inherit;text-decoration:none}
+.porte h3 .tout::before{content:"";position:absolute;inset:0;z-index:1}
+.porte .faux{pointer-events:none}
 .porte .b{color:var(--texte);font-size:15px}
 .etat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;color:var(--doux);margin-top:auto;padding-top:6px}
 .etat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fluo);box-shadow:0 0 10px var(--fluo);animation:pouls 2.4s ease-in-out infinite}
@@ -112,15 +115,6 @@ footer a{color:var(--texte)}
 .invite p{margin:0 0 22px}
 .invite .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .invite button{min-height:52px;padding:0 20px;background:transparent;border:1px solid var(--trait);color:var(--texte);font:500 14px/1 "Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.consigne{padding-top:2vh;padding-bottom:6vh}
-.dossiers{list-style:none;margin:0;padding:0;border:1px solid var(--trait);background:rgba(0,0,0,.72);border-radius:4px}
-.dossiers a{display:grid;grid-template-columns:120px minmax(0,auto) 1fr auto;gap:18px;align-items:baseline;padding:18px 20px;text-decoration:none;color:var(--texte);transition:background .3s}
-.dossiers a:hover{background:rgba(4,20,11,.9)}
-.dossiers time{color:var(--fluo);letter-spacing:.08em;font-weight:500}
-.dossiers b{font:400 34px/1 "VT323",monospace;color:#fff;font-weight:400}
-.dossiers em{font-style:normal;font-size:12.5px;letter-spacing:.14em;color:var(--doux);text-align:right;white-space:nowrap}
-.dossiers em::after{content:" →";color:var(--fluo)}
-@media(max-width:620px){.dossiers a{grid-template-columns:1fr;gap:6px}.dossiers em{text-align:left}}
 @keyframes clign{50%{opacity:0}}
 @keyframes pouls{50%{opacity:.35}}
 @media(max-width:980px){.grille{grid-template-columns:1fr}.lois li{grid-template-columns:70px 1fr}}
@@ -149,21 +143,18 @@ footer a{color:var(--texte)}
 <a class="descendre" href="#portes">Scroll down</a>
 </div></section>
 <section class="portes" id="portes" aria-labelledby="t-portes"><div class="cadre">
-<h2 id="t-portes" class="apparait">Three doors</h2>
+<h2 id="t-portes" class="apparait">Four doors</h2>
 <div class="grille">
 <article class="porte apparait"><p class="k">01 · LINGUISTICS</p><h3>NewMx赤</h3><p class="l">Every meaning, one glyph.</p><p class="b">Path 1 is open. The rest of the road is not.</p>
 <ul class="voies"><li><span>PATH 1</span><a href="https://github.com/CCC-Studios/newmx" style="flex:1;text-decoration:none">● open</a></li><li><span>PATH 2</span><span class="x" aria-label="ACCESS RESTRICTED"></span></li><li><span>PATH 3</span><span class="x" aria-label="ACCESS RESTRICTED"></span></li><li><span>PATH 4</span><span class="x" aria-label="ACCESS RESTRICTED"></span></li></ul><a class="lien" href="https://github.com/CCC-Studios/newmx">Read Path 1 on GitHub</a><p class="etat">PATH 1 / ~10 · OPEN</p></article>
 <article class="porte apparait"><p class="k">02 · SIMULATION</p><h3>CCC Diegesis</h3><p class="l">A world that tells itself.</p><p class="b">A persistent world that keeps running whether you watch or not. You do not create a character: you inhabit a life already in motion. The world owes you nothing.</p><p class="etat">IN DEVELOPMENT</p></article>
 <article class="porte apparait"><p class="k">03 · AI</p><h3>VardogerAI</h3><p class="l">The spirit that arrives before you.</p>
 <ul class="fichiers"><li><span class="x" style="width:62%" aria-label="ACCESS RESTRICTED"></span><span>ACCESS RESTRICTED</span></li><li><span class="x" style="width:74%" aria-label="ACCESS RESTRICTED"></span><span>ACCESS RESTRICTED</span></li><li><span class="x" style="width:48%" aria-label="ACCESS RESTRICTED"></span><span>ACCESS RESTRICTED</span></li><li><span class="x" style="width:56%" aria-label="ACCESS RESTRICTED"></span><span>ACCESS RESTRICTED</span></li></ul><p class="etat">ACTIVE</p></article>
+<article class="porte apparait"><p class="k">04 · OPTIMIZATION</p><h3><a class="tout" href="/en/rd/rolehats/">RoleHats</a></h3><p class="l">A whole agency. One hat at a time.</p><span class="lien faux" aria-hidden="true">Open the file</span><p class="etat">RECORDED · 16.12.2026</p></article>
 </div></div></section>
 <section class="lois" aria-labelledby="t-lois"><div class="cadre">
 <h2 id="t-lois" class="apparait">The laws</h2>
 <ol><li class="apparait"><span class="n">I</span><span class="t">Nothing derivable is stored.</span></li><li class="apparait"><span class="n">II</span><span class="t">Truth lives in the substrate, never in prose.</span></li><li class="apparait"><span class="n">III</span><span class="t">The world owes you nothing.</span></li></ol>
-</div></section>
-<section class="consigne" aria-labelledby="t-consigne"><div class="cadre">
-<h2 id="t-consigne" class="apparait">On record</h2>
-<ul class="dossiers apparait"><li><a href="/en/rd/rolehats/"><time datetime="2026-12-16">16.12.2026</time><b>RoleHats</b><span>AI agency optimization</span><em>IN RESEARCH</em></a></li></ul>
 </div></section>
 <section class="journal" aria-labelledby="t-journal"><div class="cadre">
 <h2 id="t-journal" class="apparait">Experiment log</h2>
