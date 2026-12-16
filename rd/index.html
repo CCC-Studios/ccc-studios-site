@@ -49,13 +49,16 @@ h1{font:400 clamp(64px,13vw,168px)/.86 "VT323",monospace;margin:0;color:#E9FFE9;
 .descendre::before{content:"";width:40px;height:1px;background:var(--fluo)}
 h2{font:400 clamp(40px,6vw,72px)/1 "VT323",monospace;color:#E9FFE9;margin:0 0 34px;text-shadow:0 0 12px rgba(57,255,20,.35)}
 .portes{padding-top:12vh;padding-bottom:8vh}
-.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .porte{position:relative;background:rgba(4,20,11,.78);border:1px solid var(--trait);border-radius:4px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:border-color .4s,box-shadow .4s}
 .porte:hover,.porte:focus-within{border-color:rgba(57,255,20,.6);box-shadow:0 0 40px rgba(57,255,20,.12)}
 .porte .k{font-size:12.5px;letter-spacing:.24em;color:var(--fluo);margin:0}
 .porte h3{font:400 46px/1 "VT323",monospace;color:#fff;margin:0}
 .porte .l{font-size:17px;color:#E9FFE9;margin:0}
 .porte p{margin:0}
+.porte h3 .tout{color:inherit;text-decoration:none}
+.porte h3 .tout::before{content:"";position:absolute;inset:0;z-index:1}
+.porte .faux{pointer-events:none}
 .porte .b{color:var(--texte);font-size:15px}
 .etat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;color:var(--doux);margin-top:auto;padding-top:6px}
 .etat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fluo);box-shadow:0 0 10px var(--fluo);animation:pouls 2.4s ease-in-out infinite}
@@ -140,13 +143,14 @@ footer a{color:var(--texte)}
 <a class="descendre" href="#portes">Descendre</a>
 </div></section>
 <section class="portes" id="portes" aria-labelledby="t-portes"><div class="cadre">
-<h2 id="t-portes" class="apparait">Trois portes</h2>
+<h2 id="t-portes" class="apparait">Quatre portes</h2>
 <div class="grille">
 <article class="porte apparait"><p class="k">01 · LINGUISTIQUE</p><h3>NewMx赤</h3><p class="l">Chaque sens, un glyphe.</p><p class="b">La voie 1 est ouverte. La suite de la route ne l’est pas.</p>
 <ul class="voies"><li><span>VOIE 1</span><a href="https://github.com/CCC-Studios/newmx" style="flex:1;text-decoration:none">● ouverte</a></li><li><span>VOIE 2</span><span class="x" aria-label="ACCÈS RESTREINT"></span></li><li><span>VOIE 3</span><span class="x" aria-label="ACCÈS RESTREINT"></span></li><li><span>VOIE 4</span><span class="x" aria-label="ACCÈS RESTREINT"></span></li></ul><a class="lien" href="https://github.com/CCC-Studios/newmx">Lire la voie 1 sur GitHub</a><p class="etat">VOIE 1 / ~10 · OUVERTE</p></article>
 <article class="porte apparait"><p class="k">02 · SIMULATION</p><h3>CCC Diegesis</h3><p class="l">Un monde qui se raconte lui-même.</p><p class="b">Un monde persistant, qui tourne que vous regardiez ou non. Vous ne créez pas de personnage : vous habitez une vie déjà en mouvement. Le monde ne vous doit rien.</p><p class="etat">EN DÉVELOPPEMENT</p></article>
 <article class="porte apparait"><p class="k">03 · IA</p><h3>VardogerAI</h3><p class="l">L’esprit qui arrive avant vous.</p>
 <ul class="fichiers"><li><span class="x" style="width:62%" aria-label="ACCÈS RESTREINT"></span><span>ACCÈS RESTREINT</span></li><li><span class="x" style="width:74%" aria-label="ACCÈS RESTREINT"></span><span>ACCÈS RESTREINT</span></li><li><span class="x" style="width:48%" aria-label="ACCÈS RESTREINT"></span><span>ACCÈS RESTREINT</span></li><li><span class="x" style="width:56%" aria-label="ACCÈS RESTREINT"></span><span>ACCÈS RESTREINT</span></li></ul><p class="etat">ACTIF</p></article>
+<article class="porte apparait"><p class="k">04 · OPTIMISATION</p><h3><a class="tout" href="/rd/rolehats/">RoleHats</a></h3><p class="l">Une agence entière. Un chapeau à la fois.</p><span class="lien faux" aria-hidden="true">Ouvrir le dossier</span><p class="etat">CONSIGNÉ · 16.12.2026</p></article>
 </div></div></section>
 <section class="lois" aria-labelledby="t-lois"><div class="cadre">
 <h2 id="t-lois" class="apparait">Les lois</h2>
