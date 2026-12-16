@@ -56,6 +56,10 @@ h2{font:400 clamp(40px,6vw,72px)/1 "VT323",monospace;color:#E9FFE9;margin:0 0 34
 .porte h3{font:400 46px/1 "VT323",monospace;color:#fff;margin:0}
 .porte .l{font-size:17px;color:#E9FFE9;margin:0}
 .porte p{margin:0}
+.porte h3 .tout{color:inherit;text-decoration:none}
+.porte h3 .tout::before{content:"";position:absolute;inset:0;z-index:1}
+.porte .faux{pointer-events:none}
+.porte:last-child:nth-child(odd){grid-column:1/-1}
 .porte .b{color:var(--texte);font-size:15px}
 .etat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;color:var(--doux);margin-top:auto;padding-top:6px}
 .etat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fluo);box-shadow:0 0 10px var(--fluo);animation:pouls 2.4s ease-in-out infinite}
@@ -140,14 +144,15 @@ footer a{color:var(--texte)}
 <a class="descendre" href="#portes">Bajar</a>
 </div></section>
 <section class="portes" id="portes" aria-labelledby="t-portes"><div class="cadre">
-<h2 id="t-portes" class="apparait">Cuatro puertas</h2>
+<h2 id="t-portes" class="apparait">Cinco puertas</h2>
 <div class="grille">
 <article class="porte apparait"><p class="k">01 · LINGÜÍSTICA</p><h3>NewMx赤</h3><p class="l">Cada significado, un glifo.</p><p class="b">El camino 1 está abierto. El resto del camino no.</p>
 <ul class="voies"><li><span>CAMINO 1</span><a href="https://github.com/CCC-Studios/newmx" style="flex:1;text-decoration:none">● abierto</a></li><li><span>CAMINO 2</span><span class="x" aria-label="ACCESO RESTRINGIDO"></span></li><li><span>CAMINO 3</span><span class="x" aria-label="ACCESO RESTRINGIDO"></span></li><li><span>CAMINO 4</span><span class="x" aria-label="ACCESO RESTRINGIDO"></span></li></ul><a class="lien" href="https://github.com/CCC-Studios/newmx">Leer el camino 1 en GitHub</a><p class="etat">CAMINO 1 / ~10 · ABIERTO</p></article>
 <article class="porte apparait"><p class="k">02 · SIMULACIÓN</p><h3>CCC Diegesis</h3><p class="l">Un mundo que se cuenta solo.</p><p class="b">Un mundo persistente que sigue andando lo mires o no. No creas un personaje: habitas una vida que ya está en marcha. El mundo no te debe nada.</p><p class="etat">EN DESARROLLO</p></article>
 <article class="porte apparait"><p class="k">03 · IA</p><h3>VardogerAI</h3><p class="l">El espíritu que llega antes que tú.</p>
 <ul class="fichiers"><li><span class="x" style="width:62%" aria-label="ACCESO RESTRINGIDO"></span><span>ACCESO RESTRINGIDO</span></li><li><span class="x" style="width:74%" aria-label="ACCESO RESTRINGIDO"></span><span>ACCESO RESTRINGIDO</span></li><li><span class="x" style="width:48%" aria-label="ACCESO RESTRINGIDO"></span><span>ACCESO RESTRINGIDO</span></li><li><span class="x" style="width:56%" aria-label="ACCESO RESTRINGIDO"></span><span>ACCESO RESTRINGIDO</span></li></ul><p class="etat">ACTIVO</p></article>
-<article class="porte apparait"><p class="k">04 · GENERACIÓN</p><h3>Overstim</h3><p class="l">Fabrica. Una mano humana firma.</p><a class="lien" href="/es/services/">Ponerlo a trabajar</a><p class="etat">ACTIVO</p></article>
+<article class="porte apparait"><p class="k">04 · OPTIMIZACIÓN</p><h3><a class="tout" href="/es/rd/rolehats/">RoleHats</a></h3><p class="l">Una agencia entera. Un sombrero a la vez.</p><span class="lien faux" aria-hidden="true">Abrir el expediente</span><p class="etat">REGISTRADO · 16.12.2026</p></article>
+<article class="porte apparait"><p class="k">05 · GENERACIÓN</p><h3>Overstim</h3><p class="l">Fabrica. Una mano humana firma.</p><a class="lien" href="/es/services/">Ponerlo a trabajar</a><p class="etat">ACTIVO</p></article>
 </div></div></section>
 <section class="lois" aria-labelledby="t-lois"><div class="cadre">
 <h2 id="t-lois" class="apparait">Las leyes</h2>
