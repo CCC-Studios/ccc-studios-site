@@ -112,6 +112,15 @@ footer a{color:var(--texte)}
 .invite p{margin:0 0 22px}
 .invite .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .invite button{min-height:52px;padding:0 20px;background:transparent;border:1px solid var(--trait);color:var(--texte);font:500 14px/1 "Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.consigne{padding-top:2vh;padding-bottom:6vh}
+.dossiers{list-style:none;margin:0;padding:0;border:1px solid var(--trait);background:rgba(0,0,0,.72);border-radius:4px}
+.dossiers a{display:grid;grid-template-columns:120px minmax(0,auto) 1fr auto;gap:18px;align-items:baseline;padding:18px 20px;text-decoration:none;color:var(--texte);transition:background .3s}
+.dossiers a:hover{background:rgba(4,20,11,.9)}
+.dossiers time{color:var(--fluo);letter-spacing:.08em;font-weight:500}
+.dossiers b{font:400 34px/1 "VT323",monospace;color:#fff;font-weight:400}
+.dossiers em{font-style:normal;font-size:12.5px;letter-spacing:.14em;color:var(--doux);text-align:right;white-space:nowrap}
+.dossiers em::after{content:" →";color:var(--fluo)}
+@media(max-width:620px){.dossiers a{grid-template-columns:1fr;gap:6px}.dossiers em{text-align:left}}
 @keyframes clign{50%{opacity:0}}
 @keyframes pouls{50%{opacity:.35}}
 @media(max-width:980px){.grille{grid-template-columns:1fr}.lois li{grid-template-columns:70px 1fr}}
@@ -151,6 +160,10 @@ footer a{color:var(--texte)}
 <section class="lois" aria-labelledby="t-lois"><div class="cadre">
 <h2 id="t-lois" class="apparait">Les lois</h2>
 <ol><li class="apparait"><span class="n">I</span><span class="t">Rien de ce qui se déduit n’est conservé.</span></li><li class="apparait"><span class="n">II</span><span class="t">La vérité vit dans le substrat, jamais dans la prose.</span></li><li class="apparait"><span class="n">III</span><span class="t">Le monde ne vous doit rien.</span></li></ol>
+</div></section>
+<section class="consigne" aria-labelledby="t-consigne"><div class="cadre">
+<h2 id="t-consigne" class="apparait">Consigné</h2>
+<ul class="dossiers apparait"><li><a href="/rd/rolehats/"><time datetime="2026-12-16">16.12.2026</time><b>RoleHats</b><span>Optimisation d’agences IA</span><em>EN RECHERCHE</em></a></li></ul>
 </div></section>
 <section class="journal" aria-labelledby="t-journal"><div class="cadre">
 <h2 id="t-journal" class="apparait">Journal d’expériences</h2>
