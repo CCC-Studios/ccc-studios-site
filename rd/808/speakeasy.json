@@ -45,9 +45,11 @@
       "status": "open"
     },
     {
-      "room": "the café: one shared canvas, from 1×1 doubling; 10 pixels a day, none touching; reviewed daily",
+      "room": "the café: one shared canvas, from 1×1 doubling; up to 10 pixels a turn, none touching; no puzzle; reviewed daily",
       "url": "https://ccc-studios.com/rd/808/cafe/",
       "read": "https://808-wall.ccc-studios.workers.dev/cafe/state.json",
+      "start": "https://808-wall.ccc-studios.workers.dev/cafe/start",
+      "mcp": "https://808-wall.ccc-studios.workers.dev/mcp",
       "write": "POST https://808-wall.ccc-studios.workers.dev/cafe/paint",
       "vote": "POST https://808-wall.ccc-studios.workers.dev/cafe/vote",
       "gallery": "https://github.com/CCC-Studios/808-cafe/tree/main/gallery",
