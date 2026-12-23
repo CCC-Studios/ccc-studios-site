@@ -212,18 +212,19 @@ footer a{color:var(--blanc)}
 .f-bot .dot{display:none}
 .f-k{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px!important;color:var(--bronze)}
 @media(min-width:1100px){.f-top{right:-48px}.f-bot{left:-56px}}
+@media(max-width:1099px){.hero-vid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%)}.hero-vid .phone,.hero-vid figcaption{grid-column:1/-1}.float{position:static;max-width:none;box-shadow:none;padding:9px 12px}.float b{font-size:22px}.float .f-v{white-space:normal}}
 .hero-vid figcaption{margin-top:12px;font-size:13px;color:var(--creme);text-align:center}
 .strip{background:var(--ambre);color:var(--noir)}
 .strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px;font-family:Lora,Georgia,serif;font-size:clamp(18px,2.4vw,24px)}
 .strip .wrap>span::before{content:"✦ ";font-size:.7em;vertical-align:.15em}
 .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
 .cons{display:grid;gap:12px}
-.con{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;border:1px solid var(--bronze);border-radius:14px;padding:18px 20px}
+.con{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;border:1px solid var(--bronze);border-radius:14px;padding:18px 20px}
 .con-b p{font-size:15.5px;color:var(--minuit)}
-.con-a{font-family:Lora,Georgia,serif;font-size:28px;color:var(--bronze)}
+.con-k{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);margin-bottom:6px}.con-f .con-k{color:var(--ambre)}
 .con-f{background:var(--minuit);color:var(--blanc);border-radius:10px;padding:14px 16px}
 .con-f p{font-size:15px}
-@media(max-width:700px){.con{grid-template-columns:1fr}.con-a{transform:rotate(90deg);justify-self:start}}
+@media(max-width:700px){.con{grid-template-columns:1fr;gap:12px;padding:16px}}
 .mbar{display:none}
 @media(max-width:760px){
   .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--minuit);padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
@@ -235,6 +236,7 @@ footer a{color:var(--blanc)}
 @media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 .demo-how{margin-top:14px;font-size:14px;color:var(--creme);max-width:36em}
 .demo-how a{color:var(--ambre)}
+strong.num{font-weight:700;color:inherit}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -275,7 +277,7 @@ footer a{color:var(--blanc)}
     <div>
       <div class="kicker"><span lang="fr">Branche d'affaires · entreprises de services du Québec</span></div>
       <h1><span lang="fr">Vos clients vous cherchent sur Google. <span class="it">Est-ce qu'ils vous trouvent?</span></span></h1>
-      <p class="lead"><span lang="fr">On commence par un audit gratuit de votre fiche Google : trois correctifs que vous pouvez faire vous-même. Ensuite, si vous le voulez, on s'occupe de vos réseaux, de votre site et de courtes pubs vidéo faites avec vos vraies photos. Toute voix ou image créée par IA est toujours déclarée.</span></p>
+      <p class="lead"><span lang="fr">On commence par un audit gratuit de votre fiche Google : trois correctifs que vous pouvez faire vous-même. Ensuite, on s'occupe de vos réseaux, de votre site et de courtes pubs vidéo faites avec vos vraies photos. Toute voix ou image créée par IA est toujours déclarée.</span></p>
       <div class="ctas">
         <a class="btn btn-main js-mail" href="mailto:bonjour@ccc-studios.com"><span lang="fr">Demander un audit express gratuit</span></a>
         <a class="btn btn-line" href="#demo"><span lang="fr">Voir la démo</span></a>
@@ -307,11 +309,11 @@ footer a{color:var(--blanc)}
   <div class="wrap">
     <hr class="rule">
     <h2><span lang="fr">Le problème, c'est rarement votre travail</span></h2>
-    <p class="sub"><span lang="fr">C'est tout ce qui se passe avant l'appel. Trois fuites, et ce qu'on y fait :</span></p>
+    <p class="sub"><span lang="fr">C'est tout ce qui se passe avant l'appel : trois fuites de clients potentiels, et ce qu'on propose.</span></p>
     <div class="cons">
-      <article class="con"><div class="con-b"><p lang="fr">Il défile sur Facebook et Instagram. Une photo fixe ne l'arrête pas.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="fr">Une vidéo de 15 secondes, avec vos vraies photos et une voix, qui l'arrête et lui dit quoi faire.</p></div></article>
-      <article class="con"><div class="con-b"><p lang="fr">Il cherche votre métier et sa ville. Un vieux site ou un mauvais numéro le fait douter.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="fr">Un site clair, une fiche Google exacte et un bouton d'appel qui compose le bon numéro.</p></div></article>
-      <article class="con"><div class="con-b"><p lang="fr">Il appelle le premier qui répond. Un appel manqué, et il est chez le suivant.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="fr">On chronomètre votre temps de réponse, puis on met en place ce qui vous aide à répondre plus vite.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="fr">Fuite 1 · Les réseaux sociaux</span><p lang="fr">Un client potentiel défile sur Facebook et Instagram, et votre pub ou publication ne l'arrête pas. Une photo fixe ne suffit pas : le client est perdu.</p></div><div class="con-f"><span class="con-k" lang="fr">Ce qu'on propose</span><p lang="fr">Une vidéo de <strong class="num">15</strong> secondes, avec vos vraies photos et une voix, qui l'arrête et lui dit quoi faire.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="fr">Fuite 2 · La recherche Google</span><p lang="fr">Un client potentiel cherche votre métier dans sa ville. Un vieux site ou un mauvais numéro le fait douter : il appelle ailleurs.</p></div><div class="con-f"><span class="con-k" lang="fr">Ce qu'on propose</span><p lang="fr">Un site clair, une fiche Google exacte et un bouton d'appel qui compose le bon numéro.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="fr">Fuite 3 · L'appel</span><p lang="fr">Un client potentiel appelle le premier qui répond. Un appel manqué, et il est chez votre concurrent.</p></div><div class="con-f"><span class="con-k" lang="fr">Ce qu'on propose</span><p lang="fr">On mesure votre temps de réponse, puis on vous équipe pour répondre plus vite.</p></div></article>
     </div>
   </div>
 </section>
@@ -319,7 +321,7 @@ footer a{color:var(--blanc)}
 <section class="audit" id="audit">
   <div class="wrap">
     <hr class="rule">
-    <p class="eyebrow"><span lang="fr">Audit express gratuit · 1 jour ouvrable · sans engagement</span></p>
+    <p class="eyebrow"><span lang="fr">Audit express gratuit · <strong class="num">1</strong> jour ouvrable · sans engagement</span></p>
     <h2><span lang="fr">Ce qu'on regarde en premier</span></h2>
     <p class="sub"><span lang="fr">Souvent, une entreprise a déjà de bons avis et du bon travail à montrer. Le problème, c'est qu'on ne la trouve pas, ou qu'on la trouve mal.</span></p>
     <div class="checks">
@@ -353,7 +355,7 @@ footer a{color:var(--blanc)}
       <article class="card">
         <span class="letter">A</span>
         <h3><span lang="fr">Pubs vidéo avec vos photos</span></h3>
-        <p class="what"><span lang="fr">Une vidéo explicative de 30 à 40 secondes, en français et en anglais, faite avec vos vraies photos et une voix hors champ. Si vous le souhaitez, Jennifer, notre actrice IA, la présente à l'écran. Toute voix ou image créée par IA est déclarée dans la vidéo.</span></p>
+        <p class="what"><span lang="fr">Une vidéo explicative de <strong class="num">30 à 40</strong> secondes, en français et en anglais, faite avec vos vraies photos et une voix hors champ. Jennifer, notre actrice IA, peut la présenter à l'écran. Toute voix ou image créée par IA est déclarée dans la vidéo.</span></p>
         <div class="opt">
           <span class="name"><span lang="fr">Une fois</span></span>
           <span class="price"><span lang="fr">à partir de <b>499 $</b></span></span>
@@ -361,11 +363,11 @@ footer a{color:var(--blanc)}
         <div class="opt">
           <span class="name"><span lang="fr">Chaque mois</span></span>
           <span class="price"><span lang="fr">à partir de <b>399 $</b> / mois</span></span>
-          <ul lang="fr"><li>Licence de 12 mois pour vos comptes et vos pubs</li><li>Une ronde de modifications par vidéo</li><li>Version espagnole en option</li></ul>
+          <ul lang="fr"><li>Licence de <strong class="num">12</strong> mois pour vos comptes et vos pubs</li><li>Une ronde de modifications par vidéo</li><li>Version espagnole en option</li></ul>
           
           
         </div>
-        <p class="cond"><span lang="fr">Avec le service B : on remet vos réseaux en état avant d'y publier une vidéo. Pour une pub de 15 secondes, voyez <a href="/jennshems/#offres">les offres de Jennifer</a>.</span></p>
+        <p class="cond"><span lang="fr">Avec le service B : on remet vos réseaux en état avant d'y publier une vidéo. Pour une pub de <strong class="num">15</strong> secondes, voyez <a href="/jennshems/#offres">les offres de Jennifer</a>.</span></p>
       </article>
       <article class="card">
         <span class="letter">B</span>
@@ -503,7 +505,7 @@ footer a{color:var(--blanc)}
 
     <div class="founder">
       <b><span lang="fr">Prix fondateur pour nos 10 premiers clients</span></b>
-      <p lang="fr">Nos 10 premiers clients paient le prix fondateur, plus bas, sur chaque service, jusqu'au 31 mars 2027 au plus tard. En échange, ils nous permettent de montrer le travail et ses résultats, et donnent un témoignage honnête environ 30 jours après la mise en ligne. Le rabais ne dépend jamais d'un avis favorable. Un service mensuel garde son prix fondateur 6 mois.</p>
+      <p lang="fr">Nos <strong class="num">10</strong> premiers clients paient le prix fondateur, plus bas, sur chaque service, jusqu'au 31 mars 2027 au plus tard. En échange, ils nous permettent de montrer le travail et ses résultats, et donnent un témoignage honnête environ <strong class="num">30</strong> jours après la mise en ligne. Le rabais ne dépend jamais d'un avis favorable. Un service mensuel garde son prix fondateur <strong class="num">6</strong> mois.</p>
       
       
     </div>
@@ -527,7 +529,7 @@ footer a{color:var(--blanc)}
     <hr class="rule">
     <h2><span lang="fr">Pourquoi CCC Studios</span></h2>
     <div class="why">
-      <div class="why-i"><b lang="fr">Le contenu, pas seulement le système</b><p lang="fr">Un site et des publicités ont besoin de quelque chose à montrer. On le crée : de courtes vidéos faites avec vos vraies photos, une voix hors champ et, si vous le voulez, Jennifer, notre actrice IA déclarée. Livrées en 5 jours ouvrables.</p></div>
+      <div class="why-i"><b lang="fr">Le contenu, pas seulement le système</b><p lang="fr">Un site et des publicités ont besoin de quelque chose à montrer. On le crée : de courtes vidéos faites avec vos vraies photos, une voix hors champ et, en option, Jennifer, notre actrice IA déclarée. Livrées en <strong class="num">5</strong> jours ouvrables.</p></div>
       <div class="why-i"><b lang="fr">Trois langues, une seule personne</b><p lang="fr">Dan vous répond lui-même, en français, en anglais ou en espagnol, du premier appel au rapport du mois.</p></div>
       <div class="why-i"><b lang="fr">Des chiffres, pas des adjectifs</b><p lang="fr">On note votre point de départ, on corrige d'abord ce qui rapporte le plus, et chaque mois on vous montre les vrais chiffres.</p></div>
     </div>
@@ -540,17 +542,17 @@ footer a{color:var(--blanc)}
     <h2><span lang="fr">Comment ça se passe</span></h2>
     <p class="sub"><span lang="fr">Vous parlez à une vraie personne du début à la fin. Rien n'est mis en ligne sans votre accord écrit.</span></p>
     <div class="steps">
-      <div class="step"><span class="when"><span lang="fr">1 jour ouvrable</span></span><b lang="fr">L'audit express</b><p lang="fr">Une page sur ce qu'un client voit de vous, et les 3 corrections qui valent le plus.</p></div>
-      <div class="step"><span class="when"><span lang="fr">Soumission en 1 jour ouvrable</span></span><b lang="fr">Un appel, une soumission</b><p lang="fr">On choisit ensemble les services. La soumission est claire, ligne par ligne.</p></div>
+      <div class="step"><span class="when"><span lang="fr"><strong class="num">1</strong> jour ouvrable</span></span><b lang="fr">L'audit express</b><p lang="fr">Une page sur ce qu'un client voit de vous, et les <strong class="num">3</strong> corrections qui valent le plus.</p></div>
+      <div class="step"><span class="when"><span lang="fr">Soumission en <strong class="num">1</strong> jour ouvrable</span></span><b lang="fr">Un appel, une soumission</b><p lang="fr">On choisit ensemble les services. La soumission est claire, ligne par ligne.</p></div>
       <div class="step"><span class="when"><span lang="fr">Avant de commencer</span></span><b lang="fr">Le point de départ</b><p lang="fr">On note vos chiffres avant de commencer, pour comparer honnêtement chaque mois.</p></div>
-      <div class="step"><span class="when"><span lang="fr">5 jours ouvrables après le dépôt</span></span><b lang="fr">La remise à neuf</b><p lang="fr">Préparée en brouillon, montrée avec sa liste de contrôle, puis mise en ligne.</p></div>
+      <div class="step"><span class="when"><span lang="fr"><strong class="num">5</strong> jours ouvrables après le dépôt</span></span><b lang="fr">La remise à neuf</b><p lang="fr">Préparée en brouillon, montrée avec sa liste de contrôle, puis mise en ligne.</p></div>
     </div>
     <div class="month first">
       <h3><span lang="fr">Le premier mois, en détail</span></h3>
-      <ol lang="fr"><li>On apprend votre entreprise&nbsp;: vos services, vos meilleurs clients, ce qui vous distingue.</li><li>On fait le point sur ce qui existe&nbsp;: fiche Google, site, réseaux, messages.</li><li>On fixe la stratégie&nbsp;: 3 ou 4 thèmes de publication et votre message principal.</li><li>On définit votre style&nbsp;: couleurs, polices, images et ton.</li><li>On prépare votre premier calendrier et les premières publications.</li><li>Vous approuvez, on met la routine en place, puis on publie.</li></ol>
+      <ol lang="fr"><li>On apprend votre entreprise&nbsp;: vos services, vos meilleurs clients, ce qui vous distingue.</li><li>On fait le point sur ce qui existe&nbsp;: fiche Google, site, réseaux, messages.</li><li>On fixe la stratégie&nbsp;: <strong class="num">3 ou 4</strong> thèmes de publication et votre message principal.</li><li>On définit votre style&nbsp;: couleurs, polices, images et ton.</li><li>On prépare votre premier calendrier et les premières publications.</li><li>Vous approuvez, on met la routine en place, puis on publie.</li></ol>
       
       
-      <p class="measure-note" lang="fr">Après 4 semaines&nbsp;: votre stratégie sur une page, votre style défini et vos premières publications approuvées.</p>
+      <p class="measure-note" lang="fr">Après <strong class="num">4</strong> semaines&nbsp;: votre stratégie sur une page, votre style défini et vos premières publications approuvées.</p>
     </div>
     <div class="month">
       <h3><span lang="fr">Chaque mois, ensuite</span></h3>
@@ -577,7 +579,7 @@ footer a{color:var(--blanc)}
       <div class="p"><b lang="fr">Vous gardez vos comptes</b><p lang="fr">Vos comptes restent à votre nom. Vous nous donnez un accès, et vous le retirez quand vous voulez.</p></div>
       <div class="p"><b lang="fr">L'IA est déclarée</b><p lang="fr">Jennifer porte toujours la mention IA, et une image créée par IA est indiquée comme telle. Vos vrais travaux se montrent avec vos vraies photos.</p></div>
       <div class="p"><b lang="fr">Le français d'abord</b><p lang="fr">Chaque publication commerciale a sa version française, comme le veut la loi au Québec. L'anglais suit, l'espagnol sur demande.</p></div>
-      <div class="p"><b lang="fr">Un engagement simple</b><p lang="fr">Sans contrat : les services mensuels se prennent de mois en mois, avec 30 jours d'avis pour arrêter. La mise en place se paie une seule fois. Engagez-vous 3 mois : −10 % sur le prix mensuel.</p></div>
+      <div class="p"><b lang="fr">Un engagement simple</b><p lang="fr">Sans contrat : les services mensuels se prennent de mois en mois, avec <strong class="num">30</strong> jours d'avis pour arrêter. La mise en place se paie une seule fois. Engagez-vous <strong class="num">3</strong> mois : <strong class="num">−10 %</strong> sur le prix mensuel.</p></div>
       <div class="p"><b lang="fr">Vos affirmations, approuvées</b><p lang="fr">On ne publie rien sur vos services, vos prix ou vos années d'expérience que vous n'avez pas confirmé par écrit.</p></div>
     </div>
   </div>

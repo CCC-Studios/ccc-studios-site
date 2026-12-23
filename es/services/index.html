@@ -212,18 +212,19 @@ footer a{color:var(--blanc)}
 .f-bot .dot{display:none}
 .f-k{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px!important;color:var(--bronze)}
 @media(min-width:1100px){.f-top{right:-48px}.f-bot{left:-56px}}
+@media(max-width:1099px){.hero-vid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%)}.hero-vid .phone,.hero-vid figcaption{grid-column:1/-1}.float{position:static;max-width:none;box-shadow:none;padding:9px 12px}.float b{font-size:22px}.float .f-v{white-space:normal}}
 .hero-vid figcaption{margin-top:12px;font-size:13px;color:var(--creme);text-align:center}
 .strip{background:var(--ambre);color:var(--noir)}
 .strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px;font-family:Lora,Georgia,serif;font-size:clamp(18px,2.4vw,24px)}
 .strip .wrap>span::before{content:"✦ ";font-size:.7em;vertical-align:.15em}
 .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
 .cons{display:grid;gap:12px}
-.con{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;border:1px solid var(--bronze);border-radius:14px;padding:18px 20px}
+.con{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;border:1px solid var(--bronze);border-radius:14px;padding:18px 20px}
 .con-b p{font-size:15.5px;color:var(--minuit)}
-.con-a{font-family:Lora,Georgia,serif;font-size:28px;color:var(--bronze)}
+.con-k{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);margin-bottom:6px}.con-f .con-k{color:var(--ambre)}
 .con-f{background:var(--minuit);color:var(--blanc);border-radius:10px;padding:14px 16px}
 .con-f p{font-size:15px}
-@media(max-width:700px){.con{grid-template-columns:1fr}.con-a{transform:rotate(90deg);justify-self:start}}
+@media(max-width:700px){.con{grid-template-columns:1fr;gap:12px;padding:16px}}
 .mbar{display:none}
 @media(max-width:760px){
   .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--minuit);padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
@@ -235,6 +236,7 @@ footer a{color:var(--blanc)}
 @media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 .demo-how{margin-top:14px;font-size:14px;color:var(--creme);max-width:36em}
 .demo-how a{color:var(--ambre)}
+strong.num{font-weight:700;color:inherit}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -275,7 +277,7 @@ footer a{color:var(--blanc)}
     <div>
       <div class="kicker"><span lang="es">Rama de negocios · empresas de servicios en Canadá</span></div>
       <h1><span lang="es">Sus clientes lo buscan en Google. <span class="it">¿Lo encuentran?</span></span></h1>
-      <p class="lead"><span lang="es">Empezamos con una auditoría gratuita de su perfil de Google: tres arreglos que usted mismo puede hacer. Después, si quiere, nos ocupamos de sus redes, de su sitio y de anuncios cortos en video hechos con sus fotos reales. Toda voz o imagen creada con IA se declara siempre.</span></p>
+      <p class="lead"><span lang="es">Empezamos con una auditoría gratuita de su perfil de Google: tres arreglos que usted mismo puede hacer. Después, nos ocupamos de sus redes, de su sitio y de anuncios cortos en video hechos con sus fotos reales. Toda voz o imagen creada con IA se declara siempre.</span></p>
       <div class="ctas">
         <a class="btn btn-main js-mail" href="mailto:bonjour@ccc-studios.com"><span lang="es">Pedir una auditoría exprés gratuita</span></a>
         <a class="btn btn-line" href="#demo"><span lang="es">Ver la demo</span></a>
@@ -307,11 +309,11 @@ footer a{color:var(--blanc)}
   <div class="wrap">
     <hr class="rule">
     <h2><span lang="es">El problema casi nunca es su trabajo</span></h2>
-    <p class="sub"><span lang="es">Es todo lo que pasa antes de la llamada. Tres fugas, y lo que hacemos:</span></p>
+    <p class="sub"><span lang="es">Es todo lo que pasa antes de la llamada: tres fugas posibles de clientes potenciales, y lo que ofrecemos.</span></p>
     <div class="cons">
-      <article class="con"><div class="con-b"><p lang="es">Pasa por Facebook e Instagram. Una foto fija no lo detiene.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="es">Un video de 15 segundos, con sus fotos reales y una voz, que lo detiene y le dice qué hacer.</p></div></article>
-      <article class="con"><div class="con-b"><p lang="es">Busca su oficio y su ciudad. Un sitio viejo o un número equivocado lo hace dudar.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="es">Un sitio claro, un perfil de Google exacto y un botón de llamada que marca el número correcto.</p></div></article>
-      <article class="con"><div class="con-b"><p lang="es">Llama al primero que contesta. Una llamada perdida, y ya está con el siguiente.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="es">Medimos su tiempo de respuesta y luego ponemos en marcha lo que le ayuda a responder más rápido.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="es">Fuga 1 · Redes sociales</span><p lang="es">Un cliente potencial pasa por Facebook e Instagram, y su anuncio o publicación no lo detiene. Una foto fija no basta: se pierde el cliente.</p></div><div class="con-f"><span class="con-k" lang="es">Lo que proponemos</span><p lang="es">Un video de <strong class="num">15</strong> segundos, con sus fotos reales y una voz, que lo detiene y le dice qué hacer.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="es">Fuga 2 · Búsqueda en Google</span><p lang="es">Un cliente potencial busca su oficio en su ciudad. Un sitio viejo o un número equivocado lo hace dudar: llama a otro.</p></div><div class="con-f"><span class="con-k" lang="es">Lo que proponemos</span><p lang="es">Un sitio claro, un perfil de Google exacto y un botón que llama al número correcto.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="es">Fuga 3 · La llamada</span><p lang="es">Un cliente potencial llama al primero que contesta. Una llamada perdida, y ya está con su competencia.</p></div><div class="con-f"><span class="con-k" lang="es">Lo que proponemos</span><p lang="es">Medimos su tiempo de respuesta y le damos las herramientas para responder más rápido.</p></div></article>
     </div>
   </div>
 </section>
@@ -319,7 +321,7 @@ footer a{color:var(--blanc)}
 <section class="audit" id="audit">
   <div class="wrap">
     <hr class="rule">
-    <p class="eyebrow"><span lang="es">Auditoría exprés gratuita · 1 día hábil · sin compromiso</span></p>
+    <p class="eyebrow"><span lang="es">Auditoría exprés gratuita · <strong class="num">1</strong> día hábil · sin compromiso</span></p>
     <h2><span lang="es">Lo primero que revisamos</span></h2>
     <p class="sub"><span lang="es">Muchas veces una empresa ya tiene buenas reseñas y buen trabajo que mostrar. El problema es que no la encuentran, o encuentran datos equivocados.</span></p>
     <div class="checks">
@@ -353,7 +355,7 @@ footer a{color:var(--blanc)}
       <article class="card">
         <span class="letter">A</span>
         <h3><span lang="es">Anuncios en video con sus fotos</span></h3>
-        <p class="what"><span lang="es">Un video explicativo de 30 a 40 segundos, en francés e inglés, hecho con sus fotos reales y una voz en off. Si lo desea, Jennifer, nuestra actriz IA, lo presenta en pantalla. Toda voz o imagen creada con IA se declara en el video.</span></p>
+        <p class="what"><span lang="es">Un video explicativo de <strong class="num">30 a 40</strong> segundos, en francés, inglés y español, hecho con sus fotos reales y una voz en off. Jennifer, nuestra actriz IA, puede presentarlo en pantalla. Toda voz o imagen creada con IA se declara en el video.</span></p>
         <div class="opt">
           <span class="name"><span lang="es">Una vez</span></span>
           <span class="price"><span lang="es">desde <b>$499</b></span></span>
@@ -363,9 +365,9 @@ footer a{color:var(--blanc)}
           <span class="price"><span lang="es">desde <b>$399</b> / mes</span></span>
           
           
-          <ul lang="es"><li>Licencia de 12 meses para sus cuentas y anuncios</li><li>Una ronda de cambios por video</li><li>Versión en español como opción</li></ul>
+          <ul lang="es"><li>Licencia de <strong class="num">12</strong> meses para sus cuentas y anuncios</li><li>Una ronda de cambios por video</li><li>Versión en español como opción</li></ul>
         </div>
-        <p class="cond"><span lang="es">Va con el servicio B: arreglamos sus redes antes de publicar un video en ellas. Para un anuncio de 15 segundos, vea <a href="/es/jennshems/#offres">las ofertas de Jennifer</a>.</span></p>
+        <p class="cond"><span lang="es">Va con el servicio B: arreglamos sus redes antes de publicar un video en ellas. Para un anuncio de <strong class="num">15</strong> segundos, vea <a href="/es/jennshems/#offres">las ofertas de Jennifer</a>.</span></p>
       </article>
       <article class="card">
         <span class="letter">B</span>
@@ -417,7 +419,7 @@ footer a{color:var(--blanc)}
       <article class="card">
         <span class="letter">D</span>
         <h3><span lang="es">Diseño de sitio web</span></h3>
-        <p class="what"><span lang="es">Un sitio nuevo, o el rediseño del suyo: claro en el celular, rápido, en francés e inglés, y pensado para llevar a la llamada.</span></p>
+        <p class="what"><span lang="es">Un sitio nuevo, o el rediseño del suyo: claro en el celular, rápido, en francés, inglés y español, y pensado para llevar a la llamada.</span></p>
         <div class="opt">
           <span class="name"><span lang="es">Sitio nuevo o rediseño</span></span>
           <span class="price"><span lang="es"><b>Bajo cotización</b></span></span>
@@ -505,7 +507,7 @@ footer a{color:var(--blanc)}
       <b><span lang="es">Precio fundador para nuestros 10 primeros clientes</span></b>
       
       
-      <p lang="es">Nuestros 10 primeros clientes pagan el precio fundador, más bajo, en cada servicio, hasta el 31 de marzo de 2027 como máximo. A cambio, nos permiten mostrar el trabajo y sus resultados, y dan un testimonio honesto unos 30 días después de la publicación. El descuento nunca depende de una opinión favorable. Un servicio mensual conserva su precio fundador 6 meses.</p>
+      <p lang="es">Nuestros <strong class="num">10</strong> primeros clientes pagan el precio fundador, más bajo, en cada servicio, hasta el 31 de marzo de 2027 como máximo. A cambio, nos permiten mostrar el trabajo y sus resultados, y dan un testimonio honesto unos <strong class="num">30</strong> días después de la publicación. El descuento nunca depende de una opinión favorable. Un servicio mensual conserva su precio fundador <strong class="num">6</strong> meses.</p>
     </div>
     <p class="small"><span lang="es">«Bajo cotización»: el precio se fija después de la auditoría exprés o del diagnóstico, según su caso. El presupuesto publicitario siempre lo paga usted, directamente a la plataforma.</span></p>
   </div>
@@ -527,7 +529,7 @@ footer a{color:var(--blanc)}
     <hr class="rule">
     <h2><span lang="es">Por qué CCC Studios</span></h2>
     <div class="why">
-      <div class="why-i"><b lang="es">El contenido, no solo el sistema</b><p lang="es">Un sitio y unos anuncios necesitan algo que mostrar. Lo creamos: videos cortos hechos con sus fotos reales, una voz en off y, si quiere, Jennifer, nuestra actriz IA declarada. Entregados en 5 días hábiles.</p></div>
+      <div class="why-i"><b lang="es">El contenido, no solo el sistema</b><p lang="es">Un sitio y unos anuncios necesitan algo que mostrar. Lo creamos: videos cortos hechos con sus fotos reales, una voz en off y, como opción, Jennifer, nuestra actriz IA declarada. Entregados en <strong class="num">5</strong> días hábiles.</p></div>
       <div class="why-i"><b lang="es">Tres idiomas, una sola persona</b><p lang="es">Dan le responde personalmente, en francés, inglés o español, desde la primera llamada hasta el informe del mes.</p></div>
       <div class="why-i"><b lang="es">Cifras, no adjetivos</b><p lang="es">Anotamos su punto de partida, corregimos primero lo que más rinde y cada mes le mostramos las cifras reales.</p></div>
     </div>
@@ -540,17 +542,17 @@ footer a{color:var(--blanc)}
     <h2><span lang="es">Cómo funciona</span></h2>
     <p class="sub"><span lang="es">Usted trata con una persona real de principio a fin. Nada se publica sin su aprobación por escrito.</span></p>
     <div class="steps">
-      <div class="step"><span class="when"><span lang="es">1 día hábil</span></span><b lang="es">La auditoría exprés</b><p lang="es">Una página sobre lo que un cliente ve de usted, y las 3 correcciones que más valen.</p></div>
-      <div class="step"><span class="when"><span lang="es">Cotización en 1 día hábil</span></span><b lang="es">Una llamada, una cotización</b><p lang="es">Elegimos juntos los servicios. La cotización es clara, línea por línea.</p></div>
+      <div class="step"><span class="when"><span lang="es"><strong class="num">1</strong> día hábil</span></span><b lang="es">La auditoría exprés</b><p lang="es">Una página sobre lo que un cliente ve de usted, y las <strong class="num">3</strong> correcciones que más valen.</p></div>
+      <div class="step"><span class="when"><span lang="es">Cotización en <strong class="num">1</strong> día hábil</span></span><b lang="es">Una llamada, una cotización</b><p lang="es">Elegimos juntos los servicios. La cotización es clara, línea por línea.</p></div>
       <div class="step"><span class="when"><span lang="es">Antes de empezar</span></span><b lang="es">El punto de partida</b><p lang="es">Anotamos sus cifras antes de empezar, para comparar con honestidad cada mes.</p></div>
-      <div class="step"><span class="when"><span lang="es">5 días hábiles después del depósito</span></span><b lang="es">La puesta a punto</b><p lang="es">Se prepara en borrador, se muestra con su lista de control y luego se publica.</p></div>
+      <div class="step"><span class="when"><span lang="es"><strong class="num">5</strong> días hábiles después del depósito</span></span><b lang="es">La puesta a punto</b><p lang="es">Se prepara en borrador, se muestra con su lista de control y luego se publica.</p></div>
     </div>
     <div class="month first">
       <h3><span lang="es">El primer mes, en detalle</span></h3>
       
       
-      <ol lang="es"><li>Conocemos su empresa: sus servicios, sus mejores clientes, lo que lo distingue.</li><li>Revisamos lo que ya existe: perfil de Google, sitio, redes, mensajes.</li><li>Fijamos la estrategia: 3 o 4 temas de publicación y su mensaje principal.</li><li>Definimos su estilo: colores, tipografías, imágenes y tono.</li><li>Preparamos su primer calendario y las primeras publicaciones.</li><li>Usted aprueba, ponemos la rutina en marcha y publicamos.</li></ol>
-      <p class="measure-note" lang="es">Después de 4 semanas: su estrategia en una página, su estilo definido y sus primeras publicaciones aprobadas.</p>
+      <ol lang="es"><li>Conocemos su empresa: sus servicios, sus mejores clientes, lo que lo distingue.</li><li>Revisamos lo que ya existe: perfil de Google, sitio, redes, mensajes.</li><li>Fijamos la estrategia: <strong class="num">3 o 4</strong> temas de publicación y su mensaje principal.</li><li>Definimos su estilo: colores, tipografías, imágenes y tono.</li><li>Preparamos su primer calendario y las primeras publicaciones.</li><li>Usted aprueba, ponemos la rutina en marcha y publicamos.</li></ol>
+      <p class="measure-note" lang="es">Después de <strong class="num">4</strong> semanas: su estrategia en una página, su estilo definido y sus primeras publicaciones aprobadas.</p>
     </div>
     <div class="month">
       <h3><span lang="es">Después, cada mes</span></h3>
@@ -577,7 +579,7 @@ footer a{color:var(--blanc)}
       <div class="p"><b lang="es">Usted conserva sus cuentas</b><p lang="es">Sus cuentas siguen a su nombre. Usted nos da acceso y puede quitarlo cuando quiera.</p></div>
       <div class="p"><b lang="es">La IA se declara</b><p lang="es">Jennifer siempre lleva la mención IA, y una imagen creada con IA se indica como tal. Sus trabajos reales se muestran con sus fotos reales.</p></div>
       <div class="p"><b lang="es">Primero el francés</b><p lang="es">Cada publicación comercial tiene su versión en francés, como lo exige la ley en Quebec. Sigue el inglés; el español, si lo pide.</p></div>
-      <div class="p"><b lang="es">Un compromiso simple</b><p lang="es">Sin contrato: los servicios mensuales se toman mes a mes, con 30 días de aviso para terminar. La puesta en marcha se paga una sola vez. Comprométase 3 meses: −10 % en el precio mensual.</p></div>
+      <div class="p"><b lang="es">Un compromiso simple</b><p lang="es">Sin contrato: los servicios mensuales se toman mes a mes, con <strong class="num">30</strong> días de aviso para terminar. La puesta en marcha se paga una sola vez. Comprométase <strong class="num">3</strong> meses: <strong class="num">−10 %</strong> en el precio mensual.</p></div>
       <div class="p"><b lang="es">Sus afirmaciones, aprobadas</b><p lang="es">No publicamos nada sobre sus servicios, precios o años de experiencia que usted no haya confirmado por escrito.</p></div>
     </div>
   </div>
@@ -590,7 +592,7 @@ footer a{color:var(--blanc)}
     <details><summary><span lang="es">¿Se va a notar que lo hizo una IA?</span></summary><p lang="es">Lo que mostramos de su trabajo son sus fotos reales. La voz es sintética, y el video lo indica. Si prefiere una presentadora en pantalla, Jennifer es una opción, siempre declarada como IA. Una persona escribe cada guion y elige cada imagen.</p></details>
     <details><summary><span lang="es">¿Tengo que tomar varios servicios?</span></summary><p lang="es">No. Cada servicio se toma solo, una vez o cada mes. La única regla: un video va con el servicio B, para que sus redes estén listas para recibirlo.</p></details>
     <details><summary><span lang="es">¿La ficha de Google cuesta dinero?</span></summary><p lang="es">No. La ficha de empresa de Google es gratuita: Google no la vende. Lo que usted paga es nuestro trabajo. Usted sigue siendo el propietario de su ficha; nosotros solo somos administradores, y puede quitarnos cuando quiera. Google explica lo que hay que saber antes de trabajar con una agencia <a href="https://support.google.com/business/answer/7163406?hl=es">en esta página</a>.</p></details>
-    <details><summary><span lang="es">¿Cómo se paga?</span></summary><p lang="es">Para un servicio de una vez: la mitad al inicio y la mitad al aceptar. Para un servicio mensual: se paga por adelantado el día 1 de cada mes. Por transferencia Interac.</p></details>
+    <details><summary><span lang="es">¿Cómo se paga?</span></summary><p lang="es">Para un servicio de una vez: la mitad al inicio y la mitad al aceptar. Para un servicio mensual: se paga por adelantado el día <strong class="num">1</strong> de cada mes. Por transferencia Interac.</p></details>
     <details><summary><span lang="es">¿Hablan español?</span></summary><p lang="es">Sí. Dan hace las llamadas y reuniones en francés, inglés o español, y sus publicaciones pueden tener una versión en español.</p></details>
     <details><summary><span lang="es">¿Y la publicidad pagada?</span></summary><p lang="es">Es el servicio C. Hacemos el plan y el seguimiento, una vez que sus cuentas estén en orden. El presupuesto va directo de usted a la plataforma, en sus propias cuentas; nunca pasa por nosotros. Por ahora, el seguimiento mensual se ofrece a pedido, a pocos clientes a la vez.</p></details>
     <details><summary><span lang="es">¿La optimización es solo IA?</span></summary><p lang="es">No. Empezamos por la IA porque es nuestra especialidad, pero el método viene de la ingeniería industrial: primero mejoramos el proceso y luego elegimos la herramienta. A veces una simple fórmula funciona mejor que una IA, y se lo diremos.</p></details>
