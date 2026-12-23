@@ -1,0 +1,1649 @@
+{
+ "name": "NewMx赤 sigils used on one page",
+ "codec": "v293.18",
+ "note": "Only the sigils this page uses, with the meaning the codec decodes them to. Not the whole codec.",
+ "markers": {
+  "赤⟦…⟧": "stream header naming the codec",
+  "«…»": "escape: a word the codec has no sigil for, kept as written",
+  "⟦…⟧": "literal: a link, path or exact text kept as written",
+  "Ԅ": "NAME: a name follows",
+  "⁀": "joiner inside a name"
+ },
+ "names": {
+  "ԄՎ⁀ꀪ": "ԄՎ⁀ꀪ"
+ },
+ "sigils": [
+  {
+   "sigil": "ü",
+   "codepoint": "U+00FC",
+   "means": "the",
+   "uses": 73
+  },
+  {
+   "sigil": "Ó",
+   "codepoint": "U+00D3",
+   "means": "she",
+   "uses": 58
+  },
+  {
+   "sigil": "l",
+   "codepoint": "U+006C",
+   "means": "and",
+   "uses": 45
+  },
+  {
+   "sigil": "a",
+   "codepoint": "U+0061",
+   "means": "a",
+   "uses": 42
+  },
+  {
+   "sigil": "ӊ",
+   "codepoint": "U+04CA",
+   "means": "you",
+   "uses": 37
+  },
+  {
+   "sigil": "J",
+   "codepoint": "U+004A",
+   "means": "in",
+   "uses": 33
+  },
+  {
+   "sigil": "ј",
+   "codepoint": "U+0458",
+   "means": "to",
+   "uses": 32
+  },
+  {
+   "sigil": "C",
+   "codepoint": "U+0043",
+   "means": "for",
+   "uses": 26
+  },
+  {
+   "sigil": "Ԩ",
+   "codepoint": "U+0528",
+   "means": "product",
+   "uses": 26
+  },
+  {
+   "sigil": "і",
+   "codepoint": "U+0456",
+   "means": "on",
+   "uses": 25
+  },
+  {
+   "sigil": "Բ",
+   "codepoint": "U+0532",
+   "means": "fr",
+   "uses": 24
+  },
+  {
+   "sigil": "ג",
+   "codepoint": "U+05D2",
+   "means": "of",
+   "uses": 23
+  },
+  {
+   "sigil": "Ē",
+   "codepoint": "U+0112",
+   "means": "with",
+   "uses": 20
+  },
+  {
+   "sigil": "ˏ",
+   "codepoint": "U+02CF",
+   "means": "thread",
+   "uses": 20
+  },
+  {
+   "sigil": "Ń",
+   "codepoint": "U+0143",
+   "means": "is",
+   "uses": 19
+  },
+  {
+   "sigil": "Ǜ",
+   "codepoint": "U+01DB",
+   "means": "render",
+   "uses": 18
+  },
+  {
+   "sigil": "Z",
+   "codepoint": "U+005A",
+   "means": "not",
+   "uses": 17
+  },
+  {
+   "sigil": "×",
+   "codepoint": "U+00D7",
+   "means": "one",
+   "uses": 17
+  },
+  {
+   "sigil": "ŭ",
+   "codepoint": "U+016D",
+   "means": "after",
+   "uses": 17
+  },
+  {
+   "sigil": "ܗ",
+   "codepoint": "U+0717",
+   "means": "month",
+   "uses": 17
+  },
+  {
+   "sigil": "H",
+   "codepoint": "U+0048",
+   "means": "true",
+   "uses": 15
+  },
+  {
+   "sigil": "þ",
+   "codepoint": "U+00FE",
+   "means": "an",
+   "uses": 15
+  },
+  {
+   "sigil": "π",
+   "codepoint": "U+03C0",
+   "means": "en",
+   "uses": 14
+  },
+  {
+   "sigil": "ਗ",
+   "codepoint": "U+0A17",
+   "means": "phase",
+   "uses": 14
+  },
+  {
+   "sigil": "Î",
+   "codepoint": "U+00CE",
+   "means": "see",
+   "uses": 13
+  },
+  {
+   "sigil": "Ņ",
+   "codepoint": "U+0145",
+   "means": "we",
+   "uses": 13
+  },
+  {
+   "sigil": "Α",
+   "codepoint": "U+0391",
+   "means": "post",
+   "uses": 13
+  },
+  {
+   "sigil": "ř",
+   "codepoint": "U+0159",
+   "means": "first",
+   "uses": 12
+  },
+  {
+   "sigil": "Ů",
+   "codepoint": "U+016E",
+   "means": "work",
+   "uses": 12
+  },
+  {
+   "sigil": "s",
+   "codepoint": "U+0073",
+   "means": "s",
+   "uses": 11
+  },
+  {
+   "sigil": "ꂈ",
+   "codepoint": "U+A088",
+   "means": "team",
+   "uses": 11
+  },
+  {
+   "sigil": "W",
+   "codepoint": "U+0057",
+   "means": "from",
+   "uses": 10
+  },
+  {
+   "sigil": "c",
+   "codepoint": "U+0063",
+   "means": "people",
+   "uses": 10
+  },
+  {
+   "sigil": "Å",
+   "codepoint": "U+00C5",
+   "means": "many",
+   "uses": 10
+  },
+  {
+   "sigil": "Ō",
+   "codepoint": "U+014C",
+   "means": "who",
+   "uses": 10
+  },
+  {
+   "sigil": "Ȥ",
+   "codepoint": "U+0224",
+   "means": "video",
+   "uses": 10
+  },
+  {
+   "sigil": "ҷ",
+   "codepoint": "U+04B7",
+   "means": "it",
+   "uses": 10
+  },
+  {
+   "sigil": "ߛ",
+   "codepoint": "U+07DB",
+   "means": "pay",
+   "uses": 10
+  },
+  {
+   "sigil": "d",
+   "codepoint": "U+0064",
+   "means": "have",
+   "uses": 9
+  },
+  {
+   "sigil": "n",
+   "codepoint": "U+006E",
+   "means": "say",
+   "uses": 9
+  },
+  {
+   "sigil": "ž",
+   "codepoint": "U+017E",
+   "means": "name",
+   "uses": 9
+  },
+  {
+   "sigil": "؅",
+   "codepoint": "U+0605",
+   "means": "second",
+   "uses": 9
+  },
+  {
+   "sigil": "ܒ",
+   "codepoint": "U+0712",
+   "means": "create",
+   "uses": 9
+  },
+  {
+   "sigil": "T",
+   "codepoint": "U+0054",
+   "means": "as",
+   "uses": 8
+  },
+  {
+   "sigil": "Ï",
+   "codepoint": "U+00CF",
+   "means": "day",
+   "uses": 8
+  },
+  {
+   "sigil": "ê",
+   "codepoint": "U+00EA",
+   "means": "know",
+   "uses": 8
+  },
+  {
+   "sigil": "Ň",
+   "codepoint": "U+0147",
+   "means": "or",
+   "uses": 8
+  },
+  {
+   "sigil": "ŋ",
+   "codepoint": "U+014B",
+   "means": "what",
+   "uses": 8
+  },
+  {
+   "sigil": "Ɗ",
+   "codepoint": "U+018A",
+   "means": "test",
+   "uses": 8
+  },
+  {
+   "sigil": "ǩ",
+   "codepoint": "U+01E9",
+   "means": "format",
+   "uses": 8
+  },
+  {
+   "sigil": "˗",
+   "codepoint": "U+02D7",
+   "means": "service",
+   "uses": 8
+  },
+  {
+   "sigil": "љ",
+   "codepoint": "U+0459",
+   "means": "at",
+   "uses": 8
+  },
+  {
+   "sigil": "ऌ",
+   "codepoint": "U+090C",
+   "means": "tool",
+   "uses": 8
+  },
+  {
+   "sigil": "ꄥ",
+   "codepoint": "U+A125",
+   "means": "never",
+   "uses": 8
+  },
+  {
+   "sigil": "Y",
+   "codepoint": "U+0059",
+   "means": "be",
+   "uses": 7
+  },
+  {
+   "sigil": "w",
+   "codepoint": "U+0077",
+   "means": "can",
+   "uses": 7
+  },
+  {
+   "sigil": "ű",
+   "codepoint": "U+0171",
+   "means": "make",
+   "uses": 7
+  },
+  {
+   "sigil": "ƍ",
+   "codepoint": "U+018D",
+   "means": "write",
+   "uses": 7
+  },
+  {
+   "sigil": "ú",
+   "codepoint": "U+00FA",
+   "means": "so",
+   "uses": 6
+  },
+  {
+   "sigil": "œ",
+   "codepoint": "U+0153",
+   "means": "do",
+   "uses": 6
+  },
+  {
+   "sigil": "Ί",
+   "codepoint": "U+038A",
+   "means": "image",
+   "uses": 6
+  },
+  {
+   "sigil": "թ",
+   "codepoint": "U+0569",
+   "means": "account",
+   "uses": 6
+  },
+  {
+   "sigil": "ڳ",
+   "codepoint": "U+06B3",
+   "means": "demo",
+   "uses": 6
+  },
+  {
+   "sigil": "ߩ",
+   "codepoint": "U+07E9",
+   "means": "follow",
+   "uses": 6
+  },
+  {
+   "sigil": "O",
+   "codepoint": "U+004F",
+   "means": "try",
+   "uses": 5
+  },
+  {
+   "sigil": "é",
+   "codepoint": "U+00E9",
+   "means": "life",
+   "uses": 5
+  },
+  {
+   "sigil": "Ă",
+   "codepoint": "U+0102",
+   "means": "new",
+   "uses": 5
+  },
+  {
+   "sigil": "ņ",
+   "codepoint": "U+0146",
+   "means": "they",
+   "uses": 5
+  },
+  {
+   "sigil": "Ŗ",
+   "codepoint": "U+0156",
+   "means": "then",
+   "uses": 5
+  },
+  {
+   "sigil": "ŝ",
+   "codepoint": "U+015D",
+   "means": "give",
+   "uses": 5
+  },
+  {
+   "sigil": "Ų",
+   "codepoint": "U+0172",
+   "means": "all",
+   "uses": 5
+  },
+  {
+   "sigil": "ƞ",
+   "codepoint": "U+019E",
+   "means": "number",
+   "uses": 5
+  },
+  {
+   "sigil": "Ư",
+   "codepoint": "U+01AF",
+   "means": "evaluate",
+   "uses": 5
+  },
+  {
+   "sigil": "ɪ",
+   "codepoint": "U+026A",
+   "means": "content",
+   "uses": 5
+  },
+  {
+   "sigil": "τ",
+   "codepoint": "U+03C4",
+   "means": "present",
+   "uses": 5
+  },
+  {
+   "sigil": "у",
+   "codepoint": "U+0443",
+   "means": "media",
+   "uses": 5
+  },
+  {
+   "sigil": "ї",
+   "codepoint": "U+0457",
+   "means": "by",
+   "uses": 5
+  },
+  {
+   "sigil": "ҧ",
+   "codepoint": "U+04A7",
+   "means": "two",
+   "uses": 5
+  },
+  {
+   "sigil": "Ԑ",
+   "codepoint": "U+0510",
+   "means": "+process",
+   "uses": 5
+  },
+  {
+   "sigil": "Գ",
+   "codepoint": "U+0533",
+   "means": "es",
+   "uses": 5
+  },
+  {
+   "sigil": "ێ",
+   "codepoint": "U+06CE",
+   "means": "together",
+   "uses": 5
+  },
+  {
+   "sigil": "j",
+   "codepoint": "U+006A",
+   "means": "come",
+   "uses": 4
+  },
+  {
+   "sigil": "k",
+   "codepoint": "U+006B",
+   "means": "up",
+   "uses": 4
+  },
+  {
+   "sigil": "Í",
+   "codepoint": "U+00CD",
+   "means": "when",
+   "uses": 4
+  },
+  {
+   "sigil": "Ü",
+   "codepoint": "U+00DC",
+   "means": "far",
+   "uses": 4
+  },
+  {
+   "sigil": "ĩ",
+   "codepoint": "U+0129",
+   "means": "go",
+   "uses": 4
+  },
+  {
+   "sigil": "ŏ",
+   "codepoint": "U+014F",
+   "means": "like",
+   "uses": 4
+  },
+  {
+   "sigil": "Ɖ",
+   "codepoint": "U+0189",
+   "means": "view",
+   "uses": 4
+  },
+  {
+   "sigil": "Ǟ",
+   "codepoint": "U+01DE",
+   "means": "each",
+   "uses": 4
+  },
+  {
+   "sigil": "ѥ",
+   "codepoint": "U+0465",
+   "means": "lang/language",
+   "uses": 4
+  },
+  {
+   "sigil": "Җ",
+   "codepoint": "U+0496",
+   "means": "fast",
+   "uses": 4
+  },
+  {
+   "sigil": "ҟ",
+   "codepoint": "U+049F",
+   "means": "always",
+   "uses": 4
+  },
+  {
+   "sigil": "Ӌ",
+   "codepoint": "U+04CB",
+   "means": "but",
+   "uses": 4
+  },
+  {
+   "sigil": "ԏ",
+   "codepoint": "U+050F",
+   "means": "+agent",
+   "uses": 4
+  },
+  {
+   "sigil": "ԓ",
+   "codepoint": "U+0513",
+   "means": "+repetition",
+   "uses": 4
+  },
+  {
+   "sigil": "י",
+   "codepoint": "U+05D9",
+   "means": "listener",
+   "uses": 4
+  },
+  {
+   "sigil": "ܫ",
+   "codepoint": "U+072B",
+   "means": "character",
+   "uses": 4
+  },
+  {
+   "sigil": "ހ",
+   "codepoint": "U+0780",
+   "means": "winter",
+   "uses": 4
+  },
+  {
+   "sigil": "ࡂ",
+   "codepoint": "U+0842",
+   "means": "share",
+   "uses": 4
+  },
+  {
+   "sigil": "ꀄ",
+   "codepoint": "U+A004",
+   "means": "morning",
+   "uses": 4
+  },
+  {
+   "sigil": "E",
+   "codepoint": "U+0045",
+   "means": "return",
+   "uses": 3
+  },
+  {
+   "sigil": "Ñ",
+   "codepoint": "U+00D1",
+   "means": "their",
+   "uses": 3
+  },
+  {
+   "sigil": "å",
+   "codepoint": "U+00E5",
+   "means": "divide",
+   "uses": 3
+  },
+  {
+   "sigil": "ó",
+   "codepoint": "U+00F3",
+   "means": "like",
+   "uses": 3
+  },
+  {
+   "sigil": "ň",
+   "codepoint": "U+0148",
+   "means": "will",
+   "uses": 3
+  },
+  {
+   "sigil": "ō",
+   "codepoint": "U+014D",
+   "means": "get",
+   "uses": 3
+  },
+  {
+   "sigil": "ū",
+   "codepoint": "U+016B",
+   "means": "that",
+   "uses": 3
+  },
+  {
+   "sigil": "Ÿ",
+   "codepoint": "U+0178",
+   "means": "list",
+   "uses": 3
+  },
+  {
+   "sigil": "Ɛ",
+   "codepoint": "U+0190",
+   "means": "transmit",
+   "uses": 3
+  },
+  {
+   "sigil": "Ǥ",
+   "codepoint": "U+01E4",
+   "means": "start",
+   "uses": 3
+  },
+  {
+   "sigil": "Ȟ",
+   "codepoint": "U+021E",
+   "means": "label",
+   "uses": 3
+  },
+  {
+   "sigil": "Ƚ",
+   "codepoint": "U+023D",
+   "means": "small",
+   "uses": 3
+  },
+  {
+   "sigil": "Ύ",
+   "codepoint": "U+038E",
+   "means": "text",
+   "uses": 3
+  },
+  {
+   "sigil": "Ј",
+   "codepoint": "U+0408",
+   "means": "round",
+   "uses": 3
+  },
+  {
+   "sigil": "Ҟ",
+   "codepoint": "U+049E",
+   "means": "before",
+   "uses": 3
+  },
+  {
+   "sigil": "ع",
+   "codepoint": "U+0639",
+   "means": "middleware",
+   "uses": 3
+  },
+  {
+   "sigil": "۩",
+   "codepoint": "U+06E9",
+   "means": "preferred",
+   "uses": 3
+  },
+  {
+   "sigil": "ܚ",
+   "codepoint": "U+071A",
+   "means": "per",
+   "uses": 3
+  },
+  {
+   "sigil": "ܮ",
+   "codepoint": "U+072E",
+   "means": "cost",
+   "uses": 3
+  },
+  {
+   "sigil": "ߠ",
+   "codepoint": "U+07E0",
+   "means": "wait",
+   "uses": 3
+  },
+  {
+   "sigil": "अ",
+   "codepoint": "U+0905",
+   "means": "everyday",
+   "uses": 3
+  },
+  {
+   "sigil": "ৱ",
+   "codepoint": "U+09F1",
+   "means": "result_n",
+   "uses": 3
+  },
+  {
+   "sigil": "ꀡ",
+   "codepoint": "U+A021",
+   "means": "reply",
+   "uses": 3
+  },
+  {
+   "sigil": "ꁐ",
+   "codepoint": "U+A050",
+   "means": "honest",
+   "uses": 3
+  },
+  {
+   "sigil": "B",
+   "codepoint": "U+0042",
+   "means": "else",
+   "uses": 2
+  },
+  {
+   "sigil": "f",
+   "codepoint": "U+0066",
+   "means": "he",
+   "uses": 2
+  },
+  {
+   "sigil": "h",
+   "codepoint": "U+0068",
+   "means": "this",
+   "uses": 2
+  },
+  {
+   "sigil": "v",
+   "codepoint": "U+0076",
+   "means": "out",
+   "uses": 2
+  },
+  {
+   "sigil": "Ø",
+   "codepoint": "U+00D8",
+   "means": "do",
+   "uses": 2
+  },
+  {
+   "sigil": "à",
+   "codepoint": "U+00E0",
+   "means": "different",
+   "uses": 2
+  },
+  {
+   "sigil": "â",
+   "codepoint": "U+00E2",
+   "means": "with",
+   "uses": 2
+  },
+  {
+   "sigil": "è",
+   "codepoint": "U+00E8",
+   "means": "state",
+   "uses": 2
+  },
+  {
+   "sigil": "ę",
+   "codepoint": "U+0119",
+   "means": "use",
+   "uses": 2
+  },
+  {
+   "sigil": "Ĩ",
+   "codepoint": "U+0128",
+   "means": "where",
+   "uses": 2
+  },
+  {
+   "sigil": "ő",
+   "codepoint": "U+0151",
+   "means": "take",
+   "uses": 2
+  },
+  {
+   "sigil": "Ŕ",
+   "codepoint": "U+0154",
+   "means": "other",
+   "uses": 2
+  },
+  {
+   "sigil": "Ş",
+   "codepoint": "U+015E",
+   "means": "most",
+   "uses": 2
+  },
+  {
+   "sigil": "ş",
+   "codepoint": "U+015F",
+   "means": "about",
+   "uses": 2
+  },
+  {
+   "sigil": "Š",
+   "codepoint": "U+0160",
+   "means": "how",
+   "uses": 2
+  },
+  {
+   "sigil": "ť",
+   "codepoint": "U+0165",
+   "means": "file",
+   "uses": 2
+  },
+  {
+   "sigil": "Ŧ",
+   "codepoint": "U+0166",
+   "means": "page",
+   "uses": 2
+  },
+  {
+   "sigil": "ŷ",
+   "codepoint": "U+0177",
+   "means": "result",
+   "uses": 2
+  },
+  {
+   "sigil": "ſ",
+   "codepoint": "U+017F",
+   "means": "path",
+   "uses": 2
+  },
+  {
+   "sigil": "ƌ",
+   "codepoint": "U+018C",
+   "means": "read",
+   "uses": 2
+  },
+  {
+   "sigil": "Ǝ",
+   "codepoint": "U+018E",
+   "means": "open",
+   "uses": 2
+  },
+  {
+   "sigil": "ǈ",
+   "codepoint": "U+01C8",
+   "means": "window",
+   "uses": 2
+  },
+  {
+   "sigil": "Ȭ",
+   "codepoint": "U+022C",
+   "means": "tfoot",
+   "uses": 2
+  },
+  {
+   "sigil": "Ҵ",
+   "codepoint": "U+04B4",
+   "means": "deliver",
+   "uses": 2
+  },
+  {
+   "sigil": "ԍ",
+   "codepoint": "U+050D",
+   "means": "+manner",
+   "uses": 2
+  },
+  {
+   "sigil": "Ԏ",
+   "codepoint": "U+050E",
+   "means": "+quality",
+   "uses": 2
+  },
+  {
+   "sigil": "ԧ",
+   "codepoint": "U+0527",
+   "means": "+related_to",
+   "uses": 2
+  },
+  {
+   "sigil": "ս",
+   "codepoint": "U+057D",
+   "means": "contact",
+   "uses": 2
+  },
+  {
+   "sigil": "ڲ",
+   "codepoint": "U+06B2",
+   "means": "rule",
+   "uses": 2
+  },
+  {
+   "sigil": "܇",
+   "codepoint": "U+0707",
+   "means": "non",
+   "uses": 2
+  },
+  {
+   "sigil": "ܙ",
+   "codepoint": "U+0719",
+   "means": "top",
+   "uses": 2
+  },
+  {
+   "sigil": "ߔ",
+   "codepoint": "U+07D4",
+   "means": "keep",
+   "uses": 2
+  },
+  {
+   "sigil": "߷",
+   "codepoint": "U+07F7",
+   "means": "half",
+   "uses": 2
+  },
+  {
+   "sigil": "ࡀ",
+   "codepoint": "U+0840",
+   "means": "reach",
+   "uses": 2
+  },
+  {
+   "sigil": "ࡒ",
+   "codepoint": "U+0852",
+   "means": "here",
+   "uses": 2
+  },
+  {
+   "sigil": "४",
+   "codepoint": "U+096A",
+   "means": "approach",
+   "uses": 2
+  },
+  {
+   "sigil": "ਡ",
+   "codepoint": "U+0A21",
+   "means": "source",
+   "uses": 2
+  },
+  {
+   "sigil": "ꀽ",
+   "codepoint": "U+A03D",
+   "means": "faith",
+   "uses": 2
+  },
+  {
+   "sigil": "ꁱ",
+   "codepoint": "U+A071",
+   "means": "hair",
+   "uses": 2
+  },
+  {
+   "sigil": "ꃈ",
+   "codepoint": "U+A0C8",
+   "means": "portrait",
+   "uses": 2
+  },
+  {
+   "sigil": "e",
+   "codepoint": "U+0065",
+   "means": "I",
+   "uses": 1
+  },
+  {
+   "sigil": "t",
+   "codepoint": "U+0074",
+   "means": "just",
+   "uses": 1
+  },
+  {
+   "sigil": "Ô",
+   "codepoint": "U+00D4",
+   "means": "because",
+   "uses": 1
+  },
+  {
+   "sigil": "Õ",
+   "codepoint": "U+00D5",
+   "means": "only",
+   "uses": 1
+  },
+  {
+   "sigil": "Ù",
+   "codepoint": "U+00D9",
+   "means": "move",
+   "uses": 1
+  },
+  {
+   "sigil": "í",
+   "codepoint": "U+00ED",
+   "means": "now",
+   "uses": 1
+  },
+  {
+   "sigil": "ò",
+   "codepoint": "U+00F2",
+   "means": "person",
+   "uses": 1
+  },
+  {
+   "sigil": "ā",
+   "codepoint": "U+0101",
+   "means": "let",
+   "uses": 1
+  },
+  {
+   "sigil": "ă",
+   "codepoint": "U+0103",
+   "means": "change",
+   "uses": 1
+  },
+  {
+   "sigil": "Ę",
+   "codepoint": "U+0118",
+   "means": "pub",
+   "uses": 1
+  },
+  {
+   "sigil": "ġ",
+   "codepoint": "U+0121",
+   "means": "package",
+   "uses": 1
+  },
+  {
+   "sigil": "Ģ",
+   "codepoint": "U+0122",
+   "means": "range",
+   "uses": 1
+  },
+  {
+   "sigil": "ń",
+   "codepoint": "U+0144",
+   "means": "world",
+   "uses": 1
+  },
+  {
+   "sigil": "ŉ",
+   "codepoint": "U+0149",
+   "means": "would",
+   "uses": 1
+  },
+  {
+   "sigil": "Œ",
+   "codepoint": "U+0152",
+   "means": "into",
+   "uses": 1
+  },
+  {
+   "sigil": "ŕ",
+   "codepoint": "U+0155",
+   "means": "than",
+   "uses": 1
+  },
+  {
+   "sigil": "ŗ",
+   "codepoint": "U+0157",
+   "means": "over",
+   "uses": 1
+  },
+  {
+   "sigil": "Ř",
+   "codepoint": "U+0158",
+   "means": "back",
+   "uses": 1
+  },
+  {
+   "sigil": "ś",
+   "codepoint": "U+015B",
+   "means": "new",
+   "uses": 1
+  },
+  {
+   "sigil": "Ŝ",
+   "codepoint": "U+015C",
+   "means": "any",
+   "uses": 1
+  },
+  {
+   "sigil": "ů",
+   "codepoint": "U+016F",
+   "means": "use",
+   "uses": 1
+  },
+  {
+   "sigil": "ŵ",
+   "codepoint": "U+0175",
+   "means": "error",
+   "uses": 1
+  },
+  {
+   "sigil": "ƃ",
+   "codepoint": "U+0183",
+   "means": "state",
+   "uses": 1
+  },
+  {
+   "sigil": "Ƌ",
+   "codepoint": "U+018B",
+   "means": "print",
+   "uses": 1
+  },
+  {
+   "sigil": "ƙ",
+   "codepoint": "U+0199",
+   "means": "response",
+   "uses": 1
+  },
+  {
+   "sigil": "ƣ",
+   "codepoint": "U+01A3",
+   "means": "message",
+   "uses": 1
+  },
+  {
+   "sigil": "ǅ",
+   "codepoint": "U+01C5",
+   "means": "↓",
+   "uses": 1
+  },
+  {
+   "sigil": "ǟ",
+   "codepoint": "U+01DF",
+   "means": "carry",
+   "uses": 1
+  },
+  {
+   "sigil": "ǥ",
+   "codepoint": "U+01E5",
+   "means": "stop",
+   "uses": 1
+  },
+  {
+   "sigil": "Ȅ",
+   "codepoint": "U+0204",
+   "means": "style",
+   "uses": 1
+  },
+  {
+   "sigil": "ȅ",
+   "codepoint": "U+0205",
+   "means": "script",
+   "uses": 1
+  },
+  {
+   "sigil": "ȍ",
+   "codepoint": "U+020D",
+   "means": "main",
+   "uses": 1
+  },
+  {
+   "sigil": "ȡ",
+   "codepoint": "U+0221",
+   "means": "phone",
+   "uses": 1
+  },
+  {
+   "sigil": "ɑ",
+   "codepoint": "U+0251",
+   "means": "position",
+   "uses": 1
+  },
+  {
+   "sigil": "ɡ",
+   "codepoint": "U+0261",
+   "means": "fixed",
+   "uses": 1
+  },
+  {
+   "sigil": "ʘ",
+   "codepoint": "U+0298",
+   "means": "check",
+   "uses": 1
+  },
+  {
+   "sigil": "ʛ",
+   "codepoint": "U+029B",
+   "means": "date",
+   "uses": 1
+  },
+  {
+   "sigil": "˧",
+   "codepoint": "U+02E7",
+   "means": "private",
+   "uses": 1
+  },
+  {
+   "sigil": "˩",
+   "codepoint": "U+02E9",
+   "means": "public",
+   "uses": 1
+  },
+  {
+   "sigil": "΄",
+   "codepoint": "U+0384",
+   "means": "next",
+   "uses": 1
+  },
+  {
+   "sigil": "Ώ",
+   "codepoint": "U+038F",
+   "means": "add",
+   "uses": 1
+  },
+  {
+   "sigil": "Λ",
+   "codepoint": "U+039B",
+   "means": "dashboard",
+   "uses": 1
+  },
+  {
+   "sigil": "ά",
+   "codepoint": "U+03AC",
+   "means": "cancel",
+   "uses": 1
+  },
+  {
+   "sigil": "ϊ",
+   "codepoint": "U+03CA",
+   "means": "intend",
+   "uses": 1
+  },
+  {
+   "sigil": "Н",
+   "codepoint": "U+041D",
+   "means": "crate",
+   "uses": 1
+  },
+  {
+   "sigil": "г",
+   "codepoint": "U+0433",
+   "means": "caption",
+   "uses": 1
+  },
+  {
+   "sigil": "Ґ",
+   "codepoint": "U+0490",
+   "means": "drink",
+   "uses": 1
+  },
+  {
+   "sigil": "ғ",
+   "codepoint": "U+0493",
+   "means": "long",
+   "uses": 1
+  },
+  {
+   "sigil": "Ҙ",
+   "codepoint": "U+0498",
+   "means": "full",
+   "uses": 1
+  },
+  {
+   "sigil": "ҡ",
+   "codepoint": "U+04A1",
+   "means": "sound",
+   "uses": 1
+  },
+  {
+   "sigil": "Ҥ",
+   "codepoint": "U+04A4",
+   "means": "taste",
+   "uses": 1
+  },
+  {
+   "sigil": "ҹ",
+   "codepoint": "U+04B9",
+   "means": "without",
+   "uses": 1
+  },
+  {
+   "sigil": "Ҽ",
+   "codepoint": "U+04BC",
+   "means": "under",
+   "uses": 1
+  },
+  {
+   "sigil": "ӂ",
+   "codepoint": "U+04C2",
+   "means": "until",
+   "uses": 1
+  },
+  {
+   "sigil": "Կ",
+   "codepoint": "U+053F",
+   "means": "pl",
+   "uses": 1
+  },
+  {
+   "sigil": "՚",
+   "codepoint": "U+055A",
+   "means": "hover",
+   "uses": 1
+  },
+  {
+   "sigil": "դ",
+   "codepoint": "U+0564",
+   "means": "off",
+   "uses": 1
+  },
+  {
+   "sigil": "տ",
+   "codepoint": "U+057F",
+   "means": "word",
+   "uses": 1
+  },
+  {
+   "sigil": "փ",
+   "codepoint": "U+0583",
+   "means": "action",
+   "uses": 1
+  },
+  {
+   "sigil": "ף",
+   "codepoint": "U+05E3",
+   "means": "depends",
+   "uses": 1
+  },
+  {
+   "sigil": "ذ",
+   "codepoint": "U+0630",
+   "means": "local",
+   "uses": 1
+  },
+  {
+   "sigil": "ش",
+   "codepoint": "U+0634",
+   "means": "client",
+   "uses": 1
+  },
+  {
+   "sigil": "ؿ",
+   "codepoint": "U+063F",
+   "means": "identity",
+   "uses": 1
+  },
+  {
+   "sigil": "ګ",
+   "codepoint": "U+06AB",
+   "means": "voice",
+   "uses": 1
+  },
+  {
+   "sigil": "ڬ",
+   "codepoint": "U+06AC",
+   "means": "sec",
+   "uses": 1
+  },
+  {
+   "sigil": "ڱ",
+   "codepoint": "U+06B1",
+   "means": "hard",
+   "uses": 1
+  },
+  {
+   "sigil": "ڸ",
+   "codepoint": "U+06B8",
+   "means": "straight",
+   "uses": 1
+  },
+  {
+   "sigil": "ہ",
+   "codepoint": "U+06C1",
+   "means": "moment",
+   "uses": 1
+  },
+  {
+   "sigil": "ۂ",
+   "codepoint": "U+06C2",
+   "means": "light",
+   "uses": 1
+  },
+  {
+   "sigil": "ۃ",
+   "codepoint": "U+06C3",
+   "means": "quiet",
+   "uses": 1
+  },
+  {
+   "sigil": "ی",
+   "codepoint": "U+06CC",
+   "means": "already",
+   "uses": 1
+  },
+  {
+   "sigil": "ۥ",
+   "codepoint": "U+06E5",
+   "means": "choose",
+   "uses": 1
+  },
+  {
+   "sigil": "ۮ",
+   "codepoint": "U+06EE",
+   "means": "money",
+   "uses": 1
+  },
+  {
+   "sigil": "۱",
+   "codepoint": "U+06F1",
+   "means": "buy",
+   "uses": 1
+  },
+  {
+   "sigil": "۲",
+   "codepoint": "U+06F2",
+   "means": "sell",
+   "uses": 1
+  },
+  {
+   "sigil": "۵",
+   "codepoint": "U+06F5",
+   "means": "moderate",
+   "uses": 1
+  },
+  {
+   "sigil": "ܓ",
+   "codepoint": "U+0713",
+   "means": "build",
+   "uses": 1
+  },
+  {
+   "sigil": "ܔ",
+   "codepoint": "U+0714",
+   "means": "verify",
+   "uses": 1
+  },
+  {
+   "sigil": "ܖ",
+   "codepoint": "U+0716",
+   "means": "today",
+   "uses": 1
+  },
+  {
+   "sigil": "ܜ",
+   "codepoint": "U+071C",
+   "means": "target",
+   "uses": 1
+  },
+  {
+   "sigil": "ܥ",
+   "codepoint": "U+0725",
+   "means": "face",
+   "uses": 1
+  },
+  {
+   "sigil": "ݶ",
+   "codepoint": "U+0776",
+   "means": "wave",
+   "uses": 1
+  },
+  {
+   "sigil": "ݸ",
+   "codepoint": "U+0778",
+   "means": "island",
+   "uses": 1
+  },
+  {
+   "sigil": "ݼ",
+   "codepoint": "U+077C",
+   "means": "season",
+   "uses": 1
+  },
+  {
+   "sigil": "ފ",
+   "codepoint": "U+078A",
+   "means": "west",
+   "uses": 1
+  },
+  {
+   "sigil": "ދ",
+   "codepoint": "U+078B",
+   "means": "front",
+   "uses": 1
+  },
+  {
+   "sigil": "߂",
+   "codepoint": "U+07C2",
+   "means": "war",
+   "uses": 1
+  },
+  {
+   "sigil": "ߤ",
+   "codepoint": "U+07E4",
+   "means": "draw",
+   "uses": 1
+  },
+  {
+   "sigil": "ࠍ",
+   "codepoint": "U+080D",
+   "means": "easy",
+   "uses": 1
+  },
+  {
+   "sigil": "࠳",
+   "codepoint": "U+0833",
+   "means": "cover",
+   "uses": 1
+  },
+  {
+   "sigil": "ࡆ",
+   "codepoint": "U+0846",
+   "means": "support",
+   "uses": 1
+  },
+  {
+   "sigil": "ࡈ",
+   "codepoint": "U+0848",
+   "means": "talk",
+   "uses": 1
+  },
+  {
+   "sigil": "ࡡ",
+   "codepoint": "U+0861",
+   "means": "sign",
+   "uses": 1
+  },
+  {
+   "sigil": "ࢹ",
+   "codepoint": "U+08B9",
+   "means": "clarity",
+   "uses": 1
+  },
+  {
+   "sigil": "ࢻ",
+   "codepoint": "U+08BB",
+   "means": "commitment",
+   "uses": 1
+  },
+  {
+   "sigil": "ࢿ",
+   "codepoint": "U+08BF",
+   "means": "observation",
+   "uses": 1
+  },
+  {
+   "sigil": "न",
+   "codepoint": "U+0928",
+   "means": "final",
+   "uses": 1
+  },
+  {
+   "sigil": "य",
+   "codepoint": "U+092F",
+   "means": "march",
+   "uses": 1
+  },
+  {
+   "sigil": "ꀎ",
+   "codepoint": "U+A00E",
+   "means": "benefits",
+   "uses": 1
+  },
+  {
+   "sigil": "ꀝ",
+   "codepoint": "U+A01D",
+   "means": "pleasure",
+   "uses": 1
+  },
+  {
+   "sigil": "ꀟ",
+   "codepoint": "U+A01F",
+   "means": "work",
+   "uses": 1
+  },
+  {
+   "sigil": "ꁃ",
+   "codepoint": "U+A043",
+   "means": "application",
+   "uses": 1
+  },
+  {
+   "sigil": "ꁅ",
+   "codepoint": "U+A045",
+   "means": "handle",
+   "uses": 1
+  },
+  {
+   "sigil": "ꁆ",
+   "codepoint": "U+A046",
+   "means": "pick",
+   "uses": 1
+  },
+  {
+   "sigil": "ꁶ",
+   "codepoint": "U+A076",
+   "means": "access",
+   "uses": 1
+  },
+  {
+   "sigil": "ꂱ",
+   "codepoint": "U+A0B1",
+   "means": "monogamous",
+   "uses": 1
+  },
+  {
+   "sigil": "ꂹ",
+   "codepoint": "U+A0B9",
+   "means": "permission",
+   "uses": 1
+  },
+  {
+   "sigil": "ꅓ",
+   "codepoint": "U+A153",
+   "means": "role",
+   "uses": 1
+  }
+ ]
+}
