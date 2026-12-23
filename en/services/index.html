@@ -212,18 +212,19 @@ footer a{color:var(--blanc)}
 .f-bot .dot{display:none}
 .f-k{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px!important;color:var(--bronze)}
 @media(min-width:1100px){.f-top{right:-48px}.f-bot{left:-56px}}
+@media(max-width:1099px){.hero-vid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%)}.hero-vid .phone,.hero-vid figcaption{grid-column:1/-1}.float{position:static;max-width:none;box-shadow:none;padding:9px 12px}.float b{font-size:22px}.float .f-v{white-space:normal}}
 .hero-vid figcaption{margin-top:12px;font-size:13px;color:var(--creme);text-align:center}
 .strip{background:var(--ambre);color:var(--noir)}
 .strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px;font-family:Lora,Georgia,serif;font-size:clamp(18px,2.4vw,24px)}
 .strip .wrap>span::before{content:"✦ ";font-size:.7em;vertical-align:.15em}
 .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
 .cons{display:grid;gap:12px}
-.con{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;border:1px solid var(--bronze);border-radius:14px;padding:18px 20px}
+.con{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;border:1px solid var(--bronze);border-radius:14px;padding:18px 20px}
 .con-b p{font-size:15.5px;color:var(--minuit)}
-.con-a{font-family:Lora,Georgia,serif;font-size:28px;color:var(--bronze)}
+.con-k{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);margin-bottom:6px}.con-f .con-k{color:var(--ambre)}
 .con-f{background:var(--minuit);color:var(--blanc);border-radius:10px;padding:14px 16px}
 .con-f p{font-size:15px}
-@media(max-width:700px){.con{grid-template-columns:1fr}.con-a{transform:rotate(90deg);justify-self:start}}
+@media(max-width:700px){.con{grid-template-columns:1fr;gap:12px;padding:16px}}
 .mbar{display:none}
 @media(max-width:760px){
   .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--minuit);padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
@@ -235,6 +236,7 @@ footer a{color:var(--blanc)}
 @media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 .demo-how{margin-top:14px;font-size:14px;color:var(--creme);max-width:36em}
 .demo-how a{color:var(--ambre)}
+strong.num{font-weight:700;color:inherit}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -273,9 +275,9 @@ footer a{color:var(--blanc)}
 <section class="hero dark" style="padding:0">
   <div class="wrap">
     <div>
-      <div class="kicker"><span lang="en">Business branch · Quebec service businesses</span></div>
+      <div class="kicker"><span lang="en">Business branch · Canadian service businesses</span></div>
       <h1><span lang="en">Your customers look for you on Google. <span class="it">Do they find you?</span></span></h1>
-      <p class="lead"><span lang="en">We start with a free audit of your Google profile: three fixes you can do yourself. After that, if you want, we take care of your social media, your website and short video ads made with your real photos. Any AI-made voice or image is always declared.</span></p>
+      <p class="lead"><span lang="en">We start with a free audit of your Google profile: three fixes you can do yourself. After that, we take care of your social media, your website and short video ads made with your real photos. Any AI-made voice or image is always declared.</span></p>
       <div class="ctas">
         <a class="btn btn-main js-mail" href="mailto:bonjour@ccc-studios.com"><span lang="en">Ask for a free express audit</span></a>
         <a class="btn btn-line" href="#demo"><span lang="en">Watch the demo</span></a>
@@ -307,11 +309,11 @@ footer a{color:var(--blanc)}
   <div class="wrap">
     <hr class="rule">
     <h2><span lang="en">The problem is rarely your work</span></h2>
-    <p class="sub"><span lang="en">It's everything that happens before the call. Three leaks, and what we do about them:</span></p>
+    <p class="sub"><span lang="en">It's everything that happens before the call: three leaks of potential customers, and what we offer.</span></p>
     <div class="cons">
-      <article class="con"><div class="con-b"><p lang="en">They scroll Facebook and Instagram. A still photo doesn't stop them.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="en">A 15-second video, with your real photos and a voice, that stops them and tells them what to do.</p></div></article>
-      <article class="con"><div class="con-b"><p lang="en">They search your trade and their town. An old site or a wrong number makes them hesitate.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="en">A clear site, an accurate Google profile and a call button that dials the right number.</p></div></article>
-      <article class="con"><div class="con-b"><p lang="en">They call whoever answers first. One missed call, and they're calling the next one.</p></div><span class="con-a" aria-hidden="true">→</span><div class="con-f"><p lang="en">We time your response, then set up what helps you answer faster.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="en">Leak 1 · Social media</span><p lang="en">A potential customer scrolls Facebook and Instagram, and your post or ad doesn't stop them. A still photo isn't enough: you lose them.</p></div><div class="con-f"><span class="con-k" lang="en">What we offer</span><p lang="en">A <strong class="num">15</strong>-second video, with your real photos and a voice, that stops the customer and tells them what to do.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="en">Leak 2 · Google search</span><p lang="en">A potential customer searches for your trade in their town. An old site or a wrong number makes them hesitate: they call someone else.</p></div><div class="con-f"><span class="con-k" lang="en">What we offer</span><p lang="en">A clear site, an accurate Google profile and a call button that dials the right number.</p></div></article>
+      <article class="con"><div class="con-b"><span class="con-k" lang="en">Leak 3 · The call</span><p lang="en">A potential customer calls whoever answers first. One missed call, and they're with your competitor.</p></div><div class="con-f"><span class="con-k" lang="en">What we offer</span><p lang="en">So no call gets lost: we measure your response time, then give you the tools to answer faster.</p></div></article>
     </div>
   </div>
 </section>
@@ -319,7 +321,7 @@ footer a{color:var(--blanc)}
 <section class="audit" id="audit">
   <div class="wrap">
     <hr class="rule">
-    <p class="eyebrow"><span lang="en">Free express audit · 1 business day · no commitment</span></p>
+    <p class="eyebrow"><span lang="en">Free express audit · <strong class="num">1</strong> business day · no commitment</span></p>
     <h2><span lang="en">What we check first</span></h2>
     <p class="sub"><span lang="en">Often a business already has good reviews and good work to show. The problem is that people can't find it, or find the wrong details.</span></p>
     <div class="checks">
@@ -353,7 +355,7 @@ footer a{color:var(--blanc)}
       <article class="card">
         <span class="letter">A</span>
         <h3><span lang="en">Video ads with your photos</span></h3>
-        <p class="what"><span lang="en">A 30 to 40-second explainer video in French and English, made with your real photos and a voice-over. If you like, Jennifer, our AI actress, presents it on screen. Any AI-made voice or image is declared in the video.</span></p>
+        <p class="what"><span lang="en">A <strong class="num">30 to 40</strong>-second explainer video in French, English and Spanish, made with your real photos and a voice-over. Jennifer, our AI actress, can present it on screen. Any AI-made voice or image is declared in the video.</span></p>
         <div class="opt">
           <span class="name"><span lang="en">Once</span></span>
           <span class="price"><span lang="en">from <b>$499</b></span></span>
@@ -362,10 +364,10 @@ footer a{color:var(--blanc)}
           <span class="name"><span lang="en">Every month</span></span>
           <span class="price"><span lang="en">from <b>$399</b> / month</span></span>
           
-          <ul lang="en"><li>12-month licence for your accounts and ads</li><li>One round of revisions per video</li><li>Spanish version as an option</li></ul>
+          <ul lang="en"><li><strong class="num">12</strong>-month licence for your accounts and ads</li><li>One round of revisions per video</li><li>Spanish version as an option</li></ul>
           
         </div>
-        <p class="cond"><span lang="en">Comes with service B: your social accounts get fixed before a video goes on them. For a 15-second ad, see <a href="/en/jennshems/?lang=en#offres">Jennifer's offers</a>.</span></p>
+        <p class="cond"><span lang="en">Comes with service B: your social accounts get fixed before a video goes on them. For a <strong class="num">15</strong>-second ad, see <a href="/en/jennshems/?lang=en#offres">Jennifer's offers</a>.</span></p>
       </article>
       <article class="card">
         <span class="letter">B</span>
@@ -417,7 +419,7 @@ footer a{color:var(--blanc)}
       <article class="card">
         <span class="letter">D</span>
         <h3><span lang="en">Website design</span></h3>
-        <p class="what"><span lang="en">A new site, or a redesign of yours: clear on a phone, fast, in French and English, and built to lead to the call.</span></p>
+        <p class="what"><span lang="en">A new site, or a redesign of yours: clear on a phone, fast, in French, English and Spanish, and built to lead to the call.</span></p>
         <div class="opt">
           <span class="name"><span lang="en">New site or redesign</span></span>
           <span class="price"><span lang="en"><b>Custom quote</b></span></span>
@@ -490,7 +492,7 @@ footer a{color:var(--blanc)}
           <p class="ops-next"><span lang="en">Then, if needed: a connected system, custom apps, monthly care.</span></p>
         </div>
         <div class="ops-box ops-case">
-          <b class="ops-k"><span lang="en">Pilot project: a rental agency in Montreal</span></b>
+          <b class="ops-k"><span lang="en">Pilot project: an apartment rental agency in Montreal</span></b>
           <p class="ba"><span class="ba-k"><span lang="en">Before</span></span><span lang="en">A messy Excel file only the owner understood.</span></p>
           <p class="ba"><span class="ba-k"><span lang="en">After</span></span><span lang="en">A clean database, a shared inventory, visits booked into the calendar automatically, a dashboard for management and an app for each agent.</span></p>
         </div>
@@ -504,7 +506,7 @@ footer a{color:var(--blanc)}
     <div class="founder">
       <b><span lang="en">Founding price for our first 10 clients</span></b>
       
-      <p lang="en">Our first 10 clients pay the lower founding price on every service, until March 31, 2027 at the latest. In return, they let us show the work and its results, and give an honest testimonial about 30 days after it goes live. The discount never depends on a favourable review. A monthly service keeps its founding price for 6 months.</p>
+      <p lang="en">Our first <strong class="num">10</strong> clients pay the lower founding price on every service, until March 31, 2027 at the latest. In return, they let us show the work and its results, and give an honest testimonial about <strong class="num">30</strong> days after it goes live. The discount never depends on a favourable review. A monthly service keeps its founding price for <strong class="num">6</strong> months.</p>
       
     </div>
     <p class="small"><span lang="en">“Custom quote”: the price is set after the express audit or the diagnostic, for your situation. Ad budget is always paid by you, directly to the platform.</span></p>
@@ -527,7 +529,7 @@ footer a{color:var(--blanc)}
     <hr class="rule">
     <h2><span lang="en">Why CCC Studios</span></h2>
     <div class="why">
-      <div class="why-i"><b lang="en">The content, not just the system</b><p lang="en">A site and ads need something to show. We make it: short videos made with your real photos, a voice-over and, if you want, Jennifer, our declared AI actress. Delivered in 5 business days.</p></div>
+      <div class="why-i"><b lang="en">The content, not just the system</b><p lang="en">A site and ads need something to show. We make it: short videos made with your real photos, a voice-over and, as an option, Jennifer, our declared AI actress. Delivered in <strong class="num">5</strong> business days.</p></div>
       <div class="why-i"><b lang="en">Three languages, one person</b><p lang="en">Dan answers you himself, in French, English or Spanish, from the first call to the monthly report.</p></div>
       <div class="why-i"><b lang="en">Numbers, not adjectives</b><p lang="en">We record your starting point, fix what pays most first, and show you the real numbers every month.</p></div>
     </div>
@@ -540,17 +542,17 @@ footer a{color:var(--blanc)}
     <h2><span lang="en">How it works</span></h2>
     <p class="sub"><span lang="en">You deal with a real person from start to finish. Nothing goes live without your written OK.</span></p>
     <div class="steps">
-      <div class="step"><span class="when"><span lang="en">1 business day</span></span><b lang="en">The express audit</b><p lang="en">One page on what a customer sees of you, and the 3 fixes worth the most.</p></div>
-      <div class="step"><span class="when"><span lang="en">Quote in 1 business day</span></span><b lang="en">A call, a quote</b><p lang="en">We pick the services together. The quote is clear, line by line.</p></div>
+      <div class="step"><span class="when"><span lang="en"><strong class="num">1</strong> business day</span></span><b lang="en">The express audit</b><p lang="en">One page on what a customer sees of you, and the <strong class="num">3</strong> fixes worth the most.</p></div>
+      <div class="step"><span class="when"><span lang="en">Quote in <strong class="num">1</strong> business day</span></span><b lang="en">A call, a quote</b><p lang="en">We pick the services together. The quote is clear, line by line.</p></div>
       <div class="step"><span class="when"><span lang="en">Before we start</span></span><b lang="en">The starting point</b><p lang="en">We record your numbers before we start, so each month compares honestly.</p></div>
-      <div class="step"><span class="when"><span lang="en">5 business days after the deposit</span></span><b lang="en">The refresh</b><p lang="en">Prepared as a draft, shown with its checklist, then put live.</p></div>
+      <div class="step"><span class="when"><span lang="en"><strong class="num">5</strong> business days after the deposit</span></span><b lang="en">The refresh</b><p lang="en">Prepared as a draft, shown with its checklist, then put live.</p></div>
     </div>
     <div class="month first">
       <h3><span lang="en">The first month, in detail</span></h3>
       
-      <ol lang="en"><li>We learn your business: your services, your best customers, what sets you apart.</li><li>We take stock of what exists: Google profile, site, social media, messages.</li><li>We set the strategy: 3 or 4 post themes and your main message.</li><li>We define your style: colours, fonts, images and tone.</li><li>We prepare your first calendar and the first posts.</li><li>You approve, we set up the routine, then we post.</li></ol>
+      <ol lang="en"><li>We learn your business: your services, your best customers, what sets you apart.</li><li>We take stock of what exists: Google profile, site, social media, messages.</li><li>We set the strategy: <strong class="num">3 or 4</strong> post themes and your main message.</li><li>We define your style: colours, fonts, images and tone.</li><li>We prepare your first calendar and the first posts.</li><li>You approve, we set up the routine, then we post.</li></ol>
       
-      <p class="measure-note" lang="en">After 4 weeks: your strategy on one page, your style defined and your first posts approved.</p>
+      <p class="measure-note" lang="en">After <strong class="num">4</strong> weeks: your strategy on one page, your style defined and your first posts approved.</p>
     </div>
     <div class="month">
       <h3><span lang="en">Then, every month</span></h3>
@@ -577,7 +579,7 @@ footer a{color:var(--blanc)}
       <div class="p"><b lang="en">You keep your accounts</b><p lang="en">Your accounts stay in your name. You give us access, and you can remove it any time.</p></div>
       <div class="p"><b lang="en">AI is declared</b><p lang="en">Jennifer always carries the AI label, and an AI-made image is marked as such. Your real work is shown with your real photos.</p></div>
       <div class="p"><b lang="en">French first</b><p lang="en">Every commercial post has its French version, as Quebec law requires. English follows; Spanish on request.</p></div>
-      <div class="p"><b lang="en">A simple commitment</b><p lang="en">No contract: monthly services run month to month, with 30 days' notice to stop. Setup is paid once. Commit to 3 months: −10% on the monthly price.</p></div>
+      <div class="p"><b lang="en">A simple commitment</b><p lang="en">No contract: monthly services run month to month, with <strong class="num">30</strong> days' notice to stop. Setup is paid once. Commit to <strong class="num">3</strong> months: <strong class="num">−10%</strong> on the monthly price.</p></div>
       <div class="p"><b lang="en">Your claims, approved</b><p lang="en">We publish nothing about your services, prices or years in business that you haven't confirmed in writing.</p></div>
     </div>
   </div>
@@ -601,7 +603,7 @@ footer a{color:var(--blanc)}
   <div class="wrap">
     <h2><span lang="en">First, let's see what people see of you</span></h2>
     <p><span lang="en">Send us your business name; Dan sends you your express audit.</span></p>
-    <p class="zone" style="margin-top:10px;font-size:15px"><span lang="en">We serve businesses in Montreal, Laval, the North Shore and the West Island, and across Quebec. Everything is done remotely, with your photos; an in-person meeting is possible on request.</span></p>
+    <p class="zone" style="margin-top:10px;font-size:15px"><span lang="en">We serve businesses in Montreal, Laval, the North Shore and the West Island, and across Canada. Everything is done remotely, with your photos; an in-person meeting is possible on request.</span></p>
     <div class="ctas">
       <a class="btn btn-main js-mail" href="mailto:bonjour@ccc-studios.com"><span lang="en">Ask for my express audit</span></a>
     </div>
