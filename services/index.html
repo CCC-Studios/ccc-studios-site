@@ -238,6 +238,7 @@ footer a{color:var(--blanc)}
 .demo-how a{color:var(--ambre)}
 strong.num{font-weight:700;color:inherit}
 .toc{display:grid;gap:10px;margin:18px 0 6px}@media(min-width:760px){.toc{grid-template-columns:repeat(3,1fr)}}.toc-f{border:1px solid var(--bronze);border-radius:14px;padding:14px 16px;background:#fff}.toc-h{display:flex;gap:8px;align-items:baseline;font-family:Lora,Georgia,serif;font-size:22px;line-height:1.15;color:var(--minuit);text-decoration:none;margin-bottom:8px}.toc-h b{color:var(--bronze);font-weight:500}.toc ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.toc li a{display:block;color:var(--minuit);text-decoration:none;font-size:15.5px;line-height:1.35;padding:2px 0}.toc li a b{color:var(--bronze);font-weight:600;margin-right:6px}.toc a:hover,.toc a:focus-visible{text-decoration:underline}details.famd>summary{list-style:none;cursor:pointer;position:relative;padding-right:44px}details.famd>summary::-webkit-details-marker{display:none}details.famd>summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:Lora,Georgia,serif;font-size:34px;line-height:1;color:var(--bronze)}details.famd[open]>summary::after{content:"\2212"}details.famd>.svc,details.famd>.ops{margin-top:14px}
+details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-right:36px}details.svcd>summary::-webkit-details-marker{display:none}details.svcd>summary::after{content:"+";position:absolute;right:0;top:0;font-family:Lora,Georgia,serif;font-size:28px;line-height:1;color:var(--bronze)}details.svcd[open]>summary::after{content:"\2212"}details.quote{border:1px solid var(--bronze);border-radius:14px;padding:14px 18px;margin:12px 0 6px;background:#fff}details.quote>summary{list-style:none;cursor:pointer;font-family:Lora,Georgia,serif;font-size:22px;color:var(--minuit);position:relative;padding-right:36px}details.quote>summary::-webkit-details-marker{display:none}details.quote>summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:28px;color:var(--bronze)}details.quote[open]>summary::after{content:"\2212"}.q-intro{font-size:14.5px;margin:8px 0 10px}.q-svc{border-top:1px solid rgba(0,0,0,.08);padding:8px 0}.q-svc>b{display:block;font-size:15px;color:var(--minuit);margin-bottom:4px}.q-svc label{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0;min-height:36px;cursor:pointer}.q-svc input{width:20px;height:20px;accent-color:var(--bronze);flex:none}.q-svc .q-p{margin-left:auto;font-weight:600;white-space:nowrap}.q-out{background:var(--minuit);color:var(--blanc);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px;display:grid;gap:4px}.q-out strong{font-size:18px}.q-out .q-small{font-size:13px;opacity:.85}.q-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.q-btns a{display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:600}.q-btns .q-mail{background:var(--ambre);color:var(--noir)}.q-btns .q-call{border:1px solid var(--minuit);color:var(--minuit)}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -348,15 +349,16 @@ strong.num{font-weight:700;color:inherit}
     <h2><span lang="fr">Trois familles de services</span></h2>
     <p class="sub"><span lang="fr">Touchez une famille pour voir ses services. Prenez ce dont vous avez besoin, une fois ou chaque mois. Prix de départ en dollars canadiens, avant taxes; la soumission donne le prix exact selon votre situation.</span></p>
     <nav class="toc" aria-label="Les services en bref"><div class="toc-f"><a class="toc-h" href="#fam-1"><b>1</b> Être vu</a><ul><li><a href="#svc-1a"><b>1A</b>Pubs vidéo avec vos photos</a></li><li><a href="#svc-1b"><b>1B</b>Réseaux sociaux</a></li><li><a href="#svc-1c"><b>1C</b>Stratégie publicitaire</a></li></ul></div><div class="toc-f"><a class="toc-h" href="#fam-2"><b>2</b> Être choisi</a><ul><li><a href="#svc-2a"><b>2A</b>Conception de site web</a></li><li><a href="#svc-2b"><b>2B</b>Fiche Google et référencement</a></li><li><a href="#svc-2c"><b>2C</b>Image de marque</a></li></ul></div><div class="toc-f"><a class="toc-h" href="#fam-3"><b>3</b> Mieux opérer</a><ul><li><a href="#svc-3a"><b>3A</b>Optimisation des opérations : IA et automatisation</a></li></ul></div></nav>
+    <details class="quote" id="estimer"><summary>Estimer mon projet</summary><p class="q-intro">Cochez ce qui vous intéresse. Estimation selon nos prix de départ, avant taxes; la soumission donne le prix exact.</p><div id="q-list"></div><div class="q-out" id="q-out" aria-live="polite"></div></details>
 
     <details class="famd" id="fam-1"><summary class="fam">
       <span class="fam-n">1</span>
       <div><h3 class="fam-t"><span lang="fr">Être vu</span></h3><p><span lang="fr">Qu'on vous trouve, sur les réseaux comme dans les publicités.</span></p></div>
     </summary>    <div class="svc">
-      <article class="card" id="svc-1a">
+      <article class="card" id="svc-1a"><details class="svcd"><summary>
         <span class="letter">1A</span>
         <h3><span lang="fr">Pubs vidéo avec vos photos</span></h3>
-        <p class="what"><span lang="fr">Une vidéo explicative de <strong class="num">30 à 40</strong> secondes, en français et en anglais, faite avec vos vraies photos et une voix hors champ. Toute voix ou image créée par IA est déclarée dans la vidéo.</span></p>
+        <p class="what"><span lang="fr">Une vidéo explicative de <strong class="num">30 à 40</strong> secondes, en français et en anglais, faite avec vos vraies photos et une voix hors champ. Toute voix ou image créée par IA est déclarée dans la vidéo.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="fr">Une fois</span></span>
           <span class="price"><span lang="fr">à partir de <b>499 $</b></span></span>
@@ -367,12 +369,12 @@ strong.num{font-weight:700;color:inherit}
           <ul lang="fr"><li>Licence de <strong class="num">12</strong> mois pour vos comptes et vos pubs</li><li>Une ronde de modifications par vidéo</li><li>Version espagnole en option</li></ul>
           
           
-        </div>
+        </div></details>
       </article>
-      <article class="card" id="svc-1b">
+      <article class="card" id="svc-1b"><details class="svcd"><summary>
         <span class="letter">1B</span>
         <h3><span lang="fr">Réseaux sociaux</span></h3>
-        <p class="what"><span lang="fr">Facebook, Instagram et une chaîne YouTube pour vos vidéos : une image claire et uniforme, puis des publications régulières.</span></p>
+        <p class="what"><span lang="fr">Facebook, Instagram et une chaîne YouTube pour vos vidéos : une image claire et uniforme, puis des publications régulières.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="fr">Remise à neuf</span></span>
           <span class="price"><span lang="fr">à partir de <b>599 $</b></span></span>
@@ -387,12 +389,12 @@ strong.num{font-weight:700;color:inherit}
           
           
         </div>
-        <p class="cond"><span lang="fr">Frais d'ouverture la première fois; la remise à neuf est comprise.</span></p>
+        <p class="cond"><span lang="fr">Frais d'ouverture la première fois; la remise à neuf est comprise.</span></p></details>
       </article>
-      <article class="card" id="svc-1c">
+      <article class="card" id="svc-1c"><details class="svcd"><summary>
         <span class="letter">1C</span>
         <h3><span lang="fr">Stratégie publicitaire</span></h3>
-        <p class="what"><span lang="fr">Où annoncer, à qui, avec quel budget et à quelle fréquence : Facebook, Instagram, Google et YouTube. Puis on suit les chiffres chaque mois.</span></p>
+        <p class="what"><span lang="fr">Où annoncer, à qui, avec quel budget et à quelle fréquence : Facebook, Instagram, Google et YouTube. Puis on suit les chiffres chaque mois.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="fr">Plan publicitaire</span></span>
           <span class="price"><span lang="fr"><b>Sur devis</b></span></span>
@@ -407,7 +409,7 @@ strong.num{font-weight:700;color:inherit}
           
           
         </div>
-        <p class="cond"><span lang="fr">Le budget publicitaire, c'est le montant que vous réservez à la durée de vos pubs et au ciblage de votre auditoire sur chaque réseau social. Il exclut nos frais, et vous le payez directement à la plateforme du réseau social; il ne passe jamais par nous. Pour l'instant, la gestion mensuelle est offerte sur demande, à quelques clients à la fois.</span></p>
+        <p class="cond"><span lang="fr">Le budget publicitaire, c'est le montant que vous réservez à la durée de vos pubs et au ciblage de votre auditoire sur chaque réseau social. Il exclut nos frais, et vous le payez directement à la plateforme du réseau social; il ne passe jamais par nous. Pour l'instant, la gestion mensuelle est offerte sur demande, à quelques clients à la fois.</span></p></details>
       </article>
     </div>
     </details>
@@ -416,10 +418,10 @@ strong.num{font-weight:700;color:inherit}
       <span class="fam-n">2</span>
       <div><h3 class="fam-t"><span lang="fr">Être choisi</span></h3><p><span lang="fr">Une fois trouvé, qu'on vous choisisse : un site, une fiche et une image qui inspirent confiance.</span></p></div>
     </summary>    <div class="svc">
-      <article class="card" id="svc-2a">
+      <article class="card" id="svc-2a"><details class="svcd"><summary>
         <span class="letter">2A</span>
         <h3><span lang="fr">Conception de site web</span></h3>
-        <p class="what"><span lang="fr">Un nouveau site, ou la refonte du vôtre : clair sur cellulaire, rapide, en français et en anglais, et pensé pour mener à l'appel.</span></p>
+        <p class="what"><span lang="fr">Un nouveau site, ou la refonte du vôtre : clair sur cellulaire, rapide, en français et en anglais, et pensé pour mener à l'appel.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="fr">Nouveau site ou refonte</span></span>
           <span class="price"><span lang="fr"><b>Sur devis</b></span></span>
@@ -427,12 +429,12 @@ strong.num{font-weight:700;color:inherit}
           
           
         </div>
-        <p class="cond"><span lang="fr">Le site reste à votre nom. L'entretien mensuel se prend avec le service 2B.</span></p>
+        <p class="cond"><span lang="fr">Le site reste à votre nom. L'entretien mensuel se prend avec le service 2B.</span></p></details>
       </article>
-      <article class="card" id="svc-2b">
+      <article class="card" id="svc-2b"><details class="svcd"><summary>
         <span class="letter">2B</span>
         <h3><span lang="fr">Fiche Google et référencement</span></h3>
-        <p class="what"><span lang="fr">Ce qu'un client voit quand il vous cherche : la bonne catégorie, les bons services, les bonnes coordonnées, et un site qui le mène à l'appel.</span></p>
+        <p class="what"><span lang="fr">Ce qu'un client voit quand il vous cherche : la bonne catégorie, les bons services, les bonnes coordonnées, et un site qui le mène à l'appel.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="fr">Remise à neuf</span></span>
           <span class="price"><span lang="fr">à partir de <b>1 200 $</b></span></span>
@@ -447,20 +449,19 @@ strong.num{font-weight:700;color:inherit}
           
           
         </div>
-        <p class="cond"><span lang="fr">Pour un site modifiable (WordPress, Wix, Squarespace); sinon, soumission à part. Frais d'ouverture pour l'entretien mensuel; la remise à neuf est comprise.</span></p>
+        <p class="cond"><span lang="fr">Pour un site modifiable (WordPress, Wix, Squarespace); sinon, soumission à part. Frais d'ouverture pour l'entretien mensuel; la remise à neuf est comprise.</span></p></details>
       </article>
-      <article class="card" id="svc-2c">
+      <article class="card" id="svc-2c"><details class="svcd"><summary>
         <span class="letter">2C</span>
         <h3><span lang="fr">Image de marque</span></h3>
-        <p class="what"><span lang="fr">Un logo plus net, des couleurs et des polices qui vont ensemble, et des gabarits prêts pour vos réseaux, vos soumissions et vos cartes.</span></p>
+        <p class="what"><span lang="fr">Un logo plus net, des couleurs et des polices qui vont ensemble, et des gabarits prêts pour vos réseaux, vos soumissions et vos cartes.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="fr">Remise à neuf</span></span>
           <span class="price"><span lang="fr"><b>Sur devis</b></span></span>
           <ul lang="fr"><li>Logo retravaillé, en haute qualité</li><li>Palette de couleurs et polices</li><li>Gabarits pour vos réseaux et vos documents, avec un petit guide</li></ul>
           
           
-        </div>
-        <p class="cond"><span lang="fr">Votre logo reste le vôtre : on le modernise, on ne le remplace pas sans votre accord.</span></p>
+        </div></details>
       </article>
     </div>
     </details>
@@ -470,11 +471,11 @@ strong.num{font-weight:700;color:inherit}
       <div><h3 class="fam-t"><span lang="fr">Mieux opérer</span></h3><p><span lang="fr">Moins de temps perdu, moins de coûts, moins d'erreurs, derrière le comptoir.</span></p></div>
     </summary>
     <div class="ops" id="svc-3a">
-      <div class="ops-head">
+      <details class="svcd"><summary class="ops-head">
         <span class="letter">3A</span>
         <h3><span lang="fr">Optimisation des opérations : <span class="it">IA et automatisation</span></span></h3>
         <p class="ops-lead"><span lang="fr">Votre entreprise roule sur un fichier Excel que vous seul comprenez? Des heures partent chaque semaine dans les soumissions, les suivis et les horaires? On organise vos opérations, puis on bâtit les outils autour.</span></p>
-      </div>
+      </summary>
       <ol class="method"><li><b><span lang="fr">Diagnostiquer</span></b><span><span lang="fr">On observe un processus et on mesure le temps qu'il prend.</span></span></li><li><b><span lang="fr">Remettre en ordre</span></b><span><span lang="fr">Vos données réunies dans un seul endroit propre et fiable.</span></span></li><li><b><span lang="fr">Structurer</span></b><span><span lang="fr">Des données bien pensées, faciles à trier et à suivre.</span></span></li><li><b><span lang="fr">Connecter</span></b><span><span lang="fr">Formules, calendrier, courriels et outils d'IA font le travail répétitif.</span></span></li><li><b><span lang="fr">Déployer</span></b><span><span lang="fr">Un tableau de bord pour vous, des outils simples pour votre équipe.</span></span></li><li><b><span lang="fr">Mesurer</span></b><span><span lang="fr">On compare au point de départ : heures, erreurs, délais.</span></span></li></ol>
       <div class="ops-grid">
         <div class="ops-box">
@@ -501,6 +502,7 @@ strong.num{font-weight:700;color:inherit}
         <p><a href="/a-propos/"><b>Dan Ortega</b></a> · <span lang="fr">diplômé du baccalauréat en génie industriel (BEng), Université Concordia, École de génie et d'informatique Gina Cody, 2021 · ancien gestionnaire de projet chez Airbus. Il y a appris à optimiser des lignes de production; il applique la même méthode à votre bureau.</span></p>
         <p><span lang="fr"><b>Vos données d'abord.</b> Avant qu'un outil touche aux renseignements de vos clients, on vérifie avec vous qu'il respecte la Loi 25. Vos outils et vos données restent à votre nom.</span></p>
       </div>
+      </details>
     </div>
     </details>
 
@@ -895,5 +897,6 @@ body.mnu-fige{overflow:hidden}
 <style>@keyframes demoPulse{0%{box-shadow:0 0 0 0 rgba(255,196,12,.0)}30%{box-shadow:0 0 0 6px rgba(255,196,12,.55)}100%{box-shadow:0 0 0 0 rgba(255,196,12,0)}}
 #demo.demo-pulse .phone{animation:demoPulse 1.6s ease-out}
 @media (prefers-reduced-motion: reduce){#demo.demo-pulse .phone{animation:none}}</style>
-<script>(function(){function go(h){var t=document.getElementById(h);if(!t)return false;var d=t.closest("details.famd")||(t.matches("details.famd")?t:null);if(d)d.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});return true;}document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){if(go(a.getAttribute("href").slice(1))){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));}});});if(/^#(svc|fam)-/.test(location.hash))go(location.hash.slice(1));})();</script>
+<script>(function(){function go(h){var t=document.getElementById(h);if(!t)return false;var d=t.closest("details.famd")||(t.matches("details.famd")?t:null);if(d)d.open=true;var sd=t.querySelector&&t.querySelector("details.svcd");if(sd)sd.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});return true;}document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){if(go(a.getAttribute("href").slice(1))){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));}});});if(/^#(svc|fam)-/.test(location.hash))go(location.hash.slice(1));})();</script>
+<script>(function(){var T={"sum": "Estimer mon projet", "intro": "Cochez ce qui vous intéresse. Estimation selon nos prix de départ, avant taxes; la soumission donne le prix exact.", "once": "Une fois : à partir de", "month": "Chaque mois : à partir de", "quote": "Prix après l’audit, sur soumission :", "none": "Cochez au moins un service.", "commit": "Engagez-vous 3 mois : −10 % sur le mensuel.", "mail": "Envoyer par courriel", "call": "Appeler Dan", "subj": "Demande d’estimation", "hello": "Bonjour Dan,\n\nJ’aimerais une soumission pour :\n", "est": "\nEstimation en ligne : ", "end": "\n\nMon entreprise : \nMa ville : \nMon téléphone : \n\nMerci!", "per": "/ mois", "mon": "mois"},TEL="+14384043409",MAIL="bonjour@ccc-studios.com";var box=document.getElementById("q-list"),out=document.getElementById("q-out");if(!box)return;function txt(e){return e?e.textContent.replace(/\s+/g," ").trim():"";}document.querySelectorAll("#services [id^=svc-]").forEach(function(c){var code=txt(c.querySelector(".letter")),title=txt(c.querySelector("h3"));var opts=c.querySelectorAll(".opt");if(!opts.length)return;var g=document.createElement("div");g.className="q-svc";var b=document.createElement("b");b.textContent=code+" \u00b7 "+title;g.appendChild(b);opts.forEach(function(o){var name=txt(o.querySelector(".name")),price=txt(o.querySelector(".price"));var pc=price.replace(/[\s\u00a0\u202f,]/g,"");var m=pc.match(/\$(\d+)/)||pc.match(/(\d+)\$/);var val=m?parseInt(m[1],10):null;var monthly=price.indexOf(T.per)>-1;var l=document.createElement("label");var i=document.createElement("input");i.type="checkbox";i.dataset.code=code;i.dataset.name=name;i.dataset.title=title;i.dataset.val=val===null?"":val;i.dataset.m=monthly?"1":"";var s=document.createElement("span");s.textContent=name;var p=document.createElement("span");p.className="q-p";p.textContent=val===null?price:money(val)+(monthly?" "+T.per:"");l.appendChild(i);l.appendChild(s);l.appendChild(p);g.appendChild(l);i.addEventListener("change",calc);});box.appendChild(g);});function money(n){return n.toLocaleString("fr-CA")+" $";}function calc(){var once=0,mon=0,q=[],lines=[];box.querySelectorAll("input:checked").forEach(function(i){var v=i.dataset.val;lines.push("- "+i.dataset.code+" "+i.dataset.title+" : "+i.dataset.name);if(v===""){q.push(i.dataset.code+" "+i.dataset.name);}else if(i.dataset.m){mon+=+v;}else{once+=+v;}});if(!lines.length){out.innerHTML="<span>"+T.none+"</span>";return;}var h="";if(once)h+="<span>"+T.once+" <strong>"+money(once)+"</strong></span>";if(mon)h+="<span>"+T.month+" <strong>"+money(mon)+" "+T.per+"</strong></span>";if(q.length)h+="<span>"+T.quote+" "+q.join(", ")+"</span>";if(mon)h+="<span class=q-small>"+T.commit+"</span>";var est=[];if(once)est.push(T.once+" "+money(once));if(mon)est.push(T.month+" "+money(mon)+" "+T.per);var body=T.hello+lines.join("\n")+(est.length?T.est+est.join(" ; "):"")+T.end;h+="<div class=q-btns><a class=q-mail href=\"mailto:"+MAIL+"?subject="+encodeURIComponent(T.subj)+"&body="+encodeURIComponent(body)+"\">"+T.mail+"</a><a class=q-call href=\"tel:"+TEL+"\">"+T.call+"</a></div>";out.innerHTML=h;}calc();})();</script>
 </body></html>
