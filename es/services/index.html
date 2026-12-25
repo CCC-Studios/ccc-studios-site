@@ -84,7 +84,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.12;margin-bottom:10px;color:var(
 .svc{display:grid;gap:20px}
 @media(min-width:900px){.svc{grid-template-columns:repeat(3,1fr)}}
 .card{border:1px solid var(--bronze);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--blanc)}
-.card .letter{font-family:"Tenor Sans",Inter,sans-serif;letter-spacing:.14em;font-size:13px;color:var(--bronze)}
+.card .letter{font-family:"Tenor Sans",Inter,sans-serif;letter-spacing:.14em;font-size:26px;line-height:1;font-weight:600;color:var(--bronze)}
 .card h3{font-size:24px;color:var(--minuit);line-height:1.15}
 .card .what{font-size:15px}
 .opt{border-top:1px solid var(--bronze);padding-top:12px;display:grid;gap:4px}
@@ -148,7 +148,7 @@ footer a{color:var(--blanc)}
 .fam-t{font-size:clamp(24px,3vw,30px);color:var(--minuit);line-height:1.1}
 .fam p{font-size:15.5px;margin-top:4px}
 .ops{background:var(--minuit);color:var(--blanc);border-radius:18px;padding:clamp(22px,4vw,40px);display:grid;gap:26px}
-.ops .letter{font-family:"Tenor Sans",Inter,sans-serif;letter-spacing:.14em;font-size:13px;color:var(--ambre)}
+.ops .letter{font-family:"Tenor Sans",Inter,sans-serif;letter-spacing:.14em;font-size:26px;line-height:1;font-weight:600;color:var(--ambre)}
 .ops h3{font-size:clamp(24px,3.4vw,34px);line-height:1.12;margin:8px 0 12px;text-wrap:balance}
 .ops h3 .it{color:var(--ambre)}
 .ops-lead{font-size:17px;max-width:40em}
@@ -237,6 +237,8 @@ footer a{color:var(--blanc)}
 .demo-how{margin-top:14px;font-size:14px;color:var(--creme);max-width:36em}
 .demo-how a{color:var(--ambre)}
 strong.num{font-weight:700;color:inherit}
+.toc{display:grid;gap:10px;margin:18px 0 6px}@media(min-width:760px){.toc{grid-template-columns:repeat(3,1fr)}}.toc-f{border:1px solid var(--bronze);border-radius:14px;padding:14px 16px;background:#fff}.toc-h{display:flex;gap:8px;align-items:baseline;font-family:Lora,Georgia,serif;font-size:22px;line-height:1.15;color:var(--minuit);text-decoration:none;margin-bottom:8px}.toc-h b{color:var(--bronze);font-weight:500}.toc ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.toc li a{display:block;color:var(--minuit);text-decoration:none;font-size:15.5px;line-height:1.35;padding:2px 0}.toc li a b{color:var(--bronze);font-weight:600;margin-right:6px}.toc a:hover,.toc a:focus-visible{text-decoration:underline}details.famd>summary{list-style:none;cursor:pointer;position:relative;padding-right:44px}details.famd>summary::-webkit-details-marker{display:none}details.famd>summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:Lora,Georgia,serif;font-size:34px;line-height:1;color:var(--bronze)}details.famd[open]>summary::after{content:"\2212"}details.famd>.svc,details.famd>.ops{margin-top:14px}
+details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-right:36px}details.svcd>summary::-webkit-details-marker{display:none}details.svcd>summary::after{content:"+";position:absolute;right:0;top:0;font-family:Lora,Georgia,serif;font-size:28px;line-height:1;color:var(--bronze)}details.svcd[open]>summary::after{content:"\2212"}details.quote{border:1px solid var(--bronze);border-radius:14px;padding:14px 18px;margin:12px 0 6px;background:#fff}details.quote>summary{list-style:none;cursor:pointer;font-family:Lora,Georgia,serif;font-size:22px;color:var(--minuit);position:relative;padding-right:36px}details.quote>summary::-webkit-details-marker{display:none}details.quote>summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:28px;color:var(--bronze)}details.quote[open]>summary::after{content:"\2212"}.q-intro{font-size:14.5px;margin:8px 0 10px}.q-svc{border-top:1px solid rgba(0,0,0,.08);padding:8px 0}.q-svc>b{display:block;font-size:15px;color:var(--minuit);margin-bottom:4px}.q-svc label{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0;min-height:36px;cursor:pointer}.q-svc input{width:20px;height:20px;accent-color:var(--bronze);flex:none}.q-svc .q-p{margin-left:auto;font-weight:600;white-space:nowrap}.q-out{background:var(--minuit);color:var(--blanc);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px;display:grid;gap:4px}.q-out strong{font-size:18px}.q-out .q-small{font-size:13px;opacity:.85}.q-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.q-btns a{display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:600}.q-btns .q-mail{background:var(--ambre);color:var(--noir)}.q-btns .q-call{border:1px solid var(--minuit);color:var(--minuit)}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -247,7 +249,7 @@ strong.num{font-weight:700;color:inherit}
 <link rel="alternate" hreflang="en-CA" href="https://ccc-studios.com/en/services/">
 <link rel="alternate" hreflang="es" href="https://ccc-studios.com/es/services/">
 <link rel="alternate" hreflang="x-default" href="https://ccc-studios.com/services/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ccc-studios.com/es/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://ccc-studios.com/es/services/"}]},{"@type":"WebPage","@id":"https://ccc-studios.com/es/services/","url":"https://ccc-studios.com/es/services/","name":"Ficha de Google y anuncios en video para contratistas","description":"Auditoría gratuita de su ficha de Google en 1 día hábil. Anuncios de 15 segundos con sus fotos reales en 5 días, sin rodaje. Montreal, Laval, Rive-Nord.","inLanguage":"es","isPartOf":{"@id":"https://ccc-studios.com/#site"},"about":{"@id":"https://ccc-studios.com/#org"}},{"@type":"Service","name":"Anuncios en video con sus fotos","serviceType":"Anuncios en video con sus fotos","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Redes sociales","serviceType":"Redes sociales","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Estrategia publicitaria","serviceType":"Estrategia publicitaria","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Diseño de sitio web","serviceType":"Diseño de sitio web","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Perfil de Google y SEO","serviceType":"Perfil de Google y SEO","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Imagen de marca","serviceType":"Imagen de marca","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Optimización de operaciones: IA y automatización","serviceType":"Optimización de operaciones: IA y automatización","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué empezar por el perfil de Google?","acceptedAnswer":{"@type":"Answer","text":"Porque muchas veces es ahí donde el cliente lo encuentra primero, antes que su sitio o sus redes. Una categoría o datos equivocados pueden hacerle perder llamadas sin que nadie lo note."}},{"@type":"Question","name":"¿Se va a notar que lo hizo una IA?","acceptedAnswer":{"@type":"Answer","text":"Lo que mostramos de su trabajo son sus fotos reales. La voz es sintética, y el video lo indica. Si prefiere una presentadora en pantalla, Jennifer es una opción, siempre declarada como IA. Una persona escribe cada guion y elige cada imagen."}},{"@type":"Question","name":"¿Tengo que tomar varios servicios?","acceptedAnswer":{"@type":"Answer","text":"No. Cada servicio se toma solo, una vez o cada mes. La única regla: un video va con el servicio B, para que sus redes estén listas para recibirlo."}},{"@type":"Question","name":"¿La ficha de Google cuesta dinero?","acceptedAnswer":{"@type":"Answer","text":"No. La ficha de empresa de Google es gratuita: Google no la vende. Lo que usted paga es nuestro trabajo. Usted sigue siendo el propietario de su ficha; nosotros solo somos administradores, y puede quitarnos cuando quiera. Google explica lo que hay que saber antes de trabajar con una agencia en esta página."}},{"@type":"Question","name":"¿Cómo se paga?","acceptedAnswer":{"@type":"Answer","text":"Para un servicio de una vez: la mitad al inicio y la mitad al aceptar. Para un servicio mensual: se paga por adelantado el día 1 de cada mes. Por transferencia Interac."}},{"@type":"Question","name":"¿Hablan español?","acceptedAnswer":{"@type":"Answer","text":"Sí. Dan hace las llamadas y reuniones en francés, inglés o español, y sus publicaciones pueden tener una versión en español."}},{"@type":"Question","name":"¿Y la publicidad pagada?","acceptedAnswer":{"@type":"Answer","text":"Es el servicio C. Hacemos el plan y el seguimiento, una vez que sus cuentas estén en orden. El presupuesto va directo de usted a la plataforma, en sus propias cuentas; nunca pasa por nosotros. Por ahora, el seguimiento mensual se ofrece a pedido, a pocos clientes a la vez."}},{"@type":"Question","name":"¿La optimización es solo IA?","acceptedAnswer":{"@type":"Answer","text":"No. Empezamos por la IA porque es nuestra especialidad, pero el método viene de la ingeniería industrial: primero mejoramos el proceso y luego elegimos la herramienta. A veces una simple fórmula funciona mejor que una IA, y se lo diremos."}}]}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ccc-studios.com/es/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://ccc-studios.com/es/services/"}]},{"@type":"WebPage","@id":"https://ccc-studios.com/es/services/","url":"https://ccc-studios.com/es/services/","name":"Ficha de Google y anuncios en video para contratistas","description":"Auditoría gratuita de su ficha de Google en 1 día hábil. Anuncios de 15 segundos con sus fotos reales en 5 días, sin rodaje. Montreal, Laval, Rive-Nord.","inLanguage":"es","isPartOf":{"@id":"https://ccc-studios.com/#site"},"about":{"@id":"https://ccc-studios.com/#org"}},{"@type":"Service","name":"Anuncios en video con sus fotos","serviceType":"Anuncios en video con sus fotos","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Redes sociales","serviceType":"Redes sociales","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Estrategia publicitaria","serviceType":"Estrategia publicitaria","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Diseño de sitio web","serviceType":"Diseño de sitio web","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Perfil de Google y SEO","serviceType":"Perfil de Google y SEO","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Imagen de marca","serviceType":"Imagen de marca","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"Service","name":"Optimización de operaciones: IA y automatización","serviceType":"Optimización de operaciones: IA y automatización","provider":{"@id":"https://ccc-studios.com/#org"},"areaServed":[{"@type":"AdministrativeArea","name":"Montréal"},{"@type":"AdministrativeArea","name":"Laval"},{"@type":"AdministrativeArea","name":"Rive-Nord de Montréal"},{"@type":"AdministrativeArea","name":"Ouest-de-l'Île de Montréal"},{"@type":"AdministrativeArea","name":"Québec"}],"availableLanguage":["fr","en","es"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué empezar por el perfil de Google?","acceptedAnswer":{"@type":"Answer","text":"Porque muchas veces es ahí donde el cliente lo encuentra primero, antes que su sitio o sus redes. Una categoría o datos equivocados pueden hacerle perder llamadas sin que nadie lo note."}},{"@type":"Question","name":"¿Se va a notar que lo hizo una IA?","acceptedAnswer":{"@type":"Answer","text":"Lo que mostramos de su trabajo son sus fotos reales. La voz es sintética, y el video lo indica. Una persona escribe cada guion y elige cada imagen."}},{"@type":"Question","name":"¿Tengo que tomar varios servicios?","acceptedAnswer":{"@type":"Answer","text":"No. Cada servicio se toma solo, una vez o cada mes. La única regla: un video va con el servicio 1B, para que sus redes estén listas para recibirlo."}},{"@type":"Question","name":"¿La ficha de Google cuesta dinero?","acceptedAnswer":{"@type":"Answer","text":"No. La ficha de empresa de Google es gratuita: Google no la vende. Lo que usted paga es nuestro trabajo. Usted sigue siendo el propietario de su ficha; nosotros solo somos administradores, y puede quitarnos cuando quiera. Google explica lo que hay que saber antes de trabajar con una agencia en esta página."}},{"@type":"Question","name":"¿Cómo se paga?","acceptedAnswer":{"@type":"Answer","text":"Para un servicio de una vez: la mitad al inicio y la mitad al aceptar. Para un servicio mensual: se paga por adelantado el día 1 de cada mes. Por transferencia Interac."}},{"@type":"Question","name":"¿Hablan español?","acceptedAnswer":{"@type":"Answer","text":"Sí. Dan hace las llamadas y reuniones en francés, inglés o español, y sus publicaciones pueden tener una versión en español."}},{"@type":"Question","name":"¿Y la publicidad pagada?","acceptedAnswer":{"@type":"Answer","text":"Es el servicio 1C. Hacemos el plan y el seguimiento, una vez que sus cuentas estén en orden. El presupuesto va directo de usted a la plataforma, en sus propias cuentas; nunca pasa por nosotros. Por ahora, el seguimiento mensual se ofrece a pedido, a pocos clientes a la vez."}},{"@type":"Question","name":"¿La optimización es solo IA?","acceptedAnswer":{"@type":"Answer","text":"No. Empezamos por la IA porque es nuestra especialidad, pero el método viene de la ingeniería industrial: primero mejoramos el proceso y luego elegimos la herramienta. A veces una simple fórmula funciona mejor que una IA, y se lo diremos."}}]}]}</script></head>
 <body>
 
 <header class="top">
@@ -345,54 +347,54 @@ strong.num{font-weight:700;color:inherit}
   <div class="wrap">
     <hr class="rule">
     <h2><span lang="es">Tres familias de servicios</span></h2>
-    <p class="sub"><span lang="es">Que lo vean, que lo elijan, operar mejor. Elija lo que necesita, una vez o cada mes. Precios de base en dólares canadienses, antes de impuestos; la cotización da el precio exacto según su caso.</span></p>
+    <p class="sub"><span lang="es">Toque una familia para ver sus servicios. Elija lo que necesita, una vez o cada mes. Precios de base en dólares canadienses, antes de impuestos; la cotización da el precio exacto según su caso.</span></p>
+    <nav class="toc" aria-label="Los servicios en breve"><div class="toc-f"><a class="toc-h" href="#fam-1"><b>1</b> Que lo vean</a><ul><li><a href="#svc-1a"><b>1A</b>Anuncios en video con sus fotos</a></li><li><a href="#svc-1b"><b>1B</b>Redes sociales</a></li><li><a href="#svc-1c"><b>1C</b>Estrategia publicitaria</a></li></ul></div><div class="toc-f"><a class="toc-h" href="#fam-2"><b>2</b> Que lo elijan</a><ul><li><a href="#svc-2a"><b>2A</b>Diseño de sitio web</a></li><li><a href="#svc-2b"><b>2B</b>Perfil de Google y SEO</a></li><li><a href="#svc-2c"><b>2C</b>Imagen de marca</a></li></ul></div><div class="toc-f"><a class="toc-h" href="#fam-3"><b>3</b> Operar mejor</a><ul><li><a href="#svc-3a"><b>3A</b>Optimización de operaciones: IA y automatización</a></li></ul></div></nav>
+    <details class="quote" id="estimer"><summary>Estimar mi proyecto</summary><p class="q-intro">Marque lo que le interesa. Estimación según nuestros precios de base, antes de impuestos; la cotización da el precio exacto.</p><div id="q-list"></div><div class="q-out" id="q-out" aria-live="polite"></div></details>
 
-    <div class="fam">
+    <details class="famd" id="fam-1"><summary class="fam">
       <span class="fam-n">1</span>
       <div><h3 class="fam-t"><span lang="es">Que lo vean</span></h3><p><span lang="es">Que lo encuentren, en las redes y en los anuncios.</span></p></div>
-    </div>
-    <div class="svc">
-      <article class="card">
-        <span class="letter">A</span>
+    </summary>    <div class="svc">
+      <article class="card" id="svc-1a"><details class="svcd"><summary>
+        <span class="letter">1A</span>
         <h3><span lang="es">Anuncios en video con sus fotos</span></h3>
-        <p class="what"><span lang="es">Un video explicativo de <strong class="num">30 a 40</strong> segundos, en francés, inglés y español, hecho con sus fotos reales y una voz en off. Jennifer, nuestra actriz IA, puede presentarlo en pantalla. Toda voz o imagen creada con IA se declara en el video.</span></p>
+        <p class="what"><span lang="es">Un video explicativo de <strong class="num">30 a 40</strong> segundos, en francés, inglés y español, hecho con sus fotos reales y una voz en off. Toda voz o imagen creada con IA se declara en el video.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="es">Una vez</span></span>
           <span class="price"><span lang="es">desde <b>$499</b></span></span>
         </div>
         <div class="opt">
-          <span class="name"><span lang="es">Cada mes</span></span>
+          <span class="name"><span lang="es">Mensual</span></span>
           <span class="price"><span lang="es">desde <b>$399</b> / mes</span></span>
           
           
           <ul lang="es"><li>Licencia de <strong class="num">12</strong> meses para sus cuentas y anuncios</li><li>Una ronda de cambios por video</li><li>Versión en español como opción</li></ul>
-        </div>
-        <p class="cond"><span lang="es">Va con el servicio B: arreglamos sus redes antes de publicar un video en ellas. Para un anuncio de <strong class="num">15</strong> segundos, vea <a href="/es/jennshems/#offres">las ofertas de Jennifer</a>.</span></p>
+        </div></details>
       </article>
-      <article class="card">
-        <span class="letter">B</span>
+      <article class="card" id="svc-1b"><details class="svcd"><summary>
+        <span class="letter">1B</span>
         <h3><span lang="es">Redes sociales</span></h3>
-        <p class="what"><span lang="es">Facebook, Instagram y un canal de YouTube para sus videos: una imagen clara y uniforme, y luego publicaciones regulares.</span></p>
+        <p class="what"><span lang="es">Facebook, Instagram y un canal de YouTube para sus videos: una imagen clara y uniforme, y luego publicaciones regulares.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="es">Puesta a punto</span></span>
           <span class="price"><span lang="es">desde <b>$599</b></span></span>
           
           
-          <ul lang="es"><li>Biografía, foto de perfil y portada</li><li>Logo en alta calidad</li><li>Lista de control numerada, mostrada antes de publicar</li></ul>
+          <ul lang="es"><li>Biografía, foto de perfil y portada</li><li>Logo en alta calidad</li><li>Lista de control numerada</li><li>Publicación presentada antes de publicarse</li></ul>
         </div>
         <div class="opt">
           <span class="name"><span lang="es">Gestión mensual</span></span>
           <span class="price"><span lang="es">desde <b>$750</b> / mes</span></span>
           
           
-          <ul lang="es"><li>Publicaciones en francés y luego en inglés</li><li>Calendario del mes aprobado por usted, por escrito</li><li>Informe mensual</li></ul>
+          <ul lang="es"><li>Publicaciones en francés y luego en inglés</li><li>Calendario del mes aprobado por usted</li><li>Informe mensual</li></ul>
         </div>
-        <p class="cond"><span lang="es">Cargo de apertura la primera vez; incluye la puesta a punto.</span></p>
+        <p class="cond"><span lang="es">Cargo de apertura la primera vez; incluye la puesta a punto.</span></p></details>
       </article>
-      <article class="card">
-        <span class="letter">C</span>
+      <article class="card" id="svc-1c"><details class="svcd"><summary>
+        <span class="letter">1C</span>
         <h3><span lang="es">Estrategia publicitaria</span></h3>
-        <p class="what"><span lang="es">Dónde anunciarse, a quién, con qué presupuesto y con qué frecuencia: Facebook, Instagram, Google y YouTube. Luego seguimos las cifras cada mes.</span></p>
+        <p class="what"><span lang="es">Dónde anunciarse, a quién, con qué presupuesto y con qué frecuencia: Facebook, Instagram, Google y YouTube. Luego seguimos las cifras cada mes.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="es">Plan publicitario</span></span>
           <span class="price"><span lang="es"><b>Bajo cotización</b></span></span>
@@ -407,19 +409,19 @@ strong.num{font-weight:700;color:inherit}
           
           <ul lang="es"><li>Ajustes según los resultados</li><li>Costo por clic, por llamada y por solicitud</li><li>Informe mensual comparado con el punto de partida</li></ul>
         </div>
-        <p class="cond"><span lang="es">El presupuesto publicitario lo paga usted, directamente a la plataforma; nunca pasa por nosotros. Nuestros honorarios van aparte. Por ahora, la gestión mensual se ofrece a pedido, a pocos clientes a la vez.</span></p>
+        <p class="cond"><span lang="es">El presupuesto publicitario es el monto que usted reserva para la duración de sus anuncios y la precisión del público objetivo en cada red social. No incluye nuestros honorarios, y usted lo paga directamente a la plataforma de la red social; nunca pasa por nosotros. Por ahora, la gestión mensual se ofrece a pedido, a pocos clientes a la vez.</span></p></details>
       </article>
     </div>
+    </details>
 
-    <div class="fam">
+    <details class="famd" id="fam-2"><summary class="fam">
       <span class="fam-n">2</span>
       <div><h3 class="fam-t"><span lang="es">Que lo elijan</span></h3><p><span lang="es">Una vez que lo encuentran, que lo elijan: un sitio, un perfil y una imagen que inspiran confianza.</span></p></div>
-    </div>
-    <div class="svc">
-      <article class="card">
-        <span class="letter">D</span>
+    </summary>    <div class="svc">
+      <article class="card" id="svc-2a"><details class="svcd"><summary>
+        <span class="letter">2A</span>
         <h3><span lang="es">Diseño de sitio web</span></h3>
-        <p class="what"><span lang="es">Un sitio nuevo, o el rediseño del suyo: claro en el celular, rápido, en francés, inglés y español, y pensado para llevar a la llamada.</span></p>
+        <p class="what"><span lang="es">Un sitio nuevo, o el rediseño del suyo: claro en el celular, rápido, en francés, inglés y español, y pensado para llevar a la llamada.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="es">Sitio nuevo o rediseño</span></span>
           <span class="price"><span lang="es"><b>Bajo cotización</b></span></span>
@@ -427,12 +429,12 @@ strong.num{font-weight:700;color:inherit}
           
           <ul lang="es"><li>Estructura y diseño a medida, con sus colores</li><li>Textos en francés e inglés, español como opción</li><li>Probado en computadora y celular antes de publicarlo</li></ul>
         </div>
-        <p class="cond"><span lang="es">El sitio queda a su nombre. El mantenimiento mensual va con el servicio E.</span></p>
+        <p class="cond"><span lang="es">El sitio queda a su nombre. El mantenimiento mensual va con el servicio 2B.</span></p></details>
       </article>
-      <article class="card">
-        <span class="letter">E</span>
+      <article class="card" id="svc-2b"><details class="svcd"><summary>
+        <span class="letter">2B</span>
         <h3><span lang="es">Perfil de Google y SEO</span></h3>
-        <p class="what"><span lang="es">Lo que ve un cliente al buscarlo: la categoría correcta, los servicios correctos, los datos de contacto correctos y un sitio que lo lleva a llamar.</span></p>
+        <p class="what"><span lang="es">Lo que ve un cliente al buscarlo: la categoría correcta, los servicios correctos, los datos de contacto correctos y un sitio que lo lleva a llamar.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="es">Puesta a punto</span></span>
           <span class="price"><span lang="es">desde <b>$1,200</b></span></span>
@@ -447,34 +449,33 @@ strong.num{font-weight:700;color:inherit}
           
           <ul lang="es"><li>Publicaciones en su perfil de Google</li><li>Actualizaciones del sitio</li><li>Informe mensual comparado con el punto de partida</li></ul>
         </div>
-        <p class="cond"><span lang="es">Para un sitio editable (WordPress, Wix, Squarespace); si no, cotización aparte. Cargo de apertura para el mantenimiento mensual; incluye la puesta a punto.</span></p>
+        <p class="cond"><span lang="es">Para un sitio editable (WordPress, Wix, Squarespace); si no, cotización aparte. Cargo de apertura para el mantenimiento mensual; incluye la puesta a punto.</span></p></details>
       </article>
-      <article class="card">
-        <span class="letter">F</span>
+      <article class="card" id="svc-2c"><details class="svcd"><summary>
+        <span class="letter">2C</span>
         <h3><span lang="es">Imagen de marca</span></h3>
-        <p class="what"><span lang="es">Un logo más nítido, colores y tipografías que combinan, y plantillas listas para sus redes, cotizaciones y tarjetas.</span></p>
+        <p class="what"><span lang="es">Un logo más nítido, colores y tipografías que combinan, y plantillas listas para sus redes, cotizaciones y tarjetas.</span></p></summary>
         <div class="opt">
           <span class="name"><span lang="es">Puesta a punto</span></span>
           <span class="price"><span lang="es"><b>Bajo cotización</b></span></span>
           
           
           <ul lang="es"><li>Logo renovado, en alta calidad</li><li>Paleta de colores y tipografías</li><li>Plantillas para sus redes y documentos, con una pequeña guía</li></ul>
-        </div>
-        <p class="cond"><span lang="es">Su logo sigue siendo suyo: lo modernizamos, y no lo reemplazamos sin su aprobación.</span></p>
+        </div></details>
       </article>
     </div>
+    </details>
 
-    <div class="fam">
+    <details class="famd" id="fam-3"><summary class="fam">
       <span class="fam-n">3</span>
       <div><h3 class="fam-t"><span lang="es">Operar mejor</span></h3><p><span lang="es">Menos tiempo perdido, menos costos, menos errores, detrás del mostrador.</span></p></div>
-    </div>
-
-    <div class="ops">
-      <div class="ops-head">
-        <span class="letter">G</span>
+    </summary>
+    <div class="ops" id="svc-3a">
+      <details class="svcd"><summary class="ops-head">
+        <span class="letter">3A</span>
         <h3><span lang="es">Optimización de operaciones: <span class="it">IA y automatización</span></span></h3>
         <p class="ops-lead"><span lang="es">¿Su empresa funciona con un archivo de Excel que solo usted entiende? ¿Se van horas cada semana en cotizaciones, seguimientos y horarios? Organizamos sus operaciones y luego construimos las herramientas a su alrededor.</span></p>
-      </div>
+      </summary>
       <ol class="method"><li><b><span lang="es">Diagnosticar</span></b><span><span lang="es">Observamos un proceso y medimos el tiempo que toma.</span></span></li><li><b><span lang="es">Ordenar</span></b><span><span lang="es">Sus datos reunidos en un solo lugar limpio y confiable.</span></span></li><li><b><span lang="es">Estructurar</span></b><span><span lang="es">Datos bien pensados, fáciles de ordenar y seguir.</span></span></li><li><b><span lang="es">Conectar</span></b><span><span lang="es">Fórmulas, calendario, correos y herramientas de IA hacen el trabajo repetitivo.</span></span></li><li><b><span lang="es">Implementar</span></b><span><span lang="es">Un panel para usted, herramientas simples para su equipo.</span></span></li><li><b><span lang="es">Medir</span></b><span><span lang="es">Comparamos con el punto de partida: horas, errores, plazos.</span></span></li></ol>
       <div class="ops-grid">
         <div class="ops-box">
@@ -492,7 +493,7 @@ strong.num{font-weight:700;color:inherit}
           <p class="ops-next"><span lang="es">Después, si hace falta: sistema conectado, aplicaciones a medida, mantenimiento mensual.</span></p>
         </div>
         <div class="ops-box ops-case">
-          <b class="ops-k"><span lang="es">Proyecto piloto: una agencia de alquiler de apartamentos en Montreal</span></b>
+          <b class="ops-k"><span lang="es">Proyecto piloto: la agencia de alquiler de apartamentos de nuestro cofundador Emilien Spriet, en Montreal</span></b>
           <p class="ba"><span class="ba-k"><span lang="es">Antes</span></span><span lang="es">Un archivo de Excel desordenado que solo el dueño entendía.</span></p>
           <p class="ba"><span class="ba-k"><span lang="es">Después</span></span><span lang="es">Una base de datos limpia, un inventario compartido, las visitas anotadas en el calendario automáticamente, un panel para la dirección y una aplicación para cada agente.</span></p>
         </div>
@@ -501,7 +502,9 @@ strong.num{font-weight:700;color:inherit}
         <p><a href="/es/a-propos/"><b>Dan Ortega</b></a> · <span lang="es">Graduado en Ingeniería Industrial (BEng), Universidad Concordia, Escuela de Ingeniería e Informática Gina Cody, 2021 · ex gerente de proyectos en Airbus. Allí aprendió a optimizar líneas de producción; aplica el mismo método a su oficina.</span></p>
         <p><span lang="es"><b>Primero sus datos.</b> Antes de que una herramienta toque la información de sus clientes, verificamos con usted que cumpla con la Ley 25 de Quebec. Sus herramientas y sus datos quedan a su nombre.</span></p>
       </div>
+      </details>
     </div>
+    </details>
 
     <div class="founder">
       <b><span lang="es">Precio fundador para nuestros 10 primeros clientes</span></b>
@@ -529,7 +532,7 @@ strong.num{font-weight:700;color:inherit}
     <hr class="rule">
     <h2><span lang="es">Por qué CCC Studios</span></h2>
     <div class="why">
-      <div class="why-i"><b lang="es">El contenido, no solo el sistema</b><p lang="es">Un sitio y unos anuncios necesitan algo que mostrar. Lo creamos: videos cortos hechos con sus fotos reales, una voz en off y, como opción, Jennifer, nuestra actriz IA declarada. Entregados en <strong class="num">5</strong> días hábiles.</p></div>
+      <div class="why-i"><b lang="es">El contenido, no solo el sistema</b><p lang="es">Un sitio y unos anuncios necesitan algo que mostrar. Lo creamos: videos cortos hechos con sus fotos reales, y una voz en off. Entregados en <strong class="num">5</strong> días hábiles.</p></div>
       <div class="why-i"><b lang="es">Tres idiomas, una sola persona</b><p lang="es">Dan le responde personalmente, en francés, inglés o español, desde la primera llamada hasta el informe del mes.</p></div>
       <div class="why-i"><b lang="es">Cifras, no adjetivos</b><p lang="es">Anotamos su punto de partida, corregimos primero lo que más rinde y cada mes le mostramos las cifras reales.</p></div>
     </div>
@@ -577,7 +580,7 @@ strong.num{font-weight:700;color:inherit}
     <div class="prom">
       <div class="p"><b lang="es">Sin resultados garantizados</b><p lang="es">Nadie puede garantizar ventas. Medimos, comparamos con el punto de partida y le mostramos las cifras reales.</p></div>
       <div class="p"><b lang="es">Usted conserva sus cuentas</b><p lang="es">Sus cuentas siguen a su nombre. Usted nos da acceso y puede quitarlo cuando quiera.</p></div>
-      <div class="p"><b lang="es">La IA se declara</b><p lang="es">Jennifer siempre lleva la mención IA, y una imagen creada con IA se indica como tal. Sus trabajos reales se muestran con sus fotos reales.</p></div>
+      <div class="p"><b lang="es">La IA se declara</b><p lang="es">Toda voz o imagen creada con IA lleva la mención IA. Sus trabajos reales se muestran con sus fotos reales.</p></div>
       <div class="p"><b lang="es">Primero el francés</b><p lang="es">Cada publicación comercial tiene su versión en francés, como lo exige la ley en Quebec. Sigue el inglés; el español, si lo pide.</p></div>
       <div class="p"><b lang="es">Un compromiso simple</b><p lang="es">Sin contrato: los servicios mensuales se toman mes a mes, con <strong class="num">30</strong> días de aviso para terminar. La puesta en marcha se paga una sola vez. Comprométase <strong class="num">3</strong> meses: <strong class="num">−10 %</strong> en el precio mensual.</p></div>
       <div class="p"><b lang="es">Sus afirmaciones, aprobadas</b><p lang="es">No publicamos nada sobre sus servicios, precios o años de experiencia que usted no haya confirmado por escrito.</p></div>
@@ -589,12 +592,12 @@ strong.num{font-weight:700;color:inherit}
   <div class="wrap">
     <h2><span lang="es">Preguntas</span></h2>
     <details><summary><span lang="es">¿Por qué empezar por el perfil de Google?</span></summary><p lang="es">Porque muchas veces es ahí donde el cliente lo encuentra primero, antes que su sitio o sus redes. Una categoría o datos equivocados pueden hacerle perder llamadas sin que nadie lo note.</p></details>
-    <details><summary><span lang="es">¿Se va a notar que lo hizo una IA?</span></summary><p lang="es">Lo que mostramos de su trabajo son sus fotos reales. La voz es sintética, y el video lo indica. Si prefiere una presentadora en pantalla, Jennifer es una opción, siempre declarada como IA. Una persona escribe cada guion y elige cada imagen.</p></details>
-    <details><summary><span lang="es">¿Tengo que tomar varios servicios?</span></summary><p lang="es">No. Cada servicio se toma solo, una vez o cada mes. La única regla: un video va con el servicio B, para que sus redes estén listas para recibirlo.</p></details>
+    <details><summary><span lang="es">¿Se va a notar que lo hizo una IA?</span></summary><p lang="es">Lo que mostramos de su trabajo son sus fotos reales. La voz es sintética, y el video lo indica. Una persona escribe cada guion y elige cada imagen.</p></details>
+    <details><summary><span lang="es">¿Tengo que tomar varios servicios?</span></summary><p lang="es">No. Cada servicio se toma solo, una vez o cada mes. La única regla: un video va con el servicio 1B, para que sus redes estén listas para recibirlo.</p></details>
     <details><summary><span lang="es">¿La ficha de Google cuesta dinero?</span></summary><p lang="es">No. La ficha de empresa de Google es gratuita: Google no la vende. Lo que usted paga es nuestro trabajo. Usted sigue siendo el propietario de su ficha; nosotros solo somos administradores, y puede quitarnos cuando quiera. Google explica lo que hay que saber antes de trabajar con una agencia <a href="https://support.google.com/business/answer/7163406?hl=es">en esta página</a>.</p></details>
     <details><summary><span lang="es">¿Cómo se paga?</span></summary><p lang="es">Para un servicio de una vez: la mitad al inicio y la mitad al aceptar. Para un servicio mensual: se paga por adelantado el día <strong class="num">1</strong> de cada mes. Por transferencia Interac.</p></details>
     <details><summary><span lang="es">¿Hablan español?</span></summary><p lang="es">Sí. Dan hace las llamadas y reuniones en francés, inglés o español, y sus publicaciones pueden tener una versión en español.</p></details>
-    <details><summary><span lang="es">¿Y la publicidad pagada?</span></summary><p lang="es">Es el servicio C. Hacemos el plan y el seguimiento, una vez que sus cuentas estén en orden. El presupuesto va directo de usted a la plataforma, en sus propias cuentas; nunca pasa por nosotros. Por ahora, el seguimiento mensual se ofrece a pedido, a pocos clientes a la vez.</p></details>
+    <details><summary><span lang="es">¿Y la publicidad pagada?</span></summary><p lang="es">Es el servicio 1C. Hacemos el plan y el seguimiento, una vez que sus cuentas estén en orden. El presupuesto va directo de usted a la plataforma, en sus propias cuentas; nunca pasa por nosotros. Por ahora, el seguimiento mensual se ofrece a pedido, a pocos clientes a la vez.</p></details>
     <details><summary><span lang="es">¿La optimización es solo IA?</span></summary><p lang="es">No. Empezamos por la IA porque es nuestra especialidad, pero el método viene de la ingeniería industrial: primero mejoramos el proceso y luego elegimos la herramienta. A veces una simple fórmula funciona mejor que una IA, y se lo diremos.</p></details>
   </div>
 </section>
@@ -816,7 +819,7 @@ body.mnu-fige{overflow:hidden}
     creative:{fr:"Branche créative",en:"Creative branch",es:"Rama creativa"},
     creations:{fr:"Univers, séries et jeux",en:"Worlds, series and games",es:"Universos, series y juegos"},
     ateliers:{fr:"Ateliers jeunesse",en:"Youth workshops",es:"Talleres juveniles"},
-    mode:{fr:"Mode",en:"Fashion",es:"Moda"}, garde:{fr:"Garde-robe de Jennifer",en:"Jennifer's wardrobe",es:"Guardarropa de Jennifer"},
+    mode:{fr:"Mode",en:"Fashion",es:"Moda"}, 
     portfolio:{fr:"Portfolio",en:"Portfolio",es:"Portafolio"},
     numerique:{fr:"Contenu numérique",en:"Digital content",es:"Contenido digital"},
     studio:{fr:"Le studio",en:"The studio",es:"El estudio"},
@@ -827,7 +830,7 @@ body.mnu-fige{overflow:hidden}
   };
   var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],["/rd/","rd"],
              ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],["/ccc-air/","air"],
-             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/fashion/jennshems/","garde"],["/creatif/portfolio/","portfolio"],["/creatif/cana-colorao/","cana"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
+             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/cana-colorao/","cana"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
              ["g",""],["/confidentialite/","conf"],["/conditions/","cond"]];
   function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
   var hb=getComputedStyle((document.querySelector("header.top, .top-ccc, header.tete, header.barre, header.bandeau")||bar)).backgroundColor;
@@ -894,4 +897,6 @@ body.mnu-fige{overflow:hidden}
 <style>@keyframes demoPulse{0%{box-shadow:0 0 0 0 rgba(255,196,12,.0)}30%{box-shadow:0 0 0 6px rgba(255,196,12,.55)}100%{box-shadow:0 0 0 0 rgba(255,196,12,0)}}
 #demo.demo-pulse .phone{animation:demoPulse 1.6s ease-out}
 @media (prefers-reduced-motion: reduce){#demo.demo-pulse .phone{animation:none}}</style>
+<script>(function(){function go(h){var t=document.getElementById(h);if(!t)return false;var d=t.closest("details.famd")||(t.matches("details.famd")?t:null);if(d)d.open=true;var sd=t.querySelector&&t.querySelector("details.svcd");if(sd)sd.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});return true;}document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){if(go(a.getAttribute("href").slice(1))){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));}});});if(/^#(svc|fam)-/.test(location.hash))go(location.hash.slice(1));})();</script>
+<script>(function(){var T={"sum": "Estimar mi proyecto", "intro": "Marque lo que le interesa. Estimación según nuestros precios de base, antes de impuestos; la cotización da el precio exacto.", "once": "Una vez: desde", "month": "Mensual: desde", "quote": "Precio después de la auditoría, con cotización:", "none": "Marque al menos un servicio.", "commit": "Comprométase 3 meses: −10 % en el precio mensual.", "mail": "Enviar por correo", "call": "Llamar a Dan", "subj": "Solicitud de estimación", "hello": "Hola Dan:\n\nMe gustaría una cotización para:\n", "est": "\nEstimación en línea: ", "end": "\n\nMi empresa: \nMi ciudad: \nMi teléfono: \n\n¡Gracias!", "per": "/ mes", "mon": "mes"},TEL="+14384043409",MAIL="bonjour@ccc-studios.com";var box=document.getElementById("q-list"),out=document.getElementById("q-out");if(!box)return;function txt(e){return e?e.textContent.replace(/\s+/g," ").trim():"";}document.querySelectorAll("#services [id^=svc-]").forEach(function(c){var code=txt(c.querySelector(".letter")),title=txt(c.querySelector("h3"));var opts=c.querySelectorAll(".opt");if(!opts.length)return;var g=document.createElement("div");g.className="q-svc";var b=document.createElement("b");b.textContent=code+" \u00b7 "+title;g.appendChild(b);opts.forEach(function(o){var name=txt(o.querySelector(".name")),price=txt(o.querySelector(".price"));var pc=price.replace(/[\s\u00a0\u202f,]/g,"");var m=pc.match(/\$(\d+)/)||pc.match(/(\d+)\$/);var val=m?parseInt(m[1],10):null;var monthly=price.indexOf(T.per)>-1;var l=document.createElement("label");var i=document.createElement("input");i.type="checkbox";i.dataset.code=code;i.dataset.name=name;i.dataset.title=title;i.dataset.val=val===null?"":val;i.dataset.m=monthly?"1":"";var s=document.createElement("span");s.textContent=name;var p=document.createElement("span");p.className="q-p";p.textContent=val===null?price:money(val)+(monthly?" "+T.per:"");l.appendChild(i);l.appendChild(s);l.appendChild(p);g.appendChild(l);i.addEventListener("change",calc);});box.appendChild(g);});function money(n){return "$"+n.toLocaleString("en-CA");}function calc(){var once=0,mon=0,q=[],lines=[];box.querySelectorAll("input:checked").forEach(function(i){var v=i.dataset.val;lines.push("- "+i.dataset.code+" "+i.dataset.title+": "+i.dataset.name);if(v===""){q.push(i.dataset.code+" "+i.dataset.name);}else if(i.dataset.m){mon+=+v;}else{once+=+v;}});if(!lines.length){out.innerHTML="<span>"+T.none+"</span>";return;}var h="";if(once)h+="<span>"+T.once+" <strong>"+money(once)+"</strong></span>";if(mon)h+="<span>"+T.month+" <strong>"+money(mon)+" "+T.per+"</strong></span>";if(q.length)h+="<span>"+T.quote+" "+q.join(", ")+"</span>";if(mon)h+="<span class=q-small>"+T.commit+"</span>";var est=[];if(once)est.push(T.once+" "+money(once));if(mon)est.push(T.month+" "+money(mon)+" "+T.per);var body=T.hello+lines.join("\n")+(est.length?T.est+est.join(" ; "):"")+T.end;h+="<div class=q-btns><a class=q-mail href=\"mailto:"+MAIL+"?subject="+encodeURIComponent(T.subj)+"&body="+encodeURIComponent(body)+"\">"+T.mail+"</a><a class=q-call href=\"tel:"+TEL+"\">"+T.call+"</a></div>";out.innerHTML=h;}calc();})();</script>
 </body></html>
