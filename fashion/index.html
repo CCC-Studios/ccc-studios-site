@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CCC Studios Mode</title>
-<meta name="description" content="La vitrine mode de CCC Studios : un showroom en 3D autour du mannequin, les looks du moment et la garde-robe de Jennifer, actrice IA.">
+<meta name="description" content="La vitrine mode de CCC Studios : un showroom en 3D autour du mannequin et les looks du moment.">
 <link rel="canonical" href="https://ccc-studios.com/fashion/">
 <meta property="og:title" content="CCC Studios Mode">
-<meta property="og:description" content="La vitrine mode de CCC Studios : un showroom en 3D autour du mannequin, les looks du moment et la garde-robe de Jennifer, actrice IA.">
+<meta property="og:description" content="La vitrine mode de CCC Studios : un showroom en 3D autour du mannequin et les looks du moment.">
 <meta property="og:image" content="https://ccc-studios.com/fashion/og-fashion.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -187,7 +187,6 @@ body.ouvert .colonne{transform:none}
     <b>CCC STUDIOS</b><i data-t="mode">Mode</i>
   </a>
   <nav class="nav">
-    <a class="lien" href="/fashion/jennshems/"><span class="long" data-t="garde-long">Garde-robe de </span>Jennifer</a>
     <button class="langue" id="langue" type="button" aria-label="English">EN</button>
   </nav>
 </header>
@@ -229,11 +228,6 @@ body.ouvert .colonne{transform:none}
         <button class="voir" type="button" data-grand="img/look-02.jpg" data-look="2" data-t="voir">Voir en grand</button>
       </div>
     </article>
-    <a class="vers-garde" href="/fashion/jennshems/">
-      <span class="sur" data-t="garde-sur">Jennifer · actrice IA</span>
-      <b data-t="garde">Toute sa garde-robe →</b>
-      <small data-t="garde-desc">Chaque pièce, portée et étalée.</small>
-    </a>
     <p class="note-ia" data-t="note">Les looks sont des images créées par IA. Le mannequin 3D est présenté sans vêtements.</p>
   </div>
 </aside>
@@ -724,7 +718,7 @@ window.__sim = { C, pas: n => { for (let i = 0; i < n; i++) pas(1 / 60); compose
     creative:{fr:"Branche créative",en:"Creative branch",es:"Rama creativa"},
     creations:{fr:"Univers, séries et jeux",en:"Worlds, series and games",es:"Universos, series y juegos"},
     ateliers:{fr:"Ateliers jeunesse",en:"Youth workshops",es:"Talleres juveniles"},
-    mode:{fr:"Mode",en:"Fashion",es:"Moda"}, garde:{fr:"Garde-robe de Jennifer",en:"Jennifer's wardrobe",es:"Guardarropa de Jennifer"},
+    mode:{fr:"Mode",en:"Fashion",es:"Moda"}, 
     portfolio:{fr:"Portfolio",en:"Portfolio",es:"Portafolio"},
     numerique:{fr:"Contenu numérique",en:"Digital content",es:"Contenido digital"},
     studio:{fr:"Le studio",en:"The studio",es:"El estudio"},
@@ -735,7 +729,7 @@ window.__sim = { C, pas: n => { for (let i = 0; i < n; i++) pas(1 / 60); compose
   };
   var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],["/rd/","rd"],
              ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],["/ccc-air/","air"],
-             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/fashion/jennshems/","garde"],["/creatif/portfolio/","portfolio"],["/creatif/cana-colorao/","cana"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
+             ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/cana-colorao/","cana"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
              ["g",""],["/confidentialite/","conf"],["/conditions/","cond"]];
   function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
   var hb=getComputedStyle((document.querySelector("header.top, .top-ccc, header.tete, header.barre, header.bandeau")||bar)).backgroundColor;
@@ -780,6 +774,12 @@ window.__sim = { C, pas: n => { for (let i = 0; i < n; i++) pas(1 / 60); compose
   rendre();
   new MutationObserver(rendre).observe(root,{attributes:true,attributeFilter:["data-lang","data-l","lang"]});
 })();
+</script>
+<script>
+/* Entrée discrète vers la garde-robe (outil interne, non listé) : 5 touchers en 4 s sur la ligne de crédit, ou taper « jenn » au clavier. */
+(function(){var D="/fashion/jennshems/",c=document.querySelector('.credit [data-t="credit"]'),n=0,t0=0,buf="";
+if(c)c.addEventListener("click",function(){var t=Date.now();if(t-t0>4000)n=0;if(!n)t0=t;if(++n>=5)location.href=D;});
+addEventListener("keydown",function(e){var g=e.target;if(g&&(g.tagName==="INPUT"||g.tagName==="TEXTAREA"||g.isContentEditable))return;if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-4);if(buf==="jenn")location.href=D;});})();
 </script>
 </body>
 </html>
