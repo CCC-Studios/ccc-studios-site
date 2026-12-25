@@ -239,6 +239,7 @@ footer a{color:var(--blanc)}
 strong.num{font-weight:700;color:inherit}
 .toc{display:grid;gap:10px;margin:18px 0 6px}@media(min-width:760px){.toc{grid-template-columns:repeat(3,1fr)}}.toc-f{border:1px solid var(--bronze);border-radius:14px;padding:14px 16px;background:#fff}.toc-h{display:flex;gap:8px;align-items:baseline;font-family:Lora,Georgia,serif;font-size:22px;line-height:1.15;color:var(--minuit);text-decoration:none;margin-bottom:8px}.toc-h b{color:var(--bronze);font-weight:500}.toc ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.toc li a{display:block;color:var(--minuit);text-decoration:none;font-size:15.5px;line-height:1.35;padding:2px 0}.toc li a b{color:var(--bronze);font-weight:600;margin-right:6px}.toc a:hover,.toc a:focus-visible{text-decoration:underline}details.famd>summary{list-style:none;cursor:pointer;position:relative;padding-right:44px}details.famd>summary::-webkit-details-marker{display:none}details.famd>summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:Lora,Georgia,serif;font-size:34px;line-height:1;color:var(--bronze)}details.famd[open]>summary::after{content:"\2212"}details.famd>.svc,details.famd>.ops{margin-top:14px}
 details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-right:36px}details.svcd>summary::-webkit-details-marker{display:none}details.svcd>summary::after{content:"+";position:absolute;right:0;top:0;font-family:Lora,Georgia,serif;font-size:28px;line-height:1;color:var(--bronze)}details.svcd[open]>summary::after{content:"\2212"}details.quote{border:1px solid var(--bronze);border-radius:14px;padding:14px 18px;margin:12px 0 6px;background:#fff}details.quote>summary{list-style:none;cursor:pointer;font-family:Lora,Georgia,serif;font-size:22px;color:var(--minuit);position:relative;padding-right:36px}details.quote>summary::-webkit-details-marker{display:none}details.quote>summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:28px;color:var(--bronze)}details.quote[open]>summary::after{content:"\2212"}.q-intro{font-size:14.5px;margin:8px 0 10px}.q-svc{border-top:1px solid rgba(0,0,0,.08);padding:8px 0}.q-svc>b{display:block;font-size:15px;color:var(--minuit);margin-bottom:4px}.q-svc label{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0;min-height:36px;cursor:pointer}.q-svc input{width:20px;height:20px;accent-color:var(--bronze);flex:none}.q-svc .q-p{margin-left:auto;font-weight:600;white-space:nowrap}.q-out{background:var(--minuit);color:var(--blanc);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px;display:grid;gap:4px}.q-out strong{font-size:18px}.q-out .q-small{font-size:13px;opacity:.85}.q-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.q-btns a{display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:600}.q-btns .q-mail{background:var(--ambre);color:var(--noir)}.q-btns .q-call{border:1px solid var(--minuit);color:var(--minuit)}
+.secd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}.secd>summary::-webkit-details-marker{display:none}.secd>summary h2{margin:0}.secp{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--bronze);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--bronze);transition:transform .2s}.secd[open]>summary .secp{transform:rotate(45deg)}.secd>summary:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}.secd[open]>summary{margin-bottom:14px}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -310,13 +311,14 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
 <section class="probleme" id="probleme">
   <div class="wrap">
     <hr class="rule">
-    <h2><span lang="es">El problema casi nunca es su trabajo</span></h2>
+    <details class="secd"><summary><h2><span lang="es">El problema casi nunca es su trabajo</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <p class="sub"><span lang="es">Es todo lo que pasa antes de la llamada: tres fugas posibles de clientes potenciales, y lo que ofrecemos.</span></p>
     <div class="cons">
       <article class="con"><div class="con-b"><span class="con-k" lang="es">Fuga 1 · Redes sociales</span><p lang="es">Un cliente potencial pasa por Facebook e Instagram, y su anuncio o publicación no lo detiene. Una foto fija no basta: se pierde el cliente.</p></div><div class="con-f"><span class="con-k" lang="es">Lo que proponemos</span><p lang="es">Un video de <strong class="num">15</strong> segundos, con sus fotos reales y una voz, que detiene al cliente y le dice qué hacer.</p></div></article>
       <article class="con"><div class="con-b"><span class="con-k" lang="es">Fuga 2 · Búsqueda en Google</span><p lang="es">Un cliente potencial busca su oficio en su ciudad. Un sitio viejo o un número equivocado lo hace dudar: llama a otro.</p></div><div class="con-f"><span class="con-k" lang="es">Lo que proponemos</span><p lang="es">Un sitio claro, un perfil de Google exacto y un botón que llama al número correcto.</p></div></article>
       <article class="con"><div class="con-b"><span class="con-k" lang="es">Fuga 3 · La llamada</span><p lang="es">Un cliente potencial llama al primero que contesta. Una llamada perdida, y ya está con su competencia.</p></div><div class="con-f"><span class="con-k" lang="es">Lo que proponemos</span><p lang="es">Que nunca se pierda la llamada: medimos su tiempo de respuesta y le damos las herramientas para responder más rápido.</p></div></article>
     </div>
+    </details>
   </div>
 </section>
 
@@ -324,7 +326,7 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
   <div class="wrap">
     <hr class="rule">
     <p class="eyebrow"><span lang="es">Auditoría exprés gratuita · <strong class="num">1</strong> día hábil · sin compromiso</span></p>
-    <h2><span lang="es">Lo primero que revisamos</span></h2>
+    <details class="secd"><summary><h2><span lang="es">Lo primero que revisamos</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <p class="sub"><span lang="es">Muchas veces una empresa ya tiene buenas reseñas y buen trabajo que mostrar. El problema es que no la encuentran, o encuentran datos equivocados.</span></p>
     <div class="checks">
       <div class="check"><b lang="es">La categoría en Google</b><p lang="es">Con la categoría equivocada, no aparece cuando buscan su oficio.</p></div>
@@ -340,6 +342,7 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
         <div><b lang="es">La prueba del cliente</b><p lang="es">Con su autorización, le enviamos una solicitud de prueba, por su formulario o por mensaje, y medimos el tiempo de respuesta. Usted recibe el tiempo exacto.</p></div>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -519,30 +522,32 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
 <section id="metiers" class="metiers">
   <div class="wrap">
     <hr class="rule">
-    <h2><span lang="es">Por oficio</span></h2>
+    <details class="secd"><summary><h2><span lang="es">Por oficio</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <p class="sub"><span lang="es">Los mismos servicios, explicados para su oficio: lo que buscan sus clientes y lo que corregimos primero.</span></p>
     <div class="metiers-l">
       <a href="/es/metiers/plombiers/"><b><span lang="es">Plomería y calefacción</span></b><span lang="es">Ficha de Google, anuncios en video y urgencias de invierno →</span></a>
     </div>
+    </details>
   </div>
 </section>
 
 <section class="pourquoi" id="pourquoi">
   <div class="wrap">
     <hr class="rule">
-    <h2><span lang="es">Por qué CCC Studios</span></h2>
+    <details class="secd"><summary><h2><span lang="es">Por qué CCC Studios</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <div class="why">
       <div class="why-i"><b lang="es">El contenido, no solo el sistema</b><p lang="es">Un sitio y unos anuncios necesitan algo que mostrar. Lo creamos: videos cortos hechos con sus fotos reales, y una voz en off. Entregados en <strong class="num">5</strong> días hábiles.</p></div>
       <div class="why-i"><b lang="es">Tres idiomas, una sola persona</b><p lang="es">Dan le responde personalmente, en francés, inglés o español, desde la primera llamada hasta el informe del mes.</p></div>
       <div class="why-i"><b lang="es">Cifras, no adjetivos</b><p lang="es">Anotamos su punto de partida, corregimos primero lo que más rinde y cada mes le mostramos las cifras reales.</p></div>
     </div>
+    </details>
   </div>
 </section>
 
 <section class="how dark" id="comment">
   <div class="wrap">
     <hr class="rule">
-    <h2><span lang="es">Cómo funciona</span></h2>
+    <details class="secd"><summary><h2><span lang="es">Cómo funciona</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <p class="sub"><span lang="es">Usted trata con una persona real de principio a fin. Nada se publica sin su aprobación por escrito.</span></p>
     <div class="steps">
       <div class="step"><span class="when"><span lang="es"><strong class="num">1</strong> día hábil</span></span><b lang="es">La auditoría exprés</b><p lang="es">Una página sobre lo que un cliente ve de usted, y las <strong class="num">3</strong> correcciones que más valen.</p></div>
@@ -570,13 +575,14 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
       <ul lang="es"><li>Llamadas, rutas y clics desde su perfil de Google</li><li>Visitas al sitio y solicitudes de cotización</li><li>Tiempo de respuesta a una solicitud</li><li>Velocidad del sitio en el celular</li><li>Mensajes y seguidores en sus redes</li></ul>
       <p class="measure-note" lang="es">Sus cifras son suyas: nunca publicamos los resultados de un cliente sin su aprobación por escrito.</p>
     </div>
+    </details>
   </div>
 </section>
 
 <section id="promesses">
   <div class="wrap">
     <hr class="rule">
-    <h2><span lang="es">Lo que prometemos, y lo que no</span></h2>
+    <details class="secd"><summary><h2><span lang="es">Lo que prometemos, y lo que no</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <div class="prom">
       <div class="p"><b lang="es">Sin resultados garantizados</b><p lang="es">Nadie puede garantizar ventas. Medimos, comparamos con el punto de partida y le mostramos las cifras reales.</p></div>
       <div class="p"><b lang="es">Usted conserva sus cuentas</b><p lang="es">Sus cuentas siguen a su nombre. Usted nos da acceso y puede quitarlo cuando quiera.</p></div>
@@ -585,12 +591,13 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
       <div class="p"><b lang="es">Un compromiso simple</b><p lang="es">Sin contrato: los servicios mensuales se toman mes a mes, con <strong class="num">30</strong> días de aviso para terminar. La puesta en marcha se paga una sola vez. Comprométase <strong class="num">3</strong> meses: <strong class="num">−10 %</strong> en el precio mensual.</p></div>
       <div class="p"><b lang="es">Sus afirmaciones, aprobadas</b><p lang="es">No publicamos nada sobre sus servicios, precios o años de experiencia que usted no haya confirmado por escrito.</p></div>
     </div>
+    </details>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="wrap">
-    <h2><span lang="es">Preguntas</span></h2>
+    <details class="secd"><summary><h2><span lang="es">Preguntas</span></h2><span class="secp" aria-hidden="true">+</span></summary>
     <details><summary><span lang="es">¿Por qué empezar por el perfil de Google?</span></summary><p lang="es">Porque muchas veces es ahí donde el cliente lo encuentra primero, antes que su sitio o sus redes. Una categoría o datos equivocados pueden hacerle perder llamadas sin que nadie lo note.</p></details>
     <details><summary><span lang="es">¿Se va a notar que lo hizo una IA?</span></summary><p lang="es">Lo que mostramos de su trabajo son sus fotos reales. La voz es sintética, y el video lo indica. Una persona escribe cada guion y elige cada imagen.</p></details>
     <details><summary><span lang="es">¿Tengo que tomar varios servicios?</span></summary><p lang="es">No. Cada servicio se toma solo, una vez o cada mes. La única regla: un video va con el servicio 1B, para que sus redes estén listas para recibirlo.</p></details>
@@ -599,6 +606,7 @@ details.svcd>summary{list-style:none;cursor:pointer;position:relative;padding-ri
     <details><summary><span lang="es">¿Hablan español?</span></summary><p lang="es">Sí. Dan hace las llamadas y reuniones en francés, inglés o español, y sus publicaciones pueden tener una versión en español.</p></details>
     <details><summary><span lang="es">¿Y la publicidad pagada?</span></summary><p lang="es">Es el servicio 1C. Hacemos el plan y el seguimiento, una vez que sus cuentas estén en orden. El presupuesto va directo de usted a la plataforma, en sus propias cuentas; nunca pasa por nosotros. Por ahora, el seguimiento mensual se ofrece a pedido, a pocos clientes a la vez.</p></details>
     <details><summary><span lang="es">¿La optimización es solo IA?</span></summary><p lang="es">No. Empezamos por la IA porque es nuestra especialidad, pero el método viene de la ingeniería industrial: primero mejoramos el proceso y luego elegimos la herramienta. A veces una simple fórmula funciona mejor que una IA, y se lo diremos.</p></details>
+    </details>
   </div>
 </section>
 
@@ -899,4 +907,5 @@ body.mnu-fige{overflow:hidden}
 @media (prefers-reduced-motion: reduce){#demo.demo-pulse .phone{animation:none}}</style>
 <script>(function(){function go(h){var t=document.getElementById(h);if(!t)return false;var d=t.closest("details.famd")||(t.matches("details.famd")?t:null);if(d)d.open=true;var sd=t.querySelector&&t.querySelector("details.svcd");if(sd)sd.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});return true;}document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){if(go(a.getAttribute("href").slice(1))){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));}});});if(/^#(svc|fam)-/.test(location.hash))go(location.hash.slice(1));})();</script>
 <script>(function(){var T={"sum": "Estimar mi proyecto", "intro": "Marque lo que le interesa. Estimación según nuestros precios de base, antes de impuestos; la cotización da el precio exacto.", "once": "Una vez: desde", "month": "Mensual: desde", "quote": "Precio después de la auditoría, con cotización:", "none": "Marque al menos un servicio.", "commit": "Comprométase 3 meses: −10 % en el precio mensual.", "mail": "Enviar por correo", "call": "Llamar a Dan", "subj": "Solicitud de estimación", "hello": "Hola Dan:\n\nMe gustaría una cotización para:\n", "est": "\nEstimación en línea: ", "end": "\n\nMi empresa: \nMi ciudad: \nMi teléfono: \n\n¡Gracias!", "per": "/ mes", "mon": "mes"},TEL="+14384043409",MAIL="bonjour@ccc-studios.com";var box=document.getElementById("q-list"),out=document.getElementById("q-out");if(!box)return;function txt(e){return e?e.textContent.replace(/\s+/g," ").trim():"";}document.querySelectorAll("#services [id^=svc-]").forEach(function(c){var code=txt(c.querySelector(".letter")),title=txt(c.querySelector("h3"));var opts=c.querySelectorAll(".opt");if(!opts.length)return;var g=document.createElement("div");g.className="q-svc";var b=document.createElement("b");b.textContent=code+" \u00b7 "+title;g.appendChild(b);opts.forEach(function(o){var name=txt(o.querySelector(".name")),price=txt(o.querySelector(".price"));var pc=price.replace(/[\s\u00a0\u202f,]/g,"");var m=pc.match(/\$(\d+)/)||pc.match(/(\d+)\$/);var val=m?parseInt(m[1],10):null;var monthly=price.indexOf(T.per)>-1;var l=document.createElement("label");var i=document.createElement("input");i.type="checkbox";i.dataset.code=code;i.dataset.name=name;i.dataset.title=title;i.dataset.val=val===null?"":val;i.dataset.m=monthly?"1":"";var s=document.createElement("span");s.textContent=name;var p=document.createElement("span");p.className="q-p";p.textContent=val===null?price:money(val)+(monthly?" "+T.per:"");l.appendChild(i);l.appendChild(s);l.appendChild(p);g.appendChild(l);i.addEventListener("change",calc);});box.appendChild(g);});function money(n){return "$"+n.toLocaleString("en-CA");}function calc(){var once=0,mon=0,q=[],lines=[];box.querySelectorAll("input:checked").forEach(function(i){var v=i.dataset.val;lines.push("- "+i.dataset.code+" "+i.dataset.title+": "+i.dataset.name);if(v===""){q.push(i.dataset.code+" "+i.dataset.name);}else if(i.dataset.m){mon+=+v;}else{once+=+v;}});if(!lines.length){out.innerHTML="<span>"+T.none+"</span>";return;}var h="";if(once)h+="<span>"+T.once+" <strong>"+money(once)+"</strong></span>";if(mon)h+="<span>"+T.month+" <strong>"+money(mon)+" "+T.per+"</strong></span>";if(q.length)h+="<span>"+T.quote+" "+q.join(", ")+"</span>";if(mon)h+="<span class=q-small>"+T.commit+"</span>";var est=[];if(once)est.push(T.once+" "+money(once));if(mon)est.push(T.month+" "+money(mon)+" "+T.per);var body=T.hello+lines.join("\n")+(est.length?T.est+est.join(" ; "):"")+T.end;h+="<div class=q-btns><a class=q-mail href=\"mailto:"+MAIL+"?subject="+encodeURIComponent(T.subj)+"&body="+encodeURIComponent(body)+"\">"+T.mail+"</a><a class=q-call href=\"tel:"+TEL+"\">"+T.call+"</a></div>";out.innerHTML=h;}calc();})();</script>
+<script>(function(){function op(id){var e=id&&document.getElementById(id);if(!e)return;var d=e.matches("details.secd")?e:e.querySelector("details.secd");if(d&&!e.closest("details.famd"))d.open=true;}op(location.hash.slice(1));document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a)op(a.getAttribute("href").slice(1));});addEventListener("hashchange",function(){op(location.hash.slice(1));});})();</script>
 </body></html>
