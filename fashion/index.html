@@ -19,7 +19,9 @@
 <link rel="icon" href="/favicon.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:where(img[width][height]){height:auto}
+</style>
 <style id="ccc-menu">
 .mnu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;margin-left:6px;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:none;padding:0 14px 0 11px}
 .mnu-btn:hover{background:rgba(255,255,255,.12)}
@@ -173,7 +175,7 @@ body.ouvert .colonne{transform:none}
 </style>
 
 <canvas id="c" tabindex="0" aria-label="Showroom CCC Studios en 3D : glissez pour tourner autour du mannequin"></canvas>
-<figure id="vue2d" hidden><img id="img2d" src="img/mannequin-2d.jpg" alt="Mannequin ivoire sans tête sur un socle de verre, devant le logo rétroéclairé de CCC Studios"></figure>
+<figure id="vue2d" hidden><img id="img2d" src="img/mannequin-2d.jpg" alt="Mannequin ivoire sans tête sur un socle de verre, devant le logo rétroéclairé de CCC Studios" width="941" height="1672"></figure>
 
 <div class="chargement" id="chargement"><div>
   <svg viewBox="-2 -2 268 104" aria-hidden="true"><g fill-rule="evenodd" id="symb-charge"></g></svg>
@@ -191,6 +193,7 @@ body.ouvert .colonne{transform:none}
   </nav>
 </header>
 
+<h1 class="vh" data-t="h1">Vitrine mode en 3D de CCC Studios</h1>
 <div class="pupitre">
   <p class="aide" id="aide" data-t="aide">Glissez pour tourner autour du mannequin · pincez pour approcher</p>
   <div class="commandes">
@@ -211,7 +214,7 @@ body.ouvert .colonne{transform:none}
   </header>
   <div class="defile">
     <article class="look">
-      <button class="vignette" type="button" data-grand="img/look-01.jpg" data-look="1" aria-label="Voir le look 01 en grand"><img src="img/look-01-vignette.jpg" alt="Look 01 : cardigan avoine, foulard bordeaux, legging anthracite" loading="lazy"></button>
+      <button class="vignette" type="button" data-grand="img/look-01.jpg" data-look="1" aria-label="Voir le look 01 en grand"><img src="img/look-01-vignette.jpg" alt="Look 01 : cardigan avoine, foulard bordeaux, legging anthracite" loading="lazy" width="360" height="640"></button>
       <div>
         <div class="num">LOOK 01</div>
         <h3 data-t="l1">Maille et bordeaux</h3>
@@ -220,7 +223,7 @@ body.ouvert .colonne{transform:none}
       </div>
     </article>
     <article class="look">
-      <button class="vignette" type="button" data-grand="img/look-02.jpg" data-look="2" aria-label="Voir le look 02 en grand"><img src="img/look-02-vignette.jpg" alt="Look 02 : blouson verni clouté, jean noir déchiré, bottes plateforme" loading="lazy"></button>
+      <button class="vignette" type="button" data-grand="img/look-02.jpg" data-look="2" aria-label="Voir le look 02 en grand"><img src="img/look-02-vignette.jpg" alt="Look 02 : blouson verni clouté, jean noir déchiré, bottes plateforme" loading="lazy" width="360" height="640"></button>
       <div>
         <div class="num">LOOK 02</div>
         <h3 data-t="l2">Cuir verni, denim noir</h3>
@@ -233,7 +236,7 @@ body.ouvert .colonne{transform:none}
 </aside>
 
 <figure class="grand" id="grand" hidden>
-  <img id="grand-img" src="img/look-01.jpg" alt="">
+  <img id="grand-img" src="img/look-01.jpg" alt="" width="941" height="1672">
   <button class="fermer" type="button" id="grand-fermer" aria-label="Fermer">×</button>
   <figcaption data-t="image-ia">Image créée par IA</figcaption>
 </figure>
@@ -246,7 +249,7 @@ for (const id of ["symb-barre", "symb-charge"]) document.getElementById(id).inne
 /* ---------- langue ---------- */
 const T = {
   en: {
-    mode: "Fashion", "garde-long": "Wardrobe of ", charge: "Opening the showroom",
+    h1: "CCC Studios 3D fashion showroom", mode: "Fashion", "garde-long": "Wardrobe of ", charge: "Opening the showroom",
     aide: "Drag to walk around the mannequin · pinch to get closer", recentrer: "Recenter",
     credit: "3D scene and images created with AI · CCC Studios", looks: "Looks", sur: "Showroom · winter 2026",
     titre: "Current looks", l1: "Knit and burgundy", l2: "Patent leather, black denim", voir: "View large",

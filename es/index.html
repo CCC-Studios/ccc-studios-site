@@ -179,6 +179,11 @@ footer a{color:var(--blanc)}
 
 .reach-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .door-free{font-weight:600}
+
+.b75{display:flex;gap:4px;margin:10px 0 2px;max-width:260px;height:10px}
+.b75 i{flex:1;border-radius:3px;background:var(--ambre,#FFC40C);transition:opacity .5s ease,flex-grow .7s ease;transition-delay:calc(var(--d)*160ms)}
+.b75.on i.x{opacity:.15;flex-grow:.35}
+@media(prefers-reduced-motion:reduce){.b75 i{transition:none}}
 </style>
 
 <meta property="og:site_name" content="CCC Studios">
@@ -268,7 +273,7 @@ footer a{color:var(--blanc)}
     </div>
     <ul class="stats">
       <li><b>A220</b><span><span lang="es">Proyectos de mejora en la línea de ensamblaje final · Airbus, Mirabel, 2021–2024</span></span></li>
-      <li><b>75 %</b><span><span lang="es">menos tareas en un puesto, al quitar los pasos repetidos · Airbus, 2019</span></span></li>
+      <li data-b75><b>75 %</b><span><span lang="es">menos tareas en un puesto, al quitar los pasos repetidos · Airbus, 2019</span></span></li>
       <li><b>Formación</b><span><span lang="es">Jefe de formación en su departamento de industrialización: formó a otros en gestión de proyectos y otras competencias profesionales industriales</span></span></li>
     </ul>
   </div>
@@ -367,7 +372,7 @@ main>section>.wrap,main>section>.cadre,main>.strip>.wrap{position:relative;z-ind
 .depth{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0}
 .depth .dp{position:absolute;will-change:transform}
 .depth svg{display:block;width:100%;height:100%;overflow:visible}
-.souffle{padding:clamp(120px,17vw,230px) 0;text-align:center;background:transparent}
+.souffle{padding:clamp(64px,17vw,230px) 0;text-align:center;background:transparent}
 .souffle .big{font-family:Lora,Georgia,serif;font-weight:400;font-size:clamp(30px,5.2vw,62px);line-height:1.18;letter-spacing:-.01em;color:var(--souffle-ink);max-width:16em;margin:0 auto}
 .souffle .big b{font-weight:600}
 .souffle .big em{font-style:italic;font-size:1.18em;color:var(--souffle-acc)}
@@ -503,4 +508,14 @@ body.mnu-fige{overflow:hidden}
 </script>
 
 
+<script>
+(function(){
+var el=document.querySelector('[data-b75]');if(!el)return;
+var g=document.createElement('span');g.className='b75';g.setAttribute('aria-hidden','true');
+g.innerHTML='<i style="--d:0"></i><i class="x" style="--d:1"></i><i class="x" style="--d:2"></i><i class="x" style="--d:3"></i>';
+el.appendChild(g);
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){g.classList.add('on');return;}
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){g.classList.add('on');},250);io.disconnect();}},{threshold:.6});io.observe(g);
+})();
+</script>
 </body></html>

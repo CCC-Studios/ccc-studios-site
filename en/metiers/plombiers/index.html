@@ -236,6 +236,12 @@ footer a{color:var(--blanc)}
 @media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 .demo-how{margin-top:14px;font-size:14px;color:var(--creme);max-width:36em}
 .demo-how a{color:var(--ambre)}
+
+.dots{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin:12px 0 4px;max-width:300px}
+.dots i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.18;transition:opacity .4s,transform .4s;transition-delay:calc(var(--d)*14ms)}
+.dots.on i.h{opacity:1;transform:scale(1.08)}
+.dots i.h{color:var(--bronze)}
+@media(prefers-reduced-motion:reduce){.dots i{transition:none}}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -328,9 +334,9 @@ footer a{color:var(--blanc)}
     <h2><span lang="en">What really sets you apart on Google</span></h2>
     <p class="sub"><span lang="en">In November 2026, we looked at the Google profiles of 71 plumbing and heating businesses in Laval, on the North Shore and in the West Island. Three numbers stand out.</span></p>
     <div class="chiffres">
-      <div><b>18 / 71</b><p lang="en">have fewer than 20 reviews. Next to them, 16 have more than 200. With the same rating, customers often pick the one with more recent reviews.</p></div>
-      <div><b>26 / 71</b><p lang="en">show as open 24 hours a day. That’s a real advantage in an emergency, on one condition: someone has to answer, at night too.</p></div>
-      <div><b>11 / 71</b><p lang="en">have 4.5 stars or more but fewer than 20 reviews. Good work, a solid reputation, and a profile almost nobody sees.</p></div>
+      <div data-dots="18/71"><b>18 / 71</b><p lang="en">have fewer than 20 reviews. Next to them, 16 have more than 200. With the same rating, customers often pick the one with more recent reviews.</p></div>
+      <div data-dots="26/71"><b>26 / 71</b><p lang="en">show as open 24 hours a day. That’s a real advantage in an emergency, on one condition: someone has to answer, at night too.</p></div>
+      <div data-dots="11/71"><b>11 / 71</b><p lang="en">have 4.5 stars or more but fewer than 20 reviews. Good work, a solid reputation, and a profile almost nobody sees.</p></div>
     </div>
     <p lang="en" class="note-src">Source: Google Maps profiles collected by CCC Studios on November 9 and 10, 2026, from plumbing and heating searches in these areas. It’s a sample, not a census, and no business is named.</p>
   </div>
@@ -339,7 +345,7 @@ footer a{color:var(--blanc)}
 <section id="fiche" style="background:var(--creme)">
   <div class="wrap">
     <hr class="rule">
-    <p class="eyebrow"><span lang="en">Service 1</span></p>
+    <p class="eyebrow"><span lang="en">Service 2B · Google profile</span></p>
     <h2><span lang="en">Your Google profile, set up for plumbing</span></h2>
     <p class="sub"><span lang="en">It’s often where customers see you first, before your website. Here’s what we check and fix.</span></p>
     <div class="fiche">
@@ -358,7 +364,7 @@ footer a{color:var(--blanc)}
 <section id="video">
   <div class="wrap">
     <hr class="rule">
-    <p class="eyebrow"><span lang="en">Service 2</span></p>
+    <p class="eyebrow"><span lang="en">Service 1A · Video ads</span></p>
     <h2><span lang="en">15-second video ads, made from your photos</span></h2>
     <p class="sub"><span lang="en">For Facebook and Instagram, in phone format. We start from your real job photos, write a short script and add a synthetic voice, declared in the video. No shoot, no crew at your place.</span></p>
     <div class="script">
@@ -381,7 +387,7 @@ footer a{color:var(--blanc)}
 <section id="site" style="background:var(--creme)">
   <div class="wrap">
     <hr class="rule">
-    <p class="eyebrow"><span lang="en">Services 3 and 4</span></p>
+    <p class="eyebrow"><span lang="en">Services 1B and 2A</span></p>
     <h2><span lang="en">Your social media and website</span></h2>
     <div class="fiche">
       <div><b><span lang="en">Social media</span></b><p lang="en">An up-to-date Facebook page, with your videos, your reviews and your job photos. A hesitant customer checks whether you’re still active.</p></div>
@@ -400,7 +406,7 @@ footer a{color:var(--blanc)}
       <div class="step"><b><span lang="en">Delivery</span></b><p lang="en">The corrected profile, then the video in 5 business days. You approve before anything is published.</p></div>
       <div class="step"><b><span lang="en">The numbers</span></b><p lang="en">We record your reviews, calls from Google and requests at the start, then every month. No result is promised: we show you the real numbers.</p></div>
     </div>
-    <p lang="en" class="distance">Everything is done remotely, by phone and email, with your photos. An in-person meeting is possible on request.</p>
+    <p lang="en" class="distance">Everything is done remotely, by phone and email, with your photos.</p>
   </div>
 </section>
 
@@ -557,7 +563,7 @@ main>section>.wrap,main>section>.cadre,main>.strip>.wrap{position:relative;z-ind
 .depth{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0}
 .depth .dp{position:absolute;will-change:transform}
 .depth svg{display:block;width:100%;height:100%;overflow:visible}
-.souffle{padding:clamp(120px,17vw,230px) 0;text-align:center;background:transparent}
+.souffle{padding:clamp(64px,17vw,230px) 0;text-align:center;background:transparent}
 .souffle .big{font-family:Lora,Georgia,serif;font-weight:400;font-size:clamp(30px,5.2vw,62px);line-height:1.18;letter-spacing:-.01em;color:var(--souffle-ink);max-width:16em;margin:0 auto}
 .souffle .big b{font-weight:600}
 .souffle .big em{font-style:italic;font-size:1.18em;color:var(--souffle-acc)}
@@ -693,4 +699,14 @@ body.mnu-fige{overflow:hidden}
 </script>
 
 
+<script>
+(function(){
+var cells=document.querySelectorAll('[data-dots]');if(!cells.length)return;
+cells.forEach(function(el){var p=el.getAttribute('data-dots').split('/'),k=+p[0],n=+p[1],h='';
+ for(var i=0;i<n;i++)h+='<i class="'+(i<k?'h':'')+'" style="--d:'+i+'"></i>';
+ var g=document.createElement('div');g.className='dots';g.setAttribute('aria-hidden','true');g.innerHTML=h;el.appendChild(g);
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){g.classList.add('on');return;}
+ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.add('on');io.disconnect();}},{threshold:.5});io.observe(g);});
+})();
+</script>
 </body></html>
