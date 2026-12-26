@@ -236,6 +236,12 @@ footer a{color:var(--blanc)}
 @media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 .demo-how{margin-top:14px;font-size:14px;color:var(--creme);max-width:36em}
 .demo-how a{color:var(--ambre)}
+
+.dots{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin:12px 0 4px;max-width:300px}
+.dots i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.18;transition:opacity .4s,transform .4s;transition-delay:calc(var(--d)*14ms)}
+.dots.on i.h{opacity:1;transform:scale(1.08)}
+.dots i.h{color:var(--bronze)}
+@media(prefers-reduced-motion:reduce){.dots i{transition:none}}
 </style>
 <style>.metiers-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.metiers-l a{display:grid;gap:4px;text-decoration:none;border:1px solid rgba(115,88,39,.4);border-radius:14px;padding:18px 20px;background:var(--creme);font-size:14.5px}.metiers-l a:hover{border-color:var(--bronze)}.metiers-l b{font-family:Lora,Georgia,serif;font-weight:500;font-size:20px;color:var(--minuit)}</style>
 
@@ -328,9 +334,9 @@ footer a{color:var(--blanc)}
     <h2><span lang="es">Lo que realmente lo distingue en Google</span></h2>
     <p class="sub"><span lang="es">En noviembre de 2026 revisamos las fichas de Google de 71 empresas de plomería y calefacción en Laval, la Rive-Nord y el West Island. Destacan tres cifras.</span></p>
     <div class="chiffres">
-      <div><b>18 / 71</b><p lang="es">tienen menos de 20 reseñas. Al lado, 16 tienen más de 200. Con la misma calificación, el cliente suele elegir al que tiene más reseñas recientes.</p></div>
-      <div><b>26 / 71</b><p lang="es">aparecen abiertas las 24 horas. Es una ventaja real en una urgencia, con una condición: que alguien conteste, también de noche.</p></div>
-      <div><b>11 / 71</b><p lang="es">tienen 4,5 estrellas o más, pero menos de 20 reseñas. Buen trabajo, buena reputación y una ficha que casi nadie ve.</p></div>
+      <div data-dots="18/71"><b>18 / 71</b><p lang="es">tienen menos de 20 reseñas. Al lado, 16 tienen más de 200. Con la misma calificación, el cliente suele elegir al que tiene más reseñas recientes.</p></div>
+      <div data-dots="26/71"><b>26 / 71</b><p lang="es">aparecen abiertas las 24 horas. Es una ventaja real en una urgencia, con una condición: que alguien conteste, también de noche.</p></div>
+      <div data-dots="11/71"><b>11 / 71</b><p lang="es">tienen 4,5 estrellas o más, pero menos de 20 reseñas. Buen trabajo, buena reputación y una ficha que casi nadie ve.</p></div>
     </div>
     <p lang="es" class="note-src">Fuente: fichas de Google Maps recopiladas por CCC Studios el 9 y 10 de noviembre de 2026, a partir de búsquedas de plomería y calefacción en esas zonas. Es una muestra, no un censo, y no se nombra a ninguna empresa.</p>
   </div>
@@ -693,4 +699,14 @@ body.mnu-fige{overflow:hidden}
 </script>
 
 
+<script>
+(function(){
+var cells=document.querySelectorAll('[data-dots]');if(!cells.length)return;
+cells.forEach(function(el){var p=el.getAttribute('data-dots').split('/'),k=+p[0],n=+p[1],h='';
+ for(var i=0;i<n;i++)h+='<i class="'+(i<k?'h':'')+'" style="--d:'+i+'"></i>';
+ var g=document.createElement('div');g.className='dots';g.setAttribute('aria-hidden','true');g.innerHTML=h;el.appendChild(g);
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){g.classList.add('on');return;}
+ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.add('on');io.disconnect();}},{threshold:.5});io.observe(g);});
+})();
+</script>
 </body></html>
