@@ -278,6 +278,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
       <div class="ctas">
         <a class="btn btn-main js-collab" href="mailto:bonjour@ccc-studios.com">Propose a collaboration</a>
         <a class="btn btn-ghost" href="#offres">See the formats</a>
+        <a class="btn btn-ghost" href="/en/jennshems/portfolio/">See her portfolio</a>
       </div>
       <p class="human">Dan, a real person, reads every message and writes back.</p>
       <div class="follow">
@@ -480,6 +481,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
     <span class="label">Examples</span>
     <h2>What she already does</h2>
     <p class="sub">Demo ads for fictional businesses, in phone format, with sound.</p>
+    <p style="margin:-18px 0 26px"><a href="/en/jennshems/portfolio/" style="font-weight:600;color:var(--blue)">See her portfolio</a></p>
     <div class="demos">
       <article class="demo">
         <video controls playsinline preload="none" muted poster="/jennshems/media/demo-bijoux-en.jpg"><source src="/jennshems/media/demo-bijoux-en.mp4" type="video/mp4"></video>
@@ -568,7 +570,7 @@ footer p+p{margin-top:6px;color:#bdb8b1}
 </footer>
 
 <script>/* Langue par adresse : chaque langue a sa page (/, /en/, /es/). */
-(function(){var L="en",P="/jennshems/",T=["/","/a-propos/","/services/","/metiers/plombiers/","/jennshems/","/confidentialite/","/creatif/","/creatif/ateliers/","/creatif/portfolio/","/creatif/contenu-numerique/"];function loc(p,l){return(l==="fr"?"":"/"+l)+p}try{var q=new URLSearchParams(location.search).get("lang");if(q&&q!==L&&/^(fr|en|es)$/.test(q)){location.replace(loc(P,q)+location.hash);return}}catch(e){}function fix(a){var m=(a.getAttribute("href")||"").match(/^(\/[^#?]*)(.*)$/);if(m&&T.indexOf(m[1])>-1)a.setAttribute("href",loc(m[1],L)+m[2])}if(L!=="fr"){new MutationObserver(function(r){r.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches("a[href^=\"/\"]"))fix(n);n.querySelectorAll&&n.querySelectorAll("a[href^=\"/\"]").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button[data-set],#btn-fr,#btn-en,#btn-es");if(!b)return;var l=b.getAttribute("data-set")||b.id.slice(4);if(!/^(fr|en|es)$/.test(l))return;e.stopImmediatePropagation();e.preventDefault();if(l!==L)location.href=loc(P,l)+location.hash},true);})();
+(function(){var L="en",P="/jennshems/",T=["/","/a-propos/","/services/","/metiers/plombiers/","/jennshems/","/jennshems/portfolio/","/confidentialite/","/creatif/","/creatif/ateliers/","/creatif/portfolio/","/creatif/contenu-numerique/"];function loc(p,l){return(l==="fr"?"":"/"+l)+p}try{var q=new URLSearchParams(location.search).get("lang");if(q&&q!==L&&/^(fr|en|es)$/.test(q)){location.replace(loc(P,q)+location.hash);return}}catch(e){}function fix(a){var m=(a.getAttribute("href")||"").match(/^(\/[^#?]*)(.*)$/);if(m&&T.indexOf(m[1])>-1)a.setAttribute("href",loc(m[1],L)+m[2])}if(L!=="fr"){new MutationObserver(function(r){r.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches("a[href^=\"/\"]"))fix(n);n.querySelectorAll&&n.querySelectorAll("a[href^=\"/\"]").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button[data-set],#btn-fr,#btn-en,#btn-es");if(!b)return;var l=b.getAttribute("data-set")||b.id.slice(4);if(!/^(fr|en|es)$/.test(l))return;e.stopImmediatePropagation();e.preventDefault();if(l!==L)location.href=loc(P,l)+location.hash},true);})();
 </script>
 <script>
 /* Courriel de collaboration prérempli. */
@@ -628,6 +630,7 @@ body.mnu-fige{overflow:hidden}
     services:{fr:"Services aux entreprises",en:"Business services",es:"Servicios para empresas"},
     plombiers:{fr:"Plomberie et chauffage",en:"Plumbing and heating",es:"Plomería y calefacción"},
     jenn:{fr:"Jennifer, actrice IA",en:"Jennifer, AI actress",es:"Jennifer, actriz IA"},
+    jport:{fr:"Portfolio de Jennifer",en:"Jennifer\'s portfolio",es:"Portafolio de Jennifer"},
     charte:{fr:"Charte de Jennifer",en:"Jennifer's charter",es:"Carta de Jennifer"},
     auth:{fr:"Authentifier une image",en:"Verify an image",es:"Verificar una imagen"},
     air:{fr:"Registre CCC-AIR",en:"CCC-AIR registry",es:"Registro CCC-AIR"},
@@ -644,7 +647,7 @@ body.mnu-fige{overflow:hidden}
     conf:{fr:"Confidentialité",en:"Privacy",es:"Privacidad"}, cond:{fr:"Conditions d'utilisation",en:"Terms of use",es:"Condiciones de uso"}
   };
   var ITEMS=[["g","studio"],["/","accueil"],["/a-propos/","apropos"],["/rd/","rd"],
-             ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],["/ccc-air/","air"],
+             ["g","affaires"],["/services/","services"],["/metiers/plombiers/","plombiers"],["/jennshems/","jenn"],["/jennshems/portfolio/","jport"],["/jennshems/charte/","charte"],["/jennshems/authentifier/","auth"],["/ccc-air/","air"],
              ["g","creative"],["/creatif/","creations"],["/fashion/","mode"],["/creatif/portfolio/","portfolio"],["/creatif/cana-colorao/","cana"],["/creatif/contenu-numerique/","numerique"],["/creatif/ateliers/","ateliers"],
              ["g",""],["/confidentialite/","conf"],["/conditions/","cond"]];
   function langue(){var l=root.getAttribute("data-lang")||root.getAttribute("data-l")||root.lang||"fr";l=l.slice(0,2);return T.menu[l]?l:"fr";}
