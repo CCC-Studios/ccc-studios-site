@@ -2,6 +2,7 @@
 <html lang="es-CO">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="edad.css">
 <title>Caña Colorao · Sírvete una</title>
 <meta name="claude:search" content="Demostración 3D interactiva de la botella de Caña Colorao, marca ficticia de aguardiente de CCC Studios: se gira, se destapa y se sirve en un vaso, con el líquido que se mueve dentro. Siete sabores.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -455,3 +456,13 @@ sabor(2);
 step(H); boucle();
 window.__sim = { step, H, st, F0, ouvrir: () => { st.capT = 1; }, fermer: () => { st.capT = 0; }, verser, remplir, dessiner };
 </script>
+
+<div id="age" role="dialog" aria-modal="true" aria-labelledby="ageT">
+  <div class="boite">
+    <h2 id="ageT">¿Eres mayor de edad?</h2>
+    <p>Este sitio habla de bebidas alcohólicas. Solo para mayores de 18 años.</p>
+    <div class="btns"><button class="oui" type="button">Sí, tengo 18 o más</button><button class="non" type="button">No</button></div>
+    <small>Marca ficticia · demostración CCC Studios</small>
+  </div>
+</div>
+<script src="edad.js"></script>

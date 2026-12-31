@@ -33,6 +33,7 @@ a{color:inherit}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="edad.css">
 </head>
 <body>
 
@@ -381,5 +382,14 @@ const subj='Quiero lanzar una marca',body='Hola CCC Studios,\n\nVi el caso de Ca
 document.getElementById('mail').href='mailto:bonjour@ccc-studios.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
 }
 </script>
+<div id="age" role="dialog" aria-modal="true" aria-labelledby="ageT">
+  <div class="boite">
+    <h2 id="ageT">¿Eres mayor de edad?</h2>
+    <p>Este sitio habla de bebidas alcohólicas. Solo para mayores de 18 años.</p>
+    <div class="btns"><button class="oui" type="button">Sí, tengo 18 o más</button><button class="non" type="button">No</button></div>
+    <small>Marca ficticia · demostración CCC Studios</small>
+  </div>
+</div>
+<script src="edad.js"></script>
 </body>
 </html>
