@@ -1,0 +1,5 @@
+# GitHub Pages builds this site with Jekyll, which skips folders whose name starts with a dot.
+# This line only adds .well-known/ (security.txt, RFC 9116) to the published site; nothing else changes.
+# Folders that start with "_" (such as _notes/) stay unpublished, as before.
+include:
+  - .well-known

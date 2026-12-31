@@ -1,0 +1,6 @@
+# How to tell CCC Studios Inc. about a security problem on ccc-studios.com (RFC 9116).
+# Comment trouver CCC Studios Inc. pour signaler un problème de sécurité sur ccc-studios.com.
+Contact: mailto:bonjour@ccc-studios.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://ccc-studios.com/.well-known/security.txt
