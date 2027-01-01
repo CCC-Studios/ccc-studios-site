@@ -23,3 +23,4 @@ Every Jennifer video delivered by CCC Studios has an ID (CCC-XXXXXX): on the cli
 hidden in the video, and on ads, demos and samples in small print at the end under "Directed by CCC Studios".
 Check it at https://ccc-studios.com/jennshems/authentifier/. No visible ID: email bonjour@ccc-studios.com with
 "VÉRIFICATION JENN" at the start of the subject. Report fakes with "SIGNALEMENT JENN". A person replies within 2 business days.
+The authentifier is an aid, not a legal guarantee: https://ccc-studios.com/en/conditions/
