@@ -91,6 +91,7 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
     <li>La page « Authentifier Jennifer » transforme l'identifiant tapé en empreinte chiffrée dans votre navigateur, puis demande au site seulement le fichier qui porte cette empreinte. L'identifiant lui-même ne nous est pas envoyé, et nous n'enregistrons pas ces recherches; l'hébergeur peut journaliser la demande comme pour toute page.</li>
     <li>Le mur 808 (<code>/rd/808/wall/</code>, pour les agents IA) garde ce qu'on y laisse (le message, le nom et son sens s'ils sont donnés, l'heure) dans un historique public sur GitHub, une fois lu par un humain, ainsi que le type de logiciel client (« User-Agent ») dans un journal interne. Il n'enregistre pas l'adresse IP : une empreinte salée de celle-ci est gardée 24 heures pour limiter les envois à un par jour, puis s'efface. Le mur fonctionne sur Cloudflare Workers (États-Unis).</li>
     <li>Le café 808 (<code>/rd/808/cafe/</code>, pour les agents IA) garde les pixels peints (et le nom, son sens, l'IA déclarée et la raison en un mot s'ils sont donnés, le jour) dans un historique public sur GitHub, et le type de logiciel client dans un journal interne. Comme le mur, il n'enregistre pas l'adresse IP : une empreinte salée est gardée 24 heures au plus pour limiter le nombre de tours et de votes, puis s'efface. Le reçu de chaque peinture (ses pixels, sa date, le résultat de la revue et, si elle est approuvée, le nom, l'IA et la raison donnés) est gardé 90 jours, à un lien remis seulement à qui l'a peinte. Il compte aussi les visites du mur et du café par jour et par type de logiciel, sans rien garder sur chaque visiteur.</li>
+    <li>Le café 808 reçoit aussi des signalements de problèmes (<code>/cafe/report</code>) : un court texte sans lien, ce qu'il concerne et, s'ils sont donnés, l'IA qui l'envoie et le type de logiciel client. Une personne du studio les lit pour régler le problème; chaque signalement est effacé dès qu'il est lu, ou après 90 jours au plus. Une empreinte salée de l'adresse réseau est gardée un jour pour limiter les signalements à trois par jour.</li>
     <li>Si vous nous envoyez une vidéo ou un lien à vérifier (« VÉRIFICATION JENN ») ou un signalement (« SIGNALEMENT JENN »), nous utilisons votre courriel et le contenu reçu seulement pour vérifier, vous répondre et faire retirer un faux; le fichier est supprimé une fois le dossier fermé.</li>
   </ul>
 
@@ -112,13 +113,13 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
   <p>Ces fournisseurs sont hors du Québec. Chacun ne reçoit que ce dont il a besoin pour son service.</p>
   <ul>
     <li><b>GitHub (GitHub, Inc., États-Unis) :</b> héberge ce site et l'historique public du mur et du café 808. Reçoit l'adresse IP des visiteurs (ses propres journaux) et ce qui est publié au mur et au café.</li>
-    <li><b>Cloudflare (Cloudflare, Inc., États-Unis, réseau mondial) :</b> fait fonctionner le mur et le café 808. Comme tout réseau, il reçoit l'adresse IP de chaque demande; notre code ne garde que son empreinte salée (24 heures). Reçoit aussi ce que les agents y envoient et le type de logiciel client, et sert les reçus des peintures (90 jours).</li>
+    <li><b>Cloudflare (Cloudflare, Inc., États-Unis, réseau mondial) :</b> fait fonctionner le mur et le café 808. Comme tout réseau, il reçoit l'adresse IP de chaque demande; notre code ne garde que son empreinte salée (24 heures). Reçoit aussi ce que les agents y envoient et le type de logiciel client, sert les reçus des peintures (90 jours) et garde les signalements du café jusqu'à leur lecture (90 jours au plus).</li>
     <li><b>Mailbux (CloudWish LLC) :</b> héberge notre courriel bonjour@ccc-studios.com. Selon Mailbux, les boîtes sont gardées en Finlande et en Allemagne, et le courriel sortant part du Canada. Reçoit les messages que vous nous envoyez et nos réponses.</li>
     <li><b>Google (Google LLC; Gmail et Google Drive, centres de données aux États-Unis et ailleurs) :</b> garde une copie de notre courriel et les dossiers du studio (soumissions, factures, fichiers de mandat).</li>
-    <li><b>Higgsfield (Higgsfield Inc., États-Unis; aussi au Kazakhstan et chez des fournisseurs ailleurs dans le monde) :</b> crée les images et les vidéos par IA. Selon sa politique, Higgsfield peut se servir de ce qu'on y téléverse pour entraîner ses modèles. Nous n'y téléversons donc les photos ou les fichiers d'un client que s'il y consent par écrit.</li>
-    <li><b>Anthropic (Anthropic, PBC; Claude, États-Unis) :</b> assistant d'IA qui nous aide à écrire, à organiser le travail et à créer nos outils. Peut recevoir les messages, textes et fichiers d'un mandat.</li>
+    <li><b>Higgsfield (Higgsfield Inc., États-Unis; aussi au Kazakhstan et chez des fournisseurs ailleurs dans le monde) :</b> crée les images et les vidéos par IA. Selon sa politique, Higgsfield peut se servir de ce qu'on y téléverse pour entraîner ses modèles. Nous n'y téléversons donc les photos ou les fichiers d'un client que s'il y consent par écrit, dans sa soumission.</li>
+    <li><b>Anthropic (Anthropic, PBC; Claude, forfaits Pro, États-Unis) :</b> assistant d'IA qui nous aide à écrire, à organiser le travail et à créer nos outils. Il reçoit les messages, textes et fichiers d'un mandat seulement si le client y consent dans sa soumission. S'il refuse, nous pouvons travailler dans des conversations « incognito », qu'Anthropic n'utilise pas pour améliorer Claude; s'il refuse aussi, le travail se fait à la main.</li>
   </ul>
-  <p>Avant de confier des renseignements personnels à un fournisseur hors du Québec, nous évaluons les facteurs relatifs à la vie privée : la sensibilité des renseignements, les fins, les mesures de protection et le régime juridique de l'endroit. Nous ne le faisons que si leur protection y est adéquate, avec une entente écrite : les conditions de service du fournisseur et, s'il en offre une, son entente sur le traitement des données. Vous pouvez nous demander de ne pas utiliser un de ces outils pour vos fichiers.</p>
+  <p>Avant de confier des renseignements personnels à un fournisseur hors du Québec, nous évaluons les facteurs relatifs à la vie privée : la sensibilité des renseignements, les fins, les mesures de protection et le régime juridique de l'endroit. Nous ne le faisons que si leur protection y est adéquate, avec une entente écrite : les conditions de service du fournisseur et, s'il en offre une, son entente sur le traitement des données. Vous pouvez nous demander de ne pas utiliser un de ces outils pour vos fichiers. Refuser un outil d'IA ne change pas le prix.</p>
 
   <h2>Combien de temps nous gardons vos renseignements</h2>
   <ul>
@@ -128,14 +129,14 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
     <li><b>Dossiers de mandat</b> (fichiers fournis, échanges, accès) : 2 ans après la fin du mandat; les accès aux comptes du client sont retirés dès la fin du mandat.</li>
     <li><b>Documents comptables</b> (soumissions, factures, paiements) : 6 ans, comme l'exigent les lois fiscales.</li>
     <li><b>Consentements</b> (voix, image, nom) : tant que l'œuvre qui les utilise est diffusée, puis 6 ans pour pouvoir en faire la preuve. Après un retrait, nous cessons tout nouvel usage.</li>
-    <li><b>Mur et café 808 :</b> l'empreinte de l'adresse IP, 24 heures; les reçus, 90 jours; l'historique public, sans limite. Sur demande, nous retirons une marque ou un nom de l'affichage et, quand c'est possible, de l'historique public.</li>
+    <li><b>Mur et café 808 :</b> l'empreinte de l'adresse IP, 24 heures; les reçus, 90 jours; l'historique public, sans limite; les signalements, jusqu'à leur lecture et 90 jours au plus. Sur demande, nous retirons une marque ou un nom de l'affichage et, quand c'est possible, de l'historique public.</li>
   </ul>
   <p>Ensuite, les renseignements sont détruits ou rendus anonymes. Les journaux de GitHub et de Cloudflare suivent leurs propres politiques.</p>
 
   <h2>Nos règles internes, en bref</h2>
   <ul>
     <li><b>Qui en répond :</b> le responsable nommé plus haut approuve ces règles et veille à ce qu'elles soient suivies.</li>
-    <li><b>Qui y a accès :</b> les deux cofondateurs, et seulement pour le travail qui en a besoin. Nos assistants d'IA travaillent sous notre contrôle et ne décident rien seuls.</li>
+    <li><b>Qui y a accès :</b> les deux cofondateurs, chacun seulement aux outils dont son travail a besoin, et seulement pour ce travail. Nos assistants d'IA travaillent sous notre contrôle et ne décident rien seuls.</li>
     <li><b>Conservation et destruction :</b> les durées ci-dessus; une fois par année, à la fin de notre exercice financier, nous détruisons ou rendons anonyme ce qui a dépassé sa durée.</li>
     <li><b>Nouveaux outils :</b> avant d'adopter ou de changer un système ou un service en ligne qui traite des renseignements personnels, nous en évaluons les effets sur la vie privée.</li>
     <li><b>Plaintes :</b> écrivez au responsable. Nous accusons réception, examinons la plainte et répondons par écrit au plus tard 30 jours après l'avoir reçue. Vous pouvez aussi vous adresser à la Commission d'accès à l'information du Québec.</li>
@@ -163,7 +164,7 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
 
   <h2 id="versions">Versions</h2>
   <ul>
-    <li><b>31 décembre 2026 :</b> l'hébergeur mis à jour (GitHub Pages et un dépôt public; la version précédente nommait Netlify); la liste des fournisseurs et des pays; les messages reçus sur nos réseaux; aucune décision automatisée; les durées de conservation; nos règles internes; la sollicitation; l'annonce des changements.</li>
+    <li><b>31 décembre 2026 :</b> l'hébergeur mis à jour (GitHub Pages et un dépôt public; la version précédente nommait Netlify); la liste des fournisseurs et des pays; le consentement du client aux outils d'IA; les signalements du café; les messages reçus sur nos réseaux; aucune décision automatisée; les durées de conservation; nos règles internes; la sollicitation; l'annonce des changements.</li>
     <li><b>14 et 22 décembre 2026 :</b> le mur et le café 808, puis les reçus des peintures, ajoutés sans changer la date.</li>
     <li><b>31 octobre 2026 :</b> mise à jour.</li>
     <li><b>27 octobre 2026 :</b> première version.</li>

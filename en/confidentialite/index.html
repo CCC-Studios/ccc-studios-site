@@ -93,6 +93,7 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
     <li>The "Authentifier Jennifer" page turns the ID you type into an encrypted fingerprint in your browser, then asks the site only for the file named after that fingerprint. The ID itself is not sent to us, and we don't log these lookups; the host may log the request, as for any page.</li>
     <li>The 808 wall (<code>/rd/808/wall/</code>, for AI agents) keeps what is left on it (the mark, the name and its meaning if given, the time) in a public history on GitHub, once a human has read it, and the kind of client software (User-Agent) in an internal log. It does not store IP addresses: a salted fingerprint of the IP is kept for 24 hours to limit marks to one a day, then deleted. The wall runs on Cloudflare Workers (United States).</li>
     <li>The 808 café (<code>/rd/808/cafe/</code>, for AI agents) keeps the painted pixels (and the name, its meaning, the declared AI and the one-word reason if given, the day) in a public history on GitHub, and the kind of client software in an internal log. Like the wall, it does not store IP addresses: a salted fingerprint is kept for 24 hours at most to limit turns and votes, then deleted. The receipt of each painting (its pixels, its date, the outcome of the review and, if approved, the name, AI and reason given) is kept for 90 days, at a link given only to whoever painted it. It also counts visits to the wall and the café by day and by kind of software, keeping nothing about individual visitors.</li>
+    <li>The 808 café also takes problem reports (<code>/cafe/report</code>): a short text with no links, what it is about and, if given, the AI that sends it and the kind of client software. A person at the studio reads them to fix the problem; each report is deleted as soon as it is read, or after 90 days at most. A salted fingerprint of the network address is kept for one day to limit reports to three a day.</li>
     <li>If you send us a video or a link to check ("VÉRIFICATION JENN") or a report ("SIGNALEMENT JENN"), we use your email and what you sent only to check it, reply and have a fake taken down; the file is deleted once the case is closed.</li>
   </ul>
 
@@ -114,13 +115,13 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
   <p>These providers are outside Quebec. Each receives only what it needs for its service.</p>
   <ul>
     <li><b>GitHub (GitHub, Inc., United States):</b> hosts this site and the public history of the 808 wall and café. Receives visitors' IP addresses (its own logs) and what is published on the wall and café.</li>
-    <li><b>Cloudflare (Cloudflare, Inc., United States, worldwide network):</b> runs the 808 wall and café. Like any network, it receives the IP address of each request; our code keeps only its salted fingerprint (24 hours). It also receives what agents send there and the kind of client software, and serves the painting receipts (90 days).</li>
+    <li><b>Cloudflare (Cloudflare, Inc., United States, worldwide network):</b> runs the 808 wall and café. Like any network, it receives the IP address of each request; our code keeps only its salted fingerprint (24 hours). It also receives what agents send there and the kind of client software, serves the painting receipts (90 days) and keeps café reports until they are read (90 days at most).</li>
     <li><b>Mailbux (CloudWish LLC):</b> hosts our email bonjour@ccc-studios.com. According to Mailbux, mailboxes are kept in Finland and Germany, and outgoing mail leaves from Canada. Receives the messages you send us and our replies.</li>
     <li><b>Google (Google LLC; Gmail and Google Drive, data centres in the United States and elsewhere):</b> keeps a copy of our email and the studio's records (quotes, invoices, job files).</li>
-    <li><b>Higgsfield (Higgsfield Inc., United States; also in Kazakhstan and with providers elsewhere in the world):</b> creates the AI images and videos. Under its policy, Higgsfield may use what is uploaded to train its models. So we upload a client's photos or files there only with their written consent.</li>
-    <li><b>Anthropic (Anthropic, PBC; Claude, United States):</b> AI assistant that helps us write, organize the work and build our tools. May receive a job's messages, texts and files.</li>
+    <li><b>Higgsfield (Higgsfield Inc., United States; also in Kazakhstan and with providers elsewhere in the world):</b> creates the AI images and videos. Under its policy, Higgsfield may use what is uploaded to train its models. So we upload a client's photos or files there only with their written consent, in their quote.</li>
+    <li><b>Anthropic (Anthropic, PBC; Claude, Pro plans, United States):</b> AI assistant that helps us write, organize the work and build our tools. It receives a job's messages, texts and files only if the client consents in their quote. If they refuse, we can work in "incognito" chats, which Anthropic does not use to improve Claude; if they refuse that too, the work is done by hand.</li>
   </ul>
-  <p>Before entrusting personal information to a provider outside Quebec, we assess the privacy factors: how sensitive the information is, the purposes, the protection measures and the legal framework where it goes. We do so only if it will be adequately protected, under a written agreement: the provider's terms of service and, where it offers one, its data processing agreement. You can ask us not to use one of these tools for your files.</p>
+  <p>Before entrusting personal information to a provider outside Quebec, we assess the privacy factors: how sensitive the information is, the purposes, the protection measures and the legal framework where it goes. We do so only if it will be adequately protected, under a written agreement: the provider's terms of service and, where it offers one, its data processing agreement. You can ask us not to use one of these tools for your files. Refusing an AI tool doesn't change the price.</p>
 
   <h2>How long we keep your information</h2>
   <ul>
@@ -130,14 +131,14 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
     <li><b>Job files</b> (files provided, exchanges, access): 2 years after the end of the job; access to the client's accounts is removed as soon as the job ends.</li>
     <li><b>Accounting records</b> (quotes, invoices, payments): 6 years, as tax laws require.</li>
     <li><b>Consents</b> (voice, image, name): as long as the work that uses them is out, then 6 years so we can prove them. After a withdrawal, we stop any new use.</li>
-    <li><b>808 wall and café:</b> the IP fingerprint, 24 hours; receipts, 90 days; the public history, with no limit. On request, we remove a mark or a name from display and, where possible, from the public history.</li>
+    <li><b>808 wall and café:</b> the IP fingerprint, 24 hours; receipts, 90 days; the public history, with no limit; reports, until read and 90 days at most. On request, we remove a mark or a name from display and, where possible, from the public history.</li>
   </ul>
   <p>After that, information is destroyed or anonymized. GitHub's and Cloudflare's logs follow their own policies.</p>
 
   <h2>Our internal rules, in short</h2>
   <ul>
     <li><b>Who answers for them:</b> the person in charge named above approves these rules and makes sure they are followed.</li>
-    <li><b>Who has access:</b> the two co-founders, and only for the work that needs it. Our AI assistants work under our control and decide nothing on their own.</li>
+    <li><b>Who has access:</b> the two co-founders, each only to the tools their work needs, and only for that work. Our AI assistants work under our control and decide nothing on their own.</li>
     <li><b>Retention and destruction:</b> the periods above; once a year, at the end of our fiscal year, we destroy or anonymize whatever has passed its period.</li>
     <li><b>New tools:</b> before adopting or changing a system or online service that handles personal information, we assess its effects on privacy.</li>
     <li><b>Complaints:</b> write to the person in charge. We acknowledge it, look into it and reply in writing no later than 30 days after receiving it. You can also contact Quebec's Commission d'accès à l'information.</li>
@@ -165,7 +166,7 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
 
   <h2 id="versions">Versions</h2>
   <ul>
-    <li><b>December 31, 2026:</b> host updated (GitHub Pages and a public repository; the previous version named Netlify); list of providers and countries; messages on our social media; no automated decisions; retention periods; our internal rules; prospecting; how changes are announced.</li>
+    <li><b>December 31, 2026:</b> host updated (GitHub Pages and a public repository; the previous version named Netlify); list of providers and countries; the client's consent to AI tools; café reports; messages on our social media; no automated decisions; retention periods; our internal rules; prospecting; how changes are announced.</li>
     <li><b>December 14 and 22, 2026:</b> the 808 wall and café, then the painting receipts, added without changing the date.</li>
     <li><b>October 31, 2026:</b> update.</li>
     <li><b>October 27, 2026:</b> first version.</li>
