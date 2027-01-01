@@ -791,7 +791,7 @@ function fondu(){ var f=d.querySelector(".jp-fondu"); if(!f)return; f.classList.
     function vu(n,m){ var t=m.mediaTime; if(!pris&&t>=1.07&&t<1.11){ f.width=e.videoWidth; f.height=e.videoHeight; try{ f.getContext("2d").drawImage(e,0,0); f.style.opacity="1"; pris=true; }catch(x){ return; } } else if(pris&&t>=1.11){ void f.offsetWidth; f.classList.add("va"); f.style.opacity="0"; return; } if(t<1.2&&!e.paused)e.requestVideoFrameCallback(vu); }
     e.requestVideoFrameCallback(vu); }
   c.addEventListener("click",function(){ charge(); c.classList.remove("dit-mot"); ditDeja=true; try{sessionStorage.setItem(MOT,"1");}catch(x){} v.pause(); d.showModal(); if(!calme.matches){ e.currentTime=0; fondu(); var p=e.play(); if(p)p.catch(function(){}); } });
-  d.addEventListener("close",function(){ e.pause(); sansJouer=true; c.focus(); });
+  d.addEventListener("close",function(){ e.pause(); var f=d.querySelector(".jp-fondu"); if(f){ f.classList.remove("va"); f.style.opacity="0"; } sansJouer=true; c.focus(); });
   d.addEventListener("click",function(x){ if(x.target===d||x.target.closest(".jp-x,.jp-liens a"))d.close(); });
   w.querySelector(".jp-off").addEventListener("click",function(){ try{sessionStorage.setItem(CLE,"1");}catch(x){} w.remove(); d.remove(); var h=document.querySelector("main h1")||document.querySelector("h1"); if(h){h.setAttribute("tabindex","-1");h.focus();} });
 })();
