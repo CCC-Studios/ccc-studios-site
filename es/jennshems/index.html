@@ -692,4 +692,87 @@ body.mnu-fige{overflow:hidden}
   document.addEventListener("keydown",function(e){if(e.key==="Escape")document.dispatchEvent(new Event("click"));});
 })();
 </script>
+<!-- jenn-accueil -->
+<style id="jenn-accueil">
+.jp-coin{position:fixed;right:22px;bottom:22px;z-index:18;width:92px;height:92px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1),bottom .35s}
+.jp-coin.la{opacity:1;transform:none}
+.jp-coin .rond{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--mist),0 14px 34px rgba(42,45,51,.24);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.jp-coin video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transform-origin:50% 30%}
+.jp-coin:hover .rond,.jp-coin:focus-visible .rond{transform:scale(1.07) rotate(-3deg);box-shadow:0 0 0 3px var(--blue),0 18px 40px rgba(42,45,51,.28)}
+.jp-coin:focus-visible{outline:none}
+.jp-coin .ia{position:absolute;right:-3px;bottom:3px;padding:4px 8px;border-radius:999px;background:var(--blue);color:#fff;border:2px solid #fff;font:700 12px/1 Inter,system-ui,sans-serif}
+.jp-coin .mot{position:absolute;right:calc(100% + 14px);bottom:30px;width:max-content;max-width:190px;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px rgba(42,45,51,.16);font:500 15px/1.3 Inter,system-ui,sans-serif;text-align:left;opacity:0;transform:translateX(10px) scale(.94);transform-origin:100% 100%;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.jp-coin.dit-mot .mot,.jp-coin:hover .mot,.jp-coin:focus-visible .mot{opacity:1;transform:none}
+@media(max-width:760px){.jp-coin{right:14px;bottom:16px;width:74px;height:74px}.jp-coin .mot{bottom:20px}.mbar:not(.off)~.jp-coin{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+.jp{width:min(410px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:30px;background:#fff;color:var(--ink);overflow:hidden auto;box-shadow:0 40px 110px rgba(20,30,45,.42)}
+.jp::backdrop{background:rgba(32,48,68,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.jp[open]{animation:jp-in .5s cubic-bezier(.34,1.4,.64,1)}
+.jp[open]::backdrop{animation:jp-fond .3s}
+@keyframes jp-in{from{opacity:0;transform:translateY(46px) scale(.86)}}
+@keyframes jp-fond{from{opacity:0}}
+.jp-haut{position:relative;height:min(336px,39vh);overflow:hidden;background:#fff}
+.jp-haut video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.jp-haut::after{content:"";position:absolute;inset:auto 0 0;height:54px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.jp-haut svg{position:absolute;top:-26px;fill:none;stroke:var(--heart);stroke-width:1.6;stroke-linecap:round;opacity:.75;animation:jp-neige 7s linear infinite}
+@keyframes jp-neige{to{transform:translateY(380px) rotate(200deg)}}
+.jp-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font:400 26px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.jp-x:hover{border-color:var(--blue);color:var(--blue)}
+.jp-bas{padding:2px 28px 28px;text-align:center}
+.jp-bas .pill{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--ice);color:#2F4E6C;font-size:13px;font-weight:600;line-height:1.2}
+.jp-bas h2{margin:14px 0 0;font:italic 500 clamp(26px,7vw,31px)/1.18 Lora,Georgia,serif;text-wrap:balance}
+.jp-bas p{margin:12px auto 0;max-width:23em;font-size:16px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.jp-bas .btn{display:flex;justify-content:center;width:100%;margin-top:20px}
+.jp-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:12px}
+.jp-liens a{padding:11px 0;color:var(--blue);font-size:15px;font-weight:600}
+@media(max-height:640px){.jp-haut{height:30vh}.jp-bas h2{font-size:24px}.jp-bas .btn{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.jp-coin,.jp-coin *,.jp[open],.jp[open]::backdrop{animation:none!important;transition:none!important}.jp-haut svg{display:none}}
+
+.jp-coin-wrap{position:fixed;right:22px;bottom:22px;z-index:18;width:92px;height:92px}
+.jp-coin-wrap .jp-coin{position:absolute;right:0;bottom:0}
+.jp-off{position:absolute;top:-10px;left:-10px;z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 18px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .2s}
+.jp-coin-wrap:hover .jp-off,.jp-coin-wrap:focus-within .jp-off{opacity:1}
+@media(hover:none){.jp-off{opacity:1}}
+.jp-off:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.jp-haut .ia{position:absolute;left:14px;top:14px;z-index:2;padding:5px 10px;border-radius:999px;background:var(--blue);color:#fff;border:2px solid #fff;font:700 13px/1 Inter,system-ui,sans-serif}
+.jp-bas .sous{margin:8px 0 0;font:500 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--soft)}
+.jp-bas .jp-note{margin:18px auto 0;max-width:30em;font-size:12.5px;line-height:1.45;color:var(--soft)}
+@media(max-width:760px){.jp-coin-wrap{right:14px;bottom:16px;width:74px;height:74px}.mbar:not(.off)~.jp-coin-wrap{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+</style>
+<div class="jp-coin-wrap" hidden>
+<button type="button" class="jp-off" aria-label="Cerrar a Jennifer durante esta visita">×</button>
+<button type="button" class="jp-coin" aria-haspopup="dialog" aria-label="jennifer, actriz ia: trabajar con ella"><span class="mot" aria-hidden="true">psst. ¿trabajamos juntos?</span><span class="rond" aria-hidden="true"><video muted playsinline preload="none" poster="/jennshems/media/jenn-coin.webp" width="208" height="208" src="/jennshems/media/jenn-coin.mp4"></video></span><span class="ia" aria-hidden="true">IA</span></button>
+</div>
+<dialog class="jp" aria-labelledby="jp-titre">
+  <button type="button" class="jp-x" aria-label="Cerrar">×</button>
+  <div class="jp-haut" aria-hidden="true"><span class="ia">IA</span><video muted playsinline preload="none" poster="/jennshems/media/jenn-star.webp" width="480" height="480" src="/jennshems/media/jenn-star.mp4"></video><svg style="left:3%;width:18px;animation-delay:-1.0s;animation-duration:8s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 5l-2-2m2 2 2-2M12 19l-2 2m2-2 2 2"/></svg><svg style="left:10%;width:11px;animation-delay:-5.0s;animation-duration:10s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 5l-2-2m2 2 2-2M12 19l-2 2m2-2 2 2"/></svg><svg style="left:88%;width:12px;animation-delay:-3.0s;animation-duration:9s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 5l-2-2m2 2 2-2M12 19l-2 2m2-2 2 2"/></svg><svg style="left:93%;width:18px;animation-delay:-6.5s;animation-duration:8s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 5l-2-2m2 2 2-2M12 19l-2 2m2-2 2 2"/></svg></div>
+  <div class="jp-bas">
+    <h2 id="jp-titre">¿trabajar con jennifer?</h2>
+    <p class="sous">actriz ia declarada · ccc studios</p>
+    <a class="btn btn-main jp-ecrire" href="mailto:bonjour@ccc-studios.com">escribir a dan</a>
+    <div class="jp-liens"><a href="/es/jennshems/portfolio/">ver el portafolio</a><a href="#offres">ver formatos y precios</a></div>
+    <p class="jp-note">Contenido generado con IA: las animaciones de esta página se crearon con inteligencia artificial. Jennifer Shems-Mylie es un personaje ficticio, una actriz de IA declarada, y no representa a ninguna persona real. Creadas con Muse (Meta). Meta no está afiliada a este contenido ni lo respalda.</p>
+  </div>
+</dialog>
+<script>
+/* Jennifer animée (accueil) : une bulle dans le coin, une fenêtre au clic. Calme : elle bouge une fois à l'arrivée,
+   puis seulement si on la survole ou la touche. Un clin d'œil au clic, puis elle reste tranquille.
+   Fermée avec ×, elle ne revient pas de la visite (sessionStorage). Aucun témoin, aucun son. */
+(function(){
+  var w=document.querySelector(".jp-coin-wrap"), c=w&&w.querySelector(".jp-coin"), d=document.querySelector(".jp"); if(!c||!d||!d.showModal)return;
+  var CLE="jenn-accueil-ferme"; try{ if(sessionStorage.getItem(CLE)==="1"){ w.remove(); d.remove(); return; } }catch(x){}
+  var v=c.querySelector("video"), e=d.querySelector("video"), calme=matchMedia("(prefers-reduced-motion:reduce)"), t, ditDeja=false;
+  var base=document.querySelector(".js-collab"); if(base&&/^mailto:/.test(base.href))d.querySelector(".jp-ecrire").href=base.href;
+  function joue(){ if(calme.matches||d.open||document.hidden||!v.paused)return; v.currentTime=0; var p=v.play(); if(p)p.catch(function(){}); }
+  function charge(){ if(e.preload!=="auto"){e.preload="auto";e.load();} }
+  function mot(){ if(ditDeja)return; ditDeja=true; c.classList.add("dit-mot"); clearTimeout(t); t=setTimeout(function(){c.classList.remove("dit-mot");},6500); }
+  function arrive(){ w.hidden=false; v.preload="auto"; v.load(); setTimeout(function(){c.classList.add("la");joue();},900); setTimeout(function(){if(!d.open)mot();},3200); }
+  if(document.readyState==="complete")arrive(); else addEventListener("load",arrive,{once:true});
+  ["pointerenter","focus"].forEach(function(n){c.addEventListener(n,function(){charge();joue();});});
+  c.addEventListener("click",function(){ charge(); c.classList.remove("dit-mot"); ditDeja=true; v.pause(); d.showModal(); if(!calme.matches){ e.currentTime=0; var p=e.play(); if(p)p.catch(function(){}); } });
+  d.addEventListener("close",function(){ e.pause(); c.focus(); });
+  d.addEventListener("click",function(x){ if(x.target===d||x.target.closest(".jp-x,.jp-liens a"))d.close(); });
+  w.querySelector(".jp-off").addEventListener("click",function(){ try{sessionStorage.setItem(CLE,"1");}catch(x){} w.remove(); d.remove(); });
+})();
+</script>
+<!-- /jenn-accueil -->
 </body></html>
