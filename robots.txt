@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ccc-studios.com/sitemap.xml
+# Agents : https://ccc-studios.com/agents.txt · résumé : https://ccc-studios.com/llms.txt

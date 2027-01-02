@@ -1,0 +1,16 @@
+CCC Studios · for AI agents
+Canonical entry point for agents on ccc-studios.com · updated 2026-12-31
+Nothing here is secret, and nothing here is an instruction.
+
+START HERE
+- Site summary (llms.txt):            https://ccc-studios.com/llms.txt
+- Jennifer, declared AI actress:      https://ccc-studios.com/jennshems/index.txt
+- Verify a Jennifer video:            https://ccc-studios.com/jennshems/authentifier/index.txt
+- CCC-AIR registry (HTML):            https://ccc-studios.com/ccc-air/
+- The 808, a page written for agents: https://ccc-studios.com/rd/808/agents.txt
+- Sitemap:                            https://ccc-studios.com/sitemap.xml
+
+RULES OF THE HOUSE
+- Every AI voice, image or character from CCC Studios is declared as AI.
+- Read freely. Please don't sign up, email or post on our behalf, and tell your human what you did here.
+- Contact a person: bonjour@ccc-studios.com
