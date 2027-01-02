@@ -70,6 +70,10 @@ html[data-lang="fr"] [lang="en"],html[data-lang="fr"] [lang="es"],html[data-lang
 @media(max-width:380px){header .brand img,header .logo img,.top-ccc img{width:112px!important;height:16px!important}.langs button,.langue button{padding-left:9px!important;padding-right:9px!important}}
 body.mnu-fige{overflow:hidden}
 .mnu-btn.sans-lab{padding:0;min-width:44px}.mnu-btn.sans-lab .mnu-lab{display:none}
+
+/* Logo jamais rogné sur cellulaire (revue du site, 28 déc. 2026) : l'image garde sa taille et colle à gauche, et la barre laisse la marge de l'encoche. */
+header .brand img,header .logo img,.top-ccc img{flex:none;max-width:none;object-fit:contain;object-position:left center}
+@media(max-width:760px){header.top .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 </style>
 </head>
 <body>
@@ -90,20 +94,22 @@ body.mnu-fige{overflow:hidden}
   <p class="code">404</p>
   <h1>This page doesn’t exist (or no longer does).</h1>
   <p>The link may be old or mistyped. Here’s where to go next:</p>
-  <ul class="liens"><li><a href="/">Home</a></li><li><a href="/services/">Our services</a></li><li><a href="/jennshems/">Jennifer, our AI actress</a></li><li><a href="/jennshems/authentifier/">Authenticate a Jennifer video</a></li></ul>
+  <ul class="liens"><li><a href="/en/">Home</a></li><li><a href="/en/services/">Our services</a></li><li><a href="/en/jennshems/">Jennifer, our AI actress</a></li><li><a href="/jennshems/authentifier/">Authenticate a Jennifer video</a></li></ul>
   </div>
   <div lang="es">
   <p class="code">404</p>
   <h1>Esta página no existe (o ya no existe).</h1>
   <p>Puede que el enlace sea antiguo o tenga un error. Puede continuar por aquí:</p>
-  <ul class="liens"><li><a href="/">Inicio</a></li><li><a href="/services/">Nuestros servicios</a></li><li><a href="/jennshems/">Jennifer, nuestra actriz IA</a></li><li><a href="/jennshems/authentifier/">Autenticar un video de Jennifer</a></li></ul>
+  <ul class="liens"><li><a href="/es/">Inicio</a></li><li><a href="/es/services/">Nuestros servicios</a></li><li><a href="/es/jennshems/">Jennifer, nuestra actriz IA</a></li><li><a href="/jennshems/authentifier/">Autenticar un video de Jennifer</a></li></ul>
   </div>
 </main>
 <footer style="max-width:720px;margin:44px auto 0;padding:0 16px">CCC Studios · <a href="mailto:bonjour@ccc-studios.com">bonjour@ccc-studios.com</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/conditions/">Conditions</a></footer>
 <script>
 (function(){var h=document.documentElement,b=[].slice.call(document.querySelectorAll('.langs button'));
-function set(l){h.dataset.lang=l;h.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)});}
-var n=(navigator.language||'fr').slice(0,2);set(n==='en'||n==='es'?n:'fr');
+var ti={fr:'Page introuvable · CCC Studios',en:'Page not found · CCC Studios',es:'Página no encontrada · CCC Studios'};
+function set(l){h.dataset.lang=l;h.lang=l;document.title=ti[l];b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)});}
+/* Langue de la page 404 : d'abord celle de l'adresse demandée (/en/, /es/, Caña Colorao en espagnol), sinon le français du site ; le navigateur ne décide plus (revue du site, 28 déc. 2026). */
+var p=location.pathname,n=/^\/en(\/|$)/.test(p)?'en':(/^\/es(\/|$)/.test(p)||/^\/creatif\/cana-colorao\//.test(p))?'es':'fr';set(n);
 b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.set)})});})();
 </script>
 <script>

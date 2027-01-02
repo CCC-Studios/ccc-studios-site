@@ -588,6 +588,10 @@ footer .signature { font: 400 12px var(--police-marque); letter-spacing: 0.2em; 
 @media(max-width:380px){header .brand img,header .logo img,.top-ccc img{width:112px!important;height:16px!important}.langs button,.langue button{padding-left:9px!important;padding-right:9px!important}}
 body.mnu-fige{overflow:hidden}
 .mnu-btn.sans-lab{padding:0;min-width:44px}.mnu-btn.sans-lab .mnu-lab{display:none}
+
+/* Logo jamais rogné sur cellulaire (revue du site, 28 déc. 2026) : l'image garde sa taille et colle à gauche, et la barre laisse la marge de l'encoche. */
+header .brand img,header .logo img,.top-ccc img{flex:none;max-width:none;object-fit:contain;object-position:left center}
+@media(max-width:760px){header.top .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 </style>
 <script>
 /* Menu ☰ (toutes les tailles d'écran, Dan 12 déc.) : toutes les pages du site, dans la langue choisie. */

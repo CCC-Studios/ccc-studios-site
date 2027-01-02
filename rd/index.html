@@ -305,7 +305,9 @@ if(gl&&gl.getExtension("EXT_color_buffer_float")){
 var avant=performance.now(),actif=true;
 document.addEventListener("visibilitychange",function(){actif=!document.hidden;if(actif){avant=performance.now();requestAnimationFrame(boucle);}});
 function boucle(now){ if(!actif)return; var dt=Math.min((now-avant)/1000,.033);avant=now; if(etape)etape(now,dt); glyphes(now); if(!reduit)requestAnimationFrame(boucle);}
-if(reduit){glyphes(performance.now()+1e4);} else requestAnimationFrame(boucle);
+/* Vitesse (revue du site, 28 déc. 2026) : l'animation démarre une fois la page chargée, pour que le texte s'affiche d'abord. */
+function lancer(){ avant=performance.now(); if(reduit){glyphes(avant+1e4);} else requestAnimationFrame(boucle); }
+if(document.readyState==="complete") lancer(); else window.addEventListener("load",function(){ setTimeout(lancer,60); },{once:true});
 /* ---- terminal caché ---- */
 var term=document.getElementById("term"),inp=term.querySelector("input"),sortie=term.querySelector(".sortie");
 var CMD={help:"commands: ls · cat <file> · whoami · laws · clearance · clear · exit",
